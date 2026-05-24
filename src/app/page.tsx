@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useMotionTemplate, useScroll, useTransform, easeOut } from "framer-motion";
+import { motion, useScroll, useTransform, easeOut } from "framer-motion";
 import Galaxy from "./_components/Galaxy";
 import { SEOStructuredData } from "./_components/SEOStructuredData";
 import { MobileMenu } from "./_components/MobileMenu";
@@ -94,8 +94,10 @@ const galleryCards = [
   { image: "/projetos-realizados/Site institucional.png", title: "Site Institucional Profissional" },
 ];
 
+const carouselCopies = 2;
+
 const fadeUp = {
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 1, y: 0 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.2 },
   transition: { duration: 0.6, ease: easeOut },
@@ -103,27 +105,11 @@ const fadeUp = {
 
 export default function Home() {
   const architectureRef = useRef<HTMLElement | null>(null);
-  const galleryRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: architectureRef,
     offset: ["start 0.8", "end 0.25"],
   });
   const timelineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
-  const { scrollYProgress: galleryProgress } = useScroll({
-    target: galleryRef,
-    offset: ["start center", "center center"],
-  });
-  const dramaticGalleryProgress = useTransform(
-    galleryProgress,
-    [0, 0.42, 0.58, 1],
-    [0, 0, 1, 1],
-  );
-  const galleryBg = useTransform(dramaticGalleryProgress, [0, 1], ["#f2efe9", "#000000"]);
-  const galleryText = useTransform(dramaticGalleryProgress, [0, 1], ["#090b10", "#f5f7fb"]);
-  const galleryMuted = useMotionTemplate`rgba(158, 166, 179, ${dramaticGalleryProgress})`;
-  const galleryOverlay = useMotionTemplate`linear-gradient(90deg, ${galleryBg} 0%, rgba(0, 0, 0, 0) 100%)`;
-  const galleryOverlayReverse = useMotionTemplate`linear-gradient(270deg, ${galleryBg} 0%, rgba(0, 0, 0, 0) 100%)`;
 
   return (
     <main className="page-shell">
@@ -187,6 +173,52 @@ export default function Home() {
               </Link>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="section projects-section">
+        <div className="shell gallery-section gallery-section--standard">
+          <motion.div className="gallery-section__heading" {...fadeUp}>
+            <span className="section-kicker">Projetos selecionados</span>
+            <h2>Interfaces, estruturas e experiências que mostram como essa direção ganha forma.</h2>
+          </motion.div>
+
+          <div
+            className="projects-carousel"
+            role="region"
+            aria-label="Projetos realizados"
+          >
+            <div className="projects-carousel__track">
+              {Array.from({ length: carouselCopies }, (_, copyIndex) => (
+                <div
+                  key={`projects-copy-${copyIndex}`}
+                  className="projects-carousel__group"
+                  aria-hidden={copyIndex > 0}
+                >
+                  {galleryCards.map((item, index) => (
+                    <motion.article
+                      key={`${item.image}-${copyIndex}-${index}`}
+                      className="carousel-project"
+                      initial={{ opacity: 1, y: 0 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.4, delay: index * 0.05 }}
+                    >
+                      <div className="carousel-project__media">
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          fill
+                          draggable={false}
+                          sizes="(max-width: 768px) 70vw, 28vw"
+                        />
+                      </div>
+                    </motion.article>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -323,53 +355,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <motion.section
-        ref={galleryRef}
-        className="section dark-transition-section"
-        style={
-          {
-            backgroundColor: galleryBg,
-            color: galleryText,
-            "--gallery-bg": galleryBg,
-            "--gallery-fg": galleryText,
-            "--gallery-muted": galleryMuted,
-            "--gallery-overlay-left": galleryOverlay,
-            "--gallery-overlay-right": galleryOverlayReverse,
-          } as unknown as React.CSSProperties
-        }
-      >
-        <div className="shell gallery-section gallery-section--overlay">
-          <motion.div className="gallery-section__heading" {...fadeUp}>
-            <span className="section-kicker">Projetos selecionados</span>
-            <h2>Interfaces, estruturas e experiências que mostram como essa direção ganha forma.</h2>
-          </motion.div>
-
-          <div className="projects-carousel">
-            <div className="projects-carousel__track">
-              {[...galleryCards, ...galleryCards].map((item, index) => (
-                <motion.article
-                  key={`${item.image}-${index}`}
-                  className="carousel-project"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.4, delay: (index % galleryCards.length) * 0.05 }}
-                >
-                  <div className="carousel-project__media">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 70vw, 28vw"
-                    />
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </motion.section>
 
       <section id="contato" className="section contact-section">
         <div className="shell contact-block">

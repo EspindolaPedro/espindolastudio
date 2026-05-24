@@ -606,9 +606,9 @@ h3,
 
 .light-panel-section {
   position: relative;
-  min-height: 180vh;
+  min-height: auto;
   margin-top: -62vh;
-  padding: 0;
+  padding: 72px 0 56px;
   background: #f2efe9;
   z-index: 5;
   border-top-left-radius: 36px;
@@ -618,9 +618,9 @@ h3,
 }
 
 .light-panel {
-  position: sticky;
-  top: 86px;
-  min-height: calc(100vh - 110px);
+  position: relative;
+  top: 0;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -745,6 +745,34 @@ h3,
   max-width: 940px;
 }
 
+.projects-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 72px;
+  padding-bottom: 72px;
+  background: transparent;
+  color: var(--text);
+  z-index: 1;
+}
+
+.gallery-section--standard {
+  position: relative;
+  min-height: auto;
+}
+
+.gallery-section--standard .section-kicker,
+.gallery-section--standard h2 {
+  color: var(--text);
+}
+
+.gallery-section--standard .projects-carousel::before {
+  background: linear-gradient(90deg, var(--background) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.gallery-section--standard .projects-carousel::after {
+  background: linear-gradient(270deg, var(--background) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
 .dark-transition-section {
   position: relative;
   min-height: 120vh;
@@ -802,18 +830,30 @@ h3,
 
 .projects-carousel__track {
   display: flex;
-  gap: 2px;
   width: max-content;
-  animation: projects-marquee 30s linear infinite;
+  animation: projects-marquee 36s linear infinite;
+}
+
+.projects-carousel:hover .projects-carousel__track,
+.projects-carousel:focus-within .projects-carousel__track {
+  animation-play-state: paused;
+}
+
+.projects-carousel__group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+  padding-right: 12px;
+  width: max-content;
 }
 
 .carousel-project {
-  flex: 0 0 520px;
+  flex: 0 0 clamp(230px, 21vw, 280px);
 }
 
 .carousel-project__media {
   position: relative;
-  min-height: 680px;
+  height: clamp(520px, 48vw, 640px);
   overflow: visible;
   border: 0;
   border-radius: 0;
@@ -1034,7 +1074,7 @@ h3,
     transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-50% - 9px));
+    transform: translateX(-50%);
   }
 }
 
@@ -1224,11 +1264,11 @@ h3,
   }
 
   .carousel-project {
-    flex-basis: 360px;
+    flex-basis: 180px;
   }
 
   .carousel-project__media {
-    min-height: 500px;
+    height: 400px;
   }
 
   .contact-block {
