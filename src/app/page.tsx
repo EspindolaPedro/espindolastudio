@@ -9,7 +9,7 @@ import { SEOStructuredData } from "./_components/SEOStructuredData";
 import { MobileMenu } from "./_components/MobileMenu";
 
 const navItems = [
-  { label: "Servicos", href: "#servicos" },
+  { label: "Serviços", href: "#servicos" },
   { label: "Arquitetura", href: "#arquitetura" },
   { label: "Processo", href: "#processo" },
   { label: "Contato", href: "#contato" },
@@ -94,7 +94,32 @@ const galleryCards = [
   { image: "/projetos-realizados/Site institucional.png", title: "Site Institucional Profissional" },
 ];
 
+const serviceShowcaseCards = [
+  {
+    title: "Sites e landing pages",
+    text: "Páginas institucionais e comerciais com hierarquia clara, carregamento rápido e narrativa pensada para transformar visitantes em oportunidades.",
+    image: "/servicos/landingpages-e-sites.png",
+  },
+  {
+    title: "E-commerce",
+    text: "Lojas virtuais estruturadas para vender com mais confiança, do catálogo à experiência de compra e aos pontos de conversão.",
+    image: "/servicos/ecommerce.png",
+  },
+  {
+    title: "Sistemas e apps",
+    text: "Ferramentas sob medida para organizar operações, centralizar dados e reduzir tarefas manuais que travam o crescimento.",
+    image: "/servicos/sistemas-e-apps.png",
+  },
+  {
+    title: "Automação",
+    text: "Fluxos de atendimento, integrações e agentes inteligentes conectando canais, equipes e processos com mais continuidade.",
+    image: "/servicos/automacao-atendimento.png",
+  },
+];
+
 const carouselCopies = 2;
+const whatsappBudgetUrl =
+  "https://wa.me/+5567991593756?text=Ol%C3%A1%2C%20venho%20do%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
 
 const fadeUp = {
   initial: { opacity: 1, y: 0 },
@@ -157,18 +182,22 @@ export default function Home() {
         <div className="shell hero__grid">
           <motion.div className="hero__content hero__content--centered" {...fadeUp}>
             <h1>
-              Soluções tech para empresas que querem vender, automatizar e crescer
-              <span> com mais inteligencia.</span>
+              Soluções technológicas para empresas que querem vender, automatizar e crescer
+              <span> com mais inteligência.</span>
             </h1>
 
             <p className="hero__lead">
-              Estruturo operações digitais que unem técnologia, IA, sites
-              e tráfego pago para negocios que precisam de uma base mais eficiente e
-              profissional para escalar.
+              Te ajudo na sua operação com desenvolvimento de sites, automação, sistemas e tráfego pago para negócios que precisam de uma base mais eficiente e
+              profissional.
             </p>
 
             <div className="hero__actions">
-              <Link href="#contato" className="button">
+              <Link
+                href={whatsappBudgetUrl}
+                className="button"
+                target="_blank"
+                rel="noreferrer"
+              >
                 Solicitar projeto estrategico
               </Link>
             </div>
@@ -179,8 +208,8 @@ export default function Home() {
       <section className="section projects-section">
         <div className="shell gallery-section gallery-section--standard">
           <motion.div className="gallery-section__heading" {...fadeUp}>
-            <span className="section-kicker">Projetos selecionados</span>
-            <h2>Interfaces, estruturas e experiências que mostram como essa direção ganha forma.</h2>
+            <span className="section-kicker">Projetos Reais</span>
+            <h2>Você não precisa imaginar o resultado.</h2>
           </motion.div>
 
           <div
@@ -222,6 +251,52 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="servicos" className="section service-showcase-section">
+        <div className="shell service-showcase">
+          <motion.div
+            className="service-showcase__heading"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.55, ease: easeOut }}
+          >
+            <span className="section-kicker">O que eu construo</span>
+            <h2>Projetos digitais para vender, operar e escalar com mais estrutura.</h2>
+            <p>
+              Cada entrega combina design, tecnologia e performance para resolver um ponto real
+              da operação: presença, venda, gestão ou atendimento.
+            </p>
+          </motion.div>
+
+          <div className="service-showcase__grid">
+            {serviceShowcaseCards.map((item, index) => (
+              <motion.article
+                key={item.title}
+                className="service-showcase-card"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.22 }}
+                transition={{ duration: 0.5, delay: index * 0.08, ease: easeOut }}
+              >
+                <div className="service-showcase-card__media">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 540px"
+                  />
+                </div>
+                <div className="service-showcase-card__content">
+                  <span>0{index + 1}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section--compact">
         <div className="shell manifesto-block">
           <motion.div className="manifesto-block__heading" {...fadeUp}>
@@ -231,7 +306,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="servicos" className="section section--compact">
+      <section className="section section--compact">
         <div className="shell service-statements">
           <div className="service-statements__divider" />
           {serviceCards.map((card, index) => (
@@ -371,7 +446,7 @@ export default function Home() {
             <p className="contact-actions__label">Iniciar conversa</p>
             <div className="contact-actions__links ">
               <Link
-                href="https://wa.me/67991593756?text=Olá, venho do site e gostaria de realizar um orçamento."
+                href={whatsappBudgetUrl}
                 className="contact-link flex gap-4 items-center justify-cente my-4"
                 target="_blank"
                 rel="noreferrer"
