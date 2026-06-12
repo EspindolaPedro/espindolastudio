@@ -9,14 +9,30 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
-const navItems = [
-  { label: "Servicos", href: "#servicos" },
-  { label: "Arquitetura", href: "#arquitetura" },
-  { label: "Processo", href: "#processo" },
-  { label: "Contato", href: "#contato" },
-];
+type Locale = "pt" | "en";
 
-export function MobileMenu() {
+type NavItem = {
+  label: string;
+  href: string;
+};
+
+type MobileMenuProps = {
+  navItems: readonly NavItem[];
+  ctaLabel: string;
+  menuAriaLabel: string;
+  languageAriaLabel: string;
+  locale: Locale;
+  onLocaleChange: (locale: Locale) => void;
+};
+
+export function MobileMenu({
+  navItems,
+  ctaLabel,
+  menuAriaLabel,
+  languageAriaLabel,
+  locale,
+  onLocaleChange,
+}: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -70,7 +86,7 @@ export function MobileMenu() {
         style={{
           scale: isOpen ? "0.7" : "1",
         }}
-        aria-label="Abrir menu"
+        aria-label={menuAriaLabel}
       >
         <motion.span
           animate={{ rotate: isOpen ? 45 : 0}}
@@ -146,6 +162,24 @@ export function MobileMenu() {
               {/* Divider */}
               <div className="mobile-menu__divider" />
 
+              <motion.div
+                variants={itemVariants}
+                className="mobile-menu__language"
+                aria-label={languageAriaLabel}
+              >
+                {(["pt", "en"] as Locale[]).map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={item === locale ? "is-active" : ""}
+                    onClick={() => onLocaleChange(item)}
+                    aria-pressed={item === locale}
+                  >
+                    {item.toUpperCase()}
+                  </button>
+                ))}
+              </motion.div>
+
               {/* CTA Button */}
               <motion.div variants={itemVariants} className="mobile-menu__cta">
                 <Link
@@ -153,7 +187,7 @@ export function MobileMenu() {
                   className="mobile-menu__button"
                   onClick={() => setIsOpen(false)}
                 >
-                  <span>Solicitar projeto</span>
+                  <span>{ctaLabel}</span>
                   <motion.svg
                     className="mobile-menu__arrow"
                     viewBox="0 0 24 24"
