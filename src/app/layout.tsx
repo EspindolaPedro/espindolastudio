@@ -156,7 +156,7 @@ export default function RootLayout({
     ],
     priceRange: "R$$ - R$$$",
     sameAs: [
-      "https://www.instagram.com/espindolastudio",
+      "https://www.instagram.com/eupedroespindola",
       "https://www.linkedin.com/company/espindolastudio",
       "https://www.facebook.com/espindolastudio",
     ],

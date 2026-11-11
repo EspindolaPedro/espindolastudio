@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O dilema do dono</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/metropolis-2" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000; --surface:#0A0B0F; --surface2:#101116;
+    --purple:#7C06DD; --purpleDeep:#430377; --glow:#9616FF;
+    --text:#F5F7FB; --muted:#9EA6B3; --border:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#000;width:1080px;height:1350px;overflow:hidden}
+  body{font-family:Inter,sans-serif;color:var(--text)}
+  .slide{display:none;position:relative;width:1080px;height:1350px;background:var(--bg);overflow:hidden;padding:0 96px;flex-direction:column;justify-content:center}
+  .slide:target{display:flex}
+  /* grid + glow, same as the site */
+  .slide::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:88px 88px;
+    -webkit-mask-image:radial-gradient(circle at 50% 45%,#000 25%,transparent 78%);mask-image:radial-gradient(circle at 50% 45%,#000 25%,transparent 78%)}
+  .slide::after{content:"";position:absolute;width:900px;height:900px;border-radius:50%;
+    background:radial-gradient(circle,rgba(124,6,221,.30),rgba(67,3,119,.10) 45%,transparent 70%);
+    filter:blur(40px);right:-380px;top:-320px}
+  .slide.glow-low::after{top:auto;bottom:-420px;left:-360px;right:auto}
+  .inner{position:relative;z-index:1}
+  .head{display:flex;align-items:center;gap:24px;margin-bottom:48px}
+  .avatar{width:96px;height:96px;border-radius:50%;flex:none;
+    background:linear-gradient(135deg,var(--purpleDeep),var(--purple) 55%,var(--glow));
+    display:grid;place-items:center;font-family:Metropolis,Inter,sans-serif;font-weight:800;font-size:36px;letter-spacing:-1px;
+    box-shadow:0 0 0 3px #000,0 0 0 5px rgba(150,22,255,.55)}
+  .name{font-family:Metropolis,Inter,sans-serif;font-weight:700;font-size:40px;line-height:1.1}
+  .handle{color:var(--muted);font-size:30px;margin-top:4px}
+  p{font-size:50px;line-height:1.32;font-weight:500;letter-spacing:-.4px}
+  p + p{margin-top:34px}
+  .hl{color:#C77DFF}
+  .strong{font-weight:700}
+  .muted{color:var(--muted)}
+  .rows{margin-top:40px;display:flex;flex-direction:column;gap:18px}
+  .row{display:flex;align-items:center;gap:22px;font-size:44px;font-weight:600}
+  .row .a{color:var(--text)} .row .arr{color:var(--glow);font-weight:700} .row .b{color:var(--muted);font-weight:500}
+  .card{margin-top:48px;border:1px solid var(--border);border-radius:28px;background:rgba(10,11,15,.85);overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(124,6,221,.12)}
+  .card-h{background:linear-gradient(90deg,var(--purpleDeep),var(--purple));padding:22px 32px;font-size:30px;font-weight:600;display:flex;gap:14px;align-items:center}
+  .card-h .dot{width:14px;height:14px;border-radius:50%;background:#fff;opacity:.85}
+  .item{display:flex;justify-content:space-between;align-items:center;padding:26px 32px;font-size:36px;border-top:1px solid var(--border)}
+  .item:first-of-type{border-top:0}
+  .tag{font-size:26px;font-weight:600;color:#C77DFF;background:rgba(124,6,221,.16);border:1px solid rgba(150,22,255,.35);padding:8px 18px;border-radius:999px}
+  .kw{display:inline-block;background:linear-gradient(135deg,var(--purpleDeep),var(--purple) 55%,var(--glow));color:#fff;padding:4px 22px;border-radius:16px;font-weight:700}
+  .foot{position:absolute;z-index:1;left:96px;right:96px;bottom:64px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:26px}
+  .foot .brand{font-family:Metropolis,Inter,sans-serif;font-weight:700;letter-spacing:.5px;color:#fff;opacity:.75}
+  .foot .swipe{display:flex;align-items:center;gap:10px}
+  .pager{display:flex;gap:10px}
+  .pager i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.18)}
+  .pager i.on{background:var(--glow);width:34px;border-radius:999px}
+</style>
+</head>
+<body>
+
+<!-- 1 CAPA -->
+<section class="slide" id="s1"><div class="inner">
+  <div class="head"><div class="avatar">PE</div><div><div class="name">Pedro Espindola</div><div class="handle">@eupedroespindola</div></div></div>
+  <p class="strong">O dilema de todo dono de negócio:</p>
+  <div class="rows">
+    <div class="row"><span class="a">Atende o WhatsApp</span><span class="arr">→</span><span class="b">não vende.</span></div>
+    <div class="row"><span class="a">Vende</span><span class="arr">→</span><span class="b">não atende.</span></div>
+    <div class="row"><span class="a">Contrata</span><span class="arr">→</span><span class="b">o custo sobe.</span></div>
+    <div class="row"><span class="a">Não contrata</span><span class="arr">→</span><span class="b">faz tudo sozinho.</span></div>
+  </div>
+</div>
+<div class="foot"><span class="brand">ESPINDOLA STUDIO</span><span class="swipe">arrasta →</span></div></section>
+
+<!-- 2 -->
+<section class="slide glow-low" id="s2"><div class="inner">
+  <div class="head"><div class="avatar">PE</div><div><div class="name">Pedro Espindola</div><div class="handle">@eupedroespindola</div></div></div>
+  <p>E no fim do dia a conta é sempre a mesma:</p>
+  <p class="strong">você virou o <span class="hl">gargalo</span> da sua própria empresa.</p>
+  <p class="muted">Se você para, tudo para.</p>
+</div>
+<div class="foot"><span class="brand">ESPINDOLA STUDIO</span><div class="pager"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+
+<!-- 3 -->
+<section class="slide" id="s3"><div class="inner">
+  <div class="head"><div class="avatar">PE</div><div><div class="name">Pedro Espindola</div><div class="handle">@eupedroespindola</div></div></div>
+  <p>A saída não é trabalhar mais.</p>
+  <p class="strong">É tirar de você tudo o que <span class="hl">se repete.</span></p>
+</div>
+<div class="foot"><span class="brand">ESPINDOLA STUDIO</span><div class="pager"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div></section>
+
+<!-- 4 -->
+<section class="slide glow-low" id="s4"><div class="inner">
+  <div class="head"><div class="avatar">PE</div><div><div class="name">Pedro Espindola</div><div class="handle">@eupedroespindola</div></div></div>
+  <p>O que mais se repete numa empresa pequena:</p>
+  <div class="card">
+    <div class="card-h"><span class="dot"></span>tarefas-repetidas.md</div>
+    <div class="item"><span>Responder preço e horário</span><span class="tag">todo dia</span></div>
+    <div class="item"><span>Agendar e confirmar</span><span class="tag">todo dia</span></div>
+    <div class="item"><span>Mandar orçamento</span><span class="tag">toda hora</span></div>
+    <div class="item"><span>Chamar cliente que sumiu</span><span class="tag">esquecido</span></div>
+    <div class="item"><span>Avisar que o pedido saiu</span><span class="tag">todo dia</span></div>
+  </div>
+</div>
+<div class="foot"><span class="brand">ESPINDOLA STUDIO</span><div class="pager"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div></div></section>
+
+<!-- 5 -->
+<section class="slide" id="s5"><div class="inner">
+  <div class="head"><div class="avatar">PE</div><div><div class="name">Pedro Espindola</div><div class="handle">@eupedroespindola</div></div></div>
+  <p>Tudo isso uma automação faz por você.</p>
+  <p class="strong"><span class="hl">24 horas.</span> Sem férias. Sem esquecer ninguém.</p>
+  <p class="muted">E quando o cliente precisa de uma pessoa, ela te chama na hora.</p>
+</div>
+<div class="foot"><span class="brand">ESPINDOLA STUDIO</span><div class="pager"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div></div></section>
+
+<!-- 6 -->
+<section class="slide glow-low" id="s6"><div class="inner">
+  <div class="head"><div class="avatar">PE</div><div><div class="name">Pedro Espindola</div><div class="handle">@eupedroespindola</div></div></div>
+  <p>E você volta a fazer o que <span class="strong">só você</span> faz:</p>
+  <p class="strong"><span class="hl">vender, decidir e crescer.</span></p>
+</div>
+<div class="foot"><span class="brand">ESPINDOLA STUDIO</span><div class="pager"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div></div></section>
+
+<!-- 7 CTA -->
+<section class="slide" id="s7"><div class="inner">
+  <div class="head"><div class="avatar">PE</div><div><div class="name">Pedro Espindola</div><div class="handle">@eupedroespindola</div></div></div>
+  <p>Qual dessas tarefas mais te toma tempo hoje?</p>
+  <p>Comenta <span class="kw">DONO</span> que eu te mostro como tirar ela das suas costas.</p>
+  <p class="muted" style="font-size:36px">Diagnóstico gratuito • Campo Grande/MS e todo o Brasil</p>
+</div>
+<div class="foot"><span class="brand">ESPINDOLA STUDIO</span><div class="pager"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div></div></section>
+
+</body>
+</html>

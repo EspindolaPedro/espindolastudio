@@ -91,7 +91,7 @@ export function SEOStructuredData() {
     description:
       "Agência digital especializada em soluções tech, IA, sites e tráfego estratégico em Campo Grande, MS",
     sameAs: [
-      "https://www.instagram.com/espindolastudio",
+      "https://www.instagram.com/eupedroespindola",
       "https://www.linkedin.com/company/espindolastudio",
       "https://www.facebook.com/espindolastudio",
     ],
