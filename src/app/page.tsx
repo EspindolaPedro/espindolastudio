@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, easeOut } from "framer-motion";
-import Galaxy from "./_components/Galaxy";
-import { SEOStructuredData } from "./_components/SEOStructuredData";
 import { MobileMenu } from "./_components/MobileMenu";
+import { ProjectsCarousel } from "./_components/ProjectsCarousel";
+import { WhatsAppButton } from "./_components/WhatsAppButton";
 
 const navItems = [
   { label: "Serviços", href: "#servicos" },
   { label: "Arquitetura", href: "#arquitetura" },
   { label: "Processo", href: "#processo" },
+  { label: "Tráfego pago", href: "/trafego-pago" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -81,7 +82,8 @@ const processCards = [
 ];
 
 const galleryCards = [
-  { image: "/projetos-realizados/menuagora.png", title: "Menu Agora - Gestão de Cardápios" },
+  { image: "/projetos-realizados/ecomm-uniformes-mundial.webp", title: "E-commerce Uniformes Mundial" },
+  { image: "/projetos-realizados/menuagora.webp", title: "Menu Agora - Gestão de Cardápios" },
   { image: "/projetos-realizados/ecomm-goldenlife.png", title: "E-commerce Golden Life" },
   { image: "/projetos-realizados/ecomm-rarimodas.png", title: "E-commerce Rari Modas" },
   { image: "/projetos-realizados/gymturbo.png", title: "Gym Turbo - Academia Digital" },
@@ -117,7 +119,6 @@ const serviceShowcaseCards = [
   },
 ];
 
-const carouselCopies = 2;
 const whatsappBudgetUrl =
   "https://wa.me/+5567991593756?text=Ol%C3%A1%2C%20venho%20do%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
 
@@ -139,28 +140,34 @@ const pageCopy = {
       languageAria: "Selecionar idioma",
     },
     hero: {
+      kicker: "Tecnologia e tráfego pago",
       title: "Soluções tecnológicas para empresas que querem vender, automatizar e crescer",
       highlight: " com mais inteligência.",
       lead: "Te ajudo na sua operação com desenvolvimento de sites, automação, sistemas e tráfego pago para negócios que precisam de uma base mais eficiente e profissional.",
-      cta: "Solicitar projeto estratégico",
+      cta: "Solicitar um projeto",
+      secondary: "Ver projetos",
     },
     projects: {
       kicker: "Projetos Reais",
-      title: "Você não precisa imaginar o resultado.",
+      title: "Você não precisa",
+      accent: "imaginar o resultado.",
       aria: "Projetos realizados",
     },
     showcase: {
       kicker: "O que eu construo",
-      title: "Projetos digitais para vender, operar e escalar com mais estrutura.",
+      title: "Projetos digitais para vender, operar e",
+      accent: "escalar com estrutura.",
       text: "Cada entrega combina design, tecnologia e performance para resolver um ponto real da operação: presença, venda, gestão ou atendimento.",
     },
     manifesto: {
       kicker: "Automação com estrutura",
-      title: "Somos arquitetos de soluções.",
+      title: "Somos",
+      accent: "arquitetos de soluções.",
     },
     architectureIntro: {
       kicker: "Arquitetura do Sistema",
-      title: "A evolução do negócio acontece quando a estrutura para de brigar com a operação.",
+      title: "A evolução acontece quando a estrutura",
+      accent: "para de brigar com a operação.",
       text: "O projeto precisa ligar diagnóstico, implementação e melhoria contínua. Essa é a lógica por trás de cada entrega.",
       phase: "Fase",
     },
@@ -171,12 +178,14 @@ const pageCopy = {
     },
     process: {
       kicker: "O que os clientes obtêm",
-      title: "Uma base mais inteligente para operar, vender e crescer.",
+      title: "Uma base mais inteligente para",
+      accent: "operar, vender e crescer.",
       text: "Quando tecnologia, atendimento e aquisição passam a trabalhar juntos, o negócio ganha mais clareza, continuidade e consistência operacional.",
     },
     contact: {
       kicker: "Contato",
-      title: "Se a operação precisa de mais clareza, o próximo passo é conversar sobre a estrutura certa.",
+      title: "Se a operação precisa de mais clareza,",
+      accent: "o próximo passo é conversar.",
       text: "O ponto de partida é entender o contexto, os gargalos e o que precisa ser conectado para o negócio operar melhor.",
       label: "Iniciar conversa",
       meta: "Sites, automações, IA e Tráfego Pago",
@@ -192,6 +201,7 @@ const pageCopy = {
       { label: "Services", href: "#servicos" },
       { label: "Architecture", href: "#arquitetura" },
       { label: "Process", href: "#processo" },
+      { label: "Paid traffic", href: "/trafego-pago" },
       { label: "Contact", href: "#contato" },
     ],
     serviceCards: [
@@ -255,7 +265,8 @@ const pageCopy = {
       },
     ],
     galleryCards: [
-      { image: "/projetos-realizados/menuagora.png", title: "Menu Agora - Menu Management" },
+      { image: "/projetos-realizados/ecomm-uniformes-mundial.webp", title: "Uniformes Mundial E-commerce" },
+      { image: "/projetos-realizados/menuagora.webp", title: "Menu Agora - Menu Management" },
       { image: "/projetos-realizados/ecomm-goldenlife.png", title: "Golden Life E-commerce" },
       { image: "/projetos-realizados/ecomm-rarimodas.png", title: "Rari Modas E-commerce" },
       { image: "/projetos-realizados/gymturbo.png", title: "Gym Turbo - Digital Gym" },
@@ -296,28 +307,34 @@ const pageCopy = {
       languageAria: "Select language",
     },
     hero: {
+      kicker: "Technology and paid traffic",
       title: "Technology solutions for companies that want to sell, automate and grow",
       highlight: " with more intelligence.",
       lead: "I help your operation with website development, automation, systems and paid traffic for businesses that need a more efficient and professional foundation.",
-      cta: "Request strategic project",
+      cta: "Request a project",
+      secondary: "See projects",
     },
     projects: {
       kicker: "Real Projects",
-      title: "You do not have to imagine the outcome.",
+      title: "You do not have to",
+      accent: "imagine the outcome.",
       aria: "Completed projects",
     },
     showcase: {
       kicker: "What I build",
-      title: "Digital projects to sell, operate and scale with more structure.",
+      title: "Digital projects to sell, operate and",
+      accent: "scale with structure.",
       text: "Each delivery combines design, technology and performance to solve a real point in the operation: presence, sales, management or support.",
     },
     manifesto: {
       kicker: "Automation with structure",
-      title: "We are solution architects.",
+      title: "We are",
+      accent: "solution architects.",
     },
     architectureIntro: {
       kicker: "System Architecture",
-      title: "Business evolution happens when the structure stops fighting the operation.",
+      title: "Evolution happens when the structure",
+      accent: "stops fighting the operation.",
       text: "The project needs to connect diagnosis, implementation and continuous improvement. That is the logic behind every delivery.",
       phase: "Phase",
     },
@@ -328,12 +345,14 @@ const pageCopy = {
     },
     process: {
       kicker: "What clients get",
-      title: "A smarter base to operate, sell and grow.",
+      title: "A smarter base to",
+      accent: "operate, sell and grow.",
       text: "When technology, support and acquisition start working together, the business gains more clarity, continuity and operational consistency.",
     },
     contact: {
       kicker: "Contact",
-      title: "If the operation needs more clarity, the next step is to talk about the right structure.",
+      title: "If the operation needs more clarity,",
+      accent: "the next step is to talk.",
       text: "The starting point is understanding the context, bottlenecks and what needs to be connected so the business can operate better.",
       label: "Start conversation",
       meta: "Websites, automations, AI and Paid Traffic",
@@ -361,6 +380,15 @@ export default function Home() {
     offset: ["start 0.8", "end 0.25"],
   });
   const timelineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  // Painel escuro sobe por cima do texto "A evolução é inevitável"
+  const processRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: processProgress } = useScroll({
+    target: processRef,
+    offset: ["start end", "start start"],
+  });
+  const evolutionScale = useTransform(processProgress, [0, 1], [1, 0.9]);
+  const evolutionOpacity = useTransform(processProgress, [0.2, 1], [1, 0.15]);
   const copy = pageCopy[locale];
 
   useEffect(() => {
@@ -383,11 +411,10 @@ export default function Home() {
 
   return (
     <main className="page-shell">
-      <SEOStructuredData />
       <header className="site-header">
         <div className="shell site-header__inner">
-          <Link href="#top" className="brand-mark" aria-label="Espindola Studio">
-            <Image src="/svg/logo.svg" alt="Espindola Studio" width={118} height={29} />
+          <Link href="#top" className="brand-mark" aria-label="Espindola Tech">
+            <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={118} height={29} />
           </Link>
 
           <nav className="nav-links" aria-label={copy.header.navAria}>
@@ -413,7 +440,7 @@ export default function Home() {
               ))}
             </div>
 
-            <Link href="#contato" className="button button--ghost">
+            <Link href="#contato" className="button button--small">
               {copy.header.cta}
             </Link>
           </div>
@@ -428,93 +455,44 @@ export default function Home() {
         </div>
       </header>
 
-      <section id="top" className="hero hero--reference">
-        <div className="hero__galaxy">
-          <Galaxy
-            starSpeed={2.1}
-            density={2.1}
-            hueShift={140}
-            speed={0}
-            glowIntensity={0.15}
-            saturation={0}
-            mouseRepulsion={false}
-            repulsionStrength={2}
-            twinkleIntensity={0.3}
-            rotationSpeed={0.1}
-            transparent
-          />
-        </div>
-        <div className="hero__bg hero__bg--left" />
-        <div className="hero__bg hero__bg--right" />
+      <section id="top" className="hero">
+        <div className="hero__glow" aria-hidden="true" />
 
-        <div className="shell hero__grid">
-          <motion.div className="hero__content hero__content--centered" {...fadeUp}>
+        <div className="shell">
+          <motion.div
+            className="hero__content"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: easeOut }}
+          >
+            <span className="section-kicker section-kicker--small">{copy.hero.kicker}</span>
             <h1>
               {copy.hero.title}
-              <span>{copy.hero.highlight}</span>
+              <em>{copy.hero.highlight}</em>
             </h1>
 
-            <p className="hero__lead">
-              {copy.hero.lead}
-            </p>
+            <p className="hero__lead">{copy.hero.lead}</p>
 
             <div className="hero__actions">
-              <Link
-                href={whatsappBudgetUrl}
-                className="button"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {copy.hero.cta}
+              <WhatsAppButton href={whatsappBudgetUrl} label={copy.hero.cta} />
+              <Link href="#projetos" className="button button--ghost">
+                {copy.hero.secondary}
               </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="section projects-section">
+      <section id="projetos" className="section projects-section">
         <div className="shell gallery-section gallery-section--standard">
           <motion.div className="gallery-section__heading" {...fadeUp}>
             <span className="section-kicker">{copy.projects.kicker}</span>
-            <h2>{copy.projects.title}</h2>
+            <h2>
+              {copy.projects.title} <em>{copy.projects.accent}</em>
+            </h2>
           </motion.div>
 
-          <div
-            className="projects-carousel"
-            role="region"
-            aria-label={copy.projects.aria}
-          >
-            <div className="projects-carousel__track">
-              {Array.from({ length: carouselCopies }, (_, copyIndex) => (
-                <div
-                  key={`projects-copy-${copyIndex}`}
-                  className="projects-carousel__group"
-                  aria-hidden={copyIndex > 0}
-                >
-                  {copy.galleryCards.map((item, index) => (
-                    <motion.article
-                      key={`${item.image}-${copyIndex}-${index}`}
-                      className="carousel-project"
-                      initial={{ opacity: 1, y: 0 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.4, delay: index * 0.05 }}
-                    >
-                      <div className="carousel-project__media">
-                        <Image
-                          src={item.image}
-                          alt={item.title}
-                          fill
-                          draggable={false}
-                          sizes="(max-width: 768px) 70vw, 28vw"
-                        />
-                      </div>
-                    </motion.article>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
+          <ProjectsCarousel items={copy.galleryCards} ariaLabel={copy.projects.aria} />
         </div>
       </section>
 
@@ -528,7 +506,9 @@ export default function Home() {
             transition={{ duration: 0.55, ease: easeOut }}
           >
             <span className="section-kicker">{copy.showcase.kicker}</span>
-            <h2>{copy.showcase.title}</h2>
+            <h2>
+              {copy.showcase.title} <em>{copy.showcase.accent}</em>
+            </h2>
             <p>{copy.showcase.text}</p>
           </motion.div>
 
@@ -565,7 +545,9 @@ export default function Home() {
         <div className="shell manifesto-block">
           <motion.div className="manifesto-block__heading" {...fadeUp}>
             <span className="section-kicker">{copy.manifesto.kicker}</span>
-            <h2>{copy.manifesto.title}</h2>
+            <h2>
+              {copy.manifesto.title} <em>{copy.manifesto.accent}</em>
+            </h2>
           </motion.div>
         </div>
       </section>
@@ -612,7 +594,9 @@ export default function Home() {
         <div className="shell architecture-layout">
           <motion.div className="architecture-intro architecture-intro--centered" {...fadeUp}>
             <span className="section-kicker">{copy.architectureIntro.kicker}</span>
-            <h2>{copy.architectureIntro.title}</h2>
+            <h2>
+              {copy.architectureIntro.title} <em>{copy.architectureIntro.accent}</em>
+            </h2>
             <p>{copy.architectureIntro.text}</p>
           </motion.div>
 
@@ -649,22 +633,25 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="evolution-stack">
       <section className="section evolution-banner">
-        <div className="shell">
+        <motion.div className="shell" style={{ scale: evolutionScale, opacity: evolutionOpacity }}>
           <motion.div className="evolution-banner__content" {...fadeUp}>
             <p>{copy.evolution.intro}</p>
             <h2>{copy.evolution.title}</h2>
             <span>{copy.evolution.text}</span>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
-      <section id="processo" className="light-panel-section">
+      <section id="processo" ref={processRef} className="light-panel-section">
         <div className="shell light-panel">
           <div className="light-panel__header">
             <div className="light-panel__heading">
-              <span>{copy.process.kicker}</span>
-              <h2>{copy.process.title}</h2>
+              <span className="section-kicker section-kicker--dark">{copy.process.kicker}</span>
+              <h2>
+                {copy.process.title} <em>{copy.process.accent}</em>
+              </h2>
             </div>
 
             <p className="light-panel__intro">
@@ -690,12 +677,15 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </div>
 
       <section id="contato" className="section contact-section">
         <div className="shell contact-block">
           <motion.article className="contact-block__lead" {...fadeUp}>
             <span className="section-kicker">{copy.contact.kicker}</span>
-            <h2>{copy.contact.title}</h2>
+            <h2>
+              {copy.contact.title} <em>{copy.contact.accent}</em>
+            </h2>
             <p className="contact-block__text">
               {copy.contact.text}
             </p>
@@ -703,30 +693,7 @@ export default function Home() {
 
           <motion.aside className="contact-actions" {...fadeUp}>
             <p className="contact-actions__label">{copy.contact.label}</p>
-            <div className="contact-actions__links ">
-              <Link
-                href={whatsappBudgetUrl}
-                className="contact-link flex gap-4 items-center justify-cente my-4"
-                target="_blank"
-                rel="noreferrer"
-              >
-                WhatsApp
-
-                 <svg className="footer-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 19L19 5M19 5H9M19 5V15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-              </Link>
-              <Link
-                href="mailto:studioespindola@gmail.com"
-                className="contact-link flex gap-4 items-center justify-center"
-              >
-                studioespindola@gmail.com
-
-                <svg className="footer-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 19L19 5M19 5H9M19 5V15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-              </Link>
-            </div>
+            <WhatsAppButton href={whatsappBudgetUrl} label="Chamar no WhatsApp" className="wa-btn--block" />
             <address className="contact-actions__meta">
               <span>Campo Grande, MS</span>
               <span>{copy.contact.meta}</span>
@@ -739,8 +706,8 @@ export default function Home() {
         <div className="shell site-footer__inner">
           <section className="site-footer__top">
             <article className="site-footer__brand">
-              <Link href="#top" className="brand-mark" aria-label="Espindola Studio">
-                <Image src="/svg/logo.svg" alt="Espindola Studio" width={118} height={29} />
+              <Link href="#top" className="brand-mark" aria-label="Espindola Tech">
+                <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={118} height={29} />
               </Link>
               <p>
                 {copy.footer.text}
@@ -761,11 +728,18 @@ export default function Home() {
                
 
                 <div className="footer-divider" />
-                <Link href="https://www.instagram.com/eupedroespindola_/" target="_blank" rel="noreferrer" className="footer-contact-link">
-                  <span>Instagram</span>
-                  <svg className="footer-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 19L19 5M19 5H9M19 5V15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                <Link
+                  href="https://www.instagram.com/eupedroespindola/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="footer-contact-link footer-contact-link--instagram"
+                >
+                  <svg className="footer-instagram-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
                   </svg>
+                  <span>Instagram</span>
                 </Link>
               </div>
               <p>Campo Grande, MS</p>
@@ -773,7 +747,7 @@ export default function Home() {
           </section>
 
           <div className="site-footer__bottom">
-            <span>Espindola Studio</span>
+            <span>Espindola Tech</span>
             <span>{copy.footer.bottom}</span>
           </div>
         </div>

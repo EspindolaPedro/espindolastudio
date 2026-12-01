@@ -1,0 +1,361 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { motion, easeOut } from "framer-motion";
+import { RevealButton, ArrowUpRightIcon } from "../_components/RevealButton";
+import "./trafego.css";
+
+const DAILY_BUDGET = "R$ 20 a 30";
+
+const reveal = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.55, ease: easeOut },
+};
+
+const benefits = [
+  {
+    title: "Clientes lucrativos",
+    text: "Campanhas pensadas para atrair quem compra, não só curtidas e cliques que não viram venda.",
+    icon: <TargetIcon />,
+  },
+  {
+    title: "Análise diária",
+    text: "Acompanho suas campanhas todos os dias e ajusto verba, público e criativos com base em dados.",
+    icon: <ChartIcon />,
+  },
+  {
+    title: "Relatórios claros",
+    text: "Você sabe exatamente quanto investiu, quantos contatos chegaram e quanto custou cada um.",
+    icon: <ReportIcon />,
+  },
+  {
+    title: "Público certo",
+    text: "Segmentação por região, interesses e comportamento para falar com quem tem perfil de cliente.",
+    icon: <UsersIcon />,
+  },
+  {
+    title: "Criativos que convertem",
+    text: "Orientação de anúncios, copy e ofertas para chamar atenção e gerar ação.",
+    icon: <SparkIcon />,
+  },
+  {
+    title: "Meta & Google Ads",
+    text: "Instagram, Facebook e Google trabalhando juntos para sua marca aparecer onde o cliente está.",
+    icon: <GlobeIcon />,
+  },
+];
+
+const steps = [
+  {
+    title: "Tornar a sua marca conhecida",
+    text: "Os anúncios colocam sua empresa na frente de milhares de pessoas da sua região que ainda não te conhecem.",
+  },
+  {
+    title: "Atrair pessoas interessadas",
+    text: "Com a segmentação certa, quem chega até você já tem interesse no que você vende. O contato é mais quente.",
+  },
+  {
+    title: "Transformar em vendas",
+    text: "Direcionamos esse público para WhatsApp, site ou loja, medimos tudo e escalamos o que dá resultado.",
+  },
+];
+
+export default function TrafegoPagoPage() {
+  return (
+    <main className="page-shell tp">
+      <header className="site-header">
+        <div className="shell site-header__inner">
+          <Link href="/" className="brand-mark" aria-label="Espindola Tech, página inicial">
+            <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={118} height={29} />
+          </Link>
+          <nav className="nav-links" aria-label="Navegação da página">
+            <Link href="#beneficios">Benefícios</Link>
+            <Link href="#como-funciona">Como funciona</Link>
+            <Link href="#investimento">Investimento</Link>
+          </nav>
+          <Link href="/formulario" className="button button--small tp-header-cta">
+            Quero vender mais
+          </Link>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="hero tp-hero">
+        <div className="hero__glow" aria-hidden="true" />
+        <div className="shell">
+          <motion.div
+            className="hero__content"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: easeOut }}
+          >
+            <span className="section-kicker section-kicker--small">Tráfego pago · Meta &amp; Google</span>
+            <h1>
+              Venda o triplo em 30 dias usando apenas <em>anúncios online.</em>
+            </h1>
+            <p className="hero__lead">
+              Estratégia, campanhas e análise diária para sua empresa atrair clientes lucrativos todos os dias,
+              sem depender de indicação ou sorte.
+            </p>
+            <div className="hero__actions">
+              <RevealButton
+                href="/formulario"
+                label="Quero alavancar meu faturamento"
+                icon={<ArrowUpRightIcon />}
+                className="wa-btn--accent"
+              />
+              <Link href="#como-funciona" className="button button--ghost">
+                Como funciona
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* BENEFÍCIOS */}
+      <section id="beneficios" className="section">
+        <div className="shell">
+          <motion.div className="tp-heading" {...reveal}>
+            <span className="section-kicker">Benefícios</span>
+            <h2>
+              Anúncios que geram <em>alcance, seguidores e vendas.</em>
+            </h2>
+            <p>
+              Mais gente te conhecendo, mais engajamento no perfil e, principalmente, mais clientes. Cada real investido
+              trabalha para o crescimento da sua empresa.
+            </p>
+          </motion.div>
+
+          <div className="tp-benefits">
+            {benefits.map((item, index) => (
+              <motion.article
+                key={item.title}
+                className="tp-card"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.06, ease: easeOut }}
+              >
+                <div className="tp-card__icon">{item.icon}</div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* COMO FUNCIONA */}
+      <section id="como-funciona" className="section tp-how">
+        <div className="shell">
+          <motion.div className="tp-heading" {...reveal}>
+            <span className="section-kicker">Como funciona</span>
+            <h2>
+              Como funciona o <em>tráfego pago?</em>
+            </h2>
+            <p>
+              Tráfego pago é pagar para o Instagram, Facebook e Google mostrarem a sua empresa para as pessoas certas.
+              Em vez de esperar o cliente te achar, você vai até ele.
+            </p>
+          </motion.div>
+
+          <div className="tp-steps">
+            {steps.map((item, index) => (
+              <motion.article
+                key={item.title}
+                className="tp-step"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: index * 0.1, ease: easeOut }}
+              >
+                <span className="tp-step__number">0{index + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* INVESTIMENTO */}
+      <section id="investimento" className="tp-invest-section">
+        <div className="shell">
+          <div className="light-panel tp-invest">
+            <motion.div className="tp-heading tp-heading--dark" {...reveal}>
+              <span className="section-kicker section-kicker--dark">Investimento</span>
+              <h2>
+                Para anunciar, existem <em>dois tipos de investimento.</em>
+              </h2>
+              <p>Transparência desde o início: você sabe exatamente para onde vai cada real.</p>
+            </motion.div>
+
+            <div className="tp-invest__grid">
+              <motion.article className="tp-invest-card" {...reveal}>
+                <span className="tp-invest-card__tag">01 · Verba</span>
+                <h3>Verba de anúncios</h3>
+                <p>
+                  É o valor pago diretamente ao Meta (Instagram/Facebook) ou Google para exibir seus anúncios. Esse
+                  dinheiro vai para a plataforma, não para mim.
+                </p>
+                <div className="tp-invest-card__price">
+                  <span className="tp-invest-card__label">entre</span>
+                  <span className="tp-invest-card__value">
+                    <strong>{DAILY_BUDGET}</strong>
+                    <small>/dia</small>
+                  </span>
+                </div>
+              </motion.article>
+
+              <motion.article className="tp-invest-card tp-invest-card--featured" {...reveal}>
+                <span className="tp-invest-card__tag">02 · Mão de obra</span>
+                <h3>Gestão das campanhas</h3>
+                <p>
+                  Estratégia, criação e configuração das campanhas, análise diária, otimizações e relatórios. É o
+                  trabalho que transforma verba em vendas.
+                </p>
+                <div className="tp-invest-card__price">
+                  <span className="tp-invest-card__label">planos a partir de</span>
+                  <span className="tp-invest-card__value">
+                    <strong>R$ 597</strong>
+                    <small>/mês</small>
+                  </span>
+                </div>
+              </motion.article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA PARA O FORMULÁRIO */}
+      <section id="formulario" className="section tp-cta-section">
+        <div className="shell">
+          <motion.div className="tp-cta" {...reveal}>
+            <span className="section-kicker">Próximo passo</span>
+            <h2>
+              Chegou a hora de alavancar o faturamento da sua empresa com <em>anúncios online!</em>
+            </h2>
+            <p>
+              Responda algumas perguntas rápidas. Com elas eu entendo o momento do seu negócio e te mostro o caminho
+              mais rápido para vender mais.
+            </p>
+            <RevealButton
+              href="/formulario"
+              label="Quero alavancar meu faturamento"
+              icon={<ArrowUpRightIcon />}
+              className="wa-btn--accent tp-cta__button"
+            />
+            <ul className="tp-cta__list">
+              <li>Leva menos de 2 minutos</li>
+              <li>Análise feita por mim, pessoalmente</li>
+              <li>Retorno pelo WhatsApp</li>
+            </ul>
+          </motion.div>
+        </div>
+      </section>
+
+
+      <footer className="tp-footer">
+        <div className="shell">
+          <div className="tp-footer__top">
+            <div className="tp-footer__brand">
+              <Link href="/" className="brand-mark" aria-label="Espindola Tech, página inicial">
+                <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={118} height={29} />
+              </Link>
+              <p>Tráfego pago, sites e automações para empresas que querem vender mais.</p>
+            </div>
+
+            <nav className="tp-footer__links" aria-label="Links do rodapé">
+              <Link href="/formulario">Quero vender mais</Link>
+              <Link href="/">Sites e sistemas</Link>
+              <a
+                href="https://wa.me/5567991593756?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20de%20tr%C3%A1fego%20pago."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
+              </a>
+              <a href="https://www.instagram.com/eupedroespindola/" target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>
+            </nav>
+          </div>
+
+          <div className="tp-footer__bottom">
+            <span>© {new Date().getFullYear()} Espindola Tech · Campo Grande, MS</span>
+            <span>espindolastudio.com.br</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
+
+const iconProps = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+function TargetIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1.5" />
+    </svg>
+  );
+}
+
+function ChartIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M3 3v18h18" />
+      <path d="m7 15 4-4 3 3 5-6" />
+    </svg>
+  );
+}
+
+function ReportIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M9 8h6M9 12h6M9 16h3" />
+    </svg>
+  );
+}
+
+function UsersIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.2 2.4 3.6 5.2" />
+    </svg>
+  );
+}
+
+function SparkIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="m12 2 2.3 6.2L20.5 10l-6.2 2.3L12 18.5l-2.3-6.2L3.5 10l6.2-1.8L12 2Z" />
+    </svg>
+  );
+}
+
+function GlobeIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+    </svg>
+  );
+}
+
