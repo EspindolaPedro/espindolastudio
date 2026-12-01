@@ -1,35 +1,20 @@
 import { MetadataRoute } from "next";
+import { SITE_URL } from "./_lib/site";
 
+// Só páginas reais: URLs com # (âncoras) são ignoradas pelo Google e não entram no sitemap.
+// /formulario fica de fora porque é noindex.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://espindolastudio.vercel.app",
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: "https://espindolastudio.vercel.app#servicos",
+      url: `${SITE_URL}/trafego-pago`,
       lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://espindolastudio.vercel.app#arquitetura",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://espindolastudio.vercel.app#processo",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: "https://espindolastudio.vercel.app#contato",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
+      changeFrequency: "weekly",
       priority: 0.9,
     },
   ];
