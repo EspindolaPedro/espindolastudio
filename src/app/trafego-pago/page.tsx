@@ -491,6 +491,7 @@ export default function TrafegoPagoPage() {
           "Campo Grande, MS",
         ]}
         imageAlt="Pedro Espindola, gestor de tráfego e fundador da Espindola Studio"
+        cta={{ href: "/formulario", label: "Quero alavancar meu faturamento" }}
       />
 
       <footer className="tp-footer">
