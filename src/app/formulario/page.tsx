@@ -305,7 +305,7 @@ export default function FormularioTrafegoPage() {
 
       <header className="rf__header">
         <Link href="/trafego-pago" aria-label="Voltar para a página de tráfego pago">
-          <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={110} height={27} />
+          <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={110} height={27} />
         </Link>
       </header>
 

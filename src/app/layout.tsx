@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { ORG_ID, SITE_ALT_NAME, SITE_NAME, SITE_PHONE, SITE_URL, WEBSITE_ID } from "./_lib/site";
+import { ORG_ID, SITE_NAME, SITE_PHONE, SITE_URL, WEBSITE_ID } from "./_lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -26,7 +26,7 @@ const whatsappBudgetUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Espindola Tech - Agência Digital em Campo Grande MS | Soluções Tech, IA e Performance",
+  title: "Espindola Studio - Agência Digital em Campo Grande MS | Soluções Tech, IA e Performance",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
     "consultoria em tecnologia Campo Grande",
     "solução tech Campo Grande",
   ].join(", "),
-  authors: [{ name: "Espindola Tech" }],
-  creator: "Espindola Tech",
-  publisher: "Espindola Tech",
+  authors: [{ name: "Espindola Studio" }],
+  creator: "Espindola Studio",
+  publisher: "Espindola Studio",
   formatDetection: {
     email: true,
     telephone: true,
@@ -78,14 +78,14 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Espindola Tech - Agência Digital em Campo Grande MS | Gestor de Tráfego e Desenvolvedor de Sites",
+    title: "Espindola Studio - Agência Digital em Campo Grande MS | Gestor de Tráfego e Desenvolvedor de Sites",
     description:
       "Gestor de tráfego pago, desenvolvedor de sites e empresa de tecnologia em Campo Grande MS. Soluções digitais completas com IA para crescimento empresarial.",
     // imagem gerada por src/app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
-    title: "Espindola Tech - Gestor de Tráfego e Desenvolvedor de Sites em Campo Grande MS",
+    title: "Espindola Studio - Gestor de Tráfego e Desenvolvedor de Sites em Campo Grande MS",
     description:
       "Gestor de tráfego pago, desenvolvedor de sites, programador web e empresa de tecnologia. Agência digital especializada em Campo Grande MS.",
   },
@@ -129,7 +129,6 @@ export default function RootLayout({
         "@id": WEBSITE_ID,
         url: SITE_URL,
         name: SITE_NAME,
-        alternateName: SITE_ALT_NAME,
         inLanguage: "pt-BR",
         publisher: { "@id": ORG_ID },
       },
@@ -137,7 +136,6 @@ export default function RootLayout({
         "@type": "ProfessionalService",
         "@id": ORG_ID,
         name: SITE_NAME,
-        alternateName: SITE_ALT_NAME,
         url: SITE_URL,
         logo: { "@type": "ImageObject", url: `${SITE_URL}/svg/logo.svg` },
         image: `${SITE_URL}/opengraph-image`,

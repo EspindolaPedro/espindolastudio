@@ -68,8 +68,8 @@ export default function TrafegoPagoPage() {
     <main className="page-shell tp">
       <header className="site-header">
         <div className="shell site-header__inner">
-          <Link href="/" className="brand-mark" aria-label="Espindola Tech, página inicial">
-            <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={118} height={29} />
+          <Link href="/" className="brand-mark" aria-label="Espindola Studio, página inicial">
+            <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
           </Link>
           <nav className="nav-links" aria-label="Navegação da página">
             <Link href="#beneficios">Benefícios</Link>
@@ -262,8 +262,8 @@ export default function TrafegoPagoPage() {
         <div className="shell">
           <div className="tp-footer__top">
             <div className="tp-footer__brand">
-              <Link href="/" className="brand-mark" aria-label="Espindola Tech, página inicial">
-                <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={118} height={29} />
+              <Link href="/" className="brand-mark" aria-label="Espindola Studio, página inicial">
+                <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
               </Link>
               <p>Tráfego pago, sites e automações para empresas que querem vender mais.</p>
             </div>
@@ -285,7 +285,7 @@ export default function TrafegoPagoPage() {
           </div>
 
           <div className="tp-footer__bottom">
-            <span>© {new Date().getFullYear()} Espindola Tech · Campo Grande, MS</span>
+            <span>© {new Date().getFullYear()} Espindola Studio · Campo Grande, MS</span>
             <span>espindolastudio.com.br</span>
           </div>
         </div>

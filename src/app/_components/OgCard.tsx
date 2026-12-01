@@ -22,7 +22,7 @@ export function renderOgCard({ kicker, title, accent }: { kicker: string; title:
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 30, fontWeight: 700 }}>
           <div style={{ width: 18, height: 18, borderRadius: 999, background: "#8012da" }} />
-          Espindola Tech
+          Espindola Studio
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

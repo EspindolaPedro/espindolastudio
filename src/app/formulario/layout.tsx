@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Formulário | Gestão de Tráfego Pago | Espindola Tech",
+  title: "Formulário | Gestão de Tráfego Pago | Espindola Studio",
   description: "Responda algumas perguntas rápidas e receba uma análise do seu negócio para anúncios online.",
   alternates: {
     canonical: "/formulario",
