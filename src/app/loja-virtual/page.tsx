@@ -71,15 +71,32 @@ const benefits = [
   },
 ];
 
-type Compare = { label: string; social: boolean | string; marketplace: boolean | string; own: boolean | string };
+const channelLimits = [
+  {
+    title: "Só Instagram e WhatsApp",
+    items: [
+      "Cada venda depende de alguém responder",
+      "Cliente desiste esperando o orçamento",
+      "Não dá para medir as vendas dos anúncios",
+    ],
+  },
+  {
+    title: "Só marketplace",
+    items: [
+      "Comissão alta em cada venda",
+      "Seu produto ao lado do concorrente",
+      "O cliente é do marketplace, não seu",
+    ],
+  },
+];
 
-const comparison: Compare[] = [
-  { label: "Vende sozinha, 24 horas por dia", social: false, marketplace: true, own: true },
-  { label: "Sem comissão sobre cada venda", social: true, marketplace: false, own: true },
-  { label: "O cliente e os dados são seus", social: "Em parte", marketplace: false, own: true },
-  { label: "Sua marca em destaque, sem concorrente do lado", social: true, marketplace: false, own: true },
-  { label: "Mede cada venda vinda dos anúncios", social: false, marketplace: "Em parte", own: true },
-  { label: "Recompra com e-mail, WhatsApp e remarketing", social: "Em parte", marketplace: false, own: true },
+const ownStoreItems = [
+  "Vende sozinha, 24 horas por dia",
+  "Sem comissão sobre cada venda",
+  "O cliente e os dados são seus",
+  "Sua marca em destaque, sem concorrente do lado",
+  "Cada venda dos anúncios medida",
+  "Recompra com e-mail, WhatsApp e remarketing",
 ];
 
 const buildSteps = [
@@ -140,10 +157,10 @@ const platforms = [
 ];
 
 const projects = [
-  { image: "/projetos-realizados/ecomm-uniformes-mundial.webp", width: 616, height: 2000, title: "Uniformes Mundial", segment: "Uniformes" },
-  { image: "/projetos-realizados/ecomm-goldenlife.png", width: 327, height: 944, title: "Golden Life", segment: "Saúde e bem-estar" },
-  { image: "/projetos-realizados/ecomm-rarimodas.png", width: 350, height: 944, title: "Rari Modas", segment: "Moda feminina" },
-  { image: "/projetos-realizados/kitsalgados.png", width: 322, height: 944, title: "Kits Salgados", segment: "Alimentação" },
+  { image: "/projetos-realizados/uniformes-mundial-mockup.jpg", title: "Uniformes Mundial", segment: "Uniformes escolares" },
+  { image: "/projetos-realizados/filadelfia-mockup.jpg", title: "Filadélfia", segment: "Temperos e condimentos" },
+  { image: "/projetos-realizados/rarimodas-mockup.jpg", title: "Rari Modas", segment: "Moda feminina" },
+  { image: "/projetos-realizados/excellence-mockup.jpg", title: "Excellence", segment: "Joias e semijoias" },
 ];
 
 const results = [
@@ -262,8 +279,8 @@ export default function LojaVirtualPage() {
             transition={{ duration: 0.8, delay: 0.25, ease: easeOut }}
           >
             <Image
-              src="/projetos-realizados/rarimodas-mockup.jpg"
-              alt="Loja virtual Rari Modas, criada pela Espindola Studio, no notebook e no celular"
+              src="/projetos-realizados/uniformes-mundial-mockup.jpg"
+              alt="Loja virtual da Fábrica de Uniformes Mundial, criada pela Espindola Studio, no notebook e no celular"
               width={1672}
               height={941}
               sizes="(max-width: 820px) 92vw, 1040px"
@@ -372,44 +389,36 @@ export default function LojaVirtualPage() {
             </p>
           </motion.div>
 
-          <motion.div className="lv-compare" {...reveal}>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <span className="visually-hidden">Recurso</span>
-                  </th>
-                  <th scope="col">
-                    <span className="lv-compare__full">Só Instagram e WhatsApp</span>
-                    <span className="lv-compare__short">Só redes sociais</span>
-                  </th>
-                  <th scope="col">
-                    <span className="lv-compare__full">Só marketplace</span>
-                    <span className="lv-compare__short">Só marketplace</span>
-                  </th>
-                  <th scope="col" className="is-own">
-                    Loja própria
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparison.map((row) => (
-                  <tr key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    <td data-label="Só Instagram e WhatsApp">
-                      <Mark value={row.social} />
-                    </td>
-                    <td data-label="Só marketplace">
-                      <Mark value={row.marketplace} />
-                    </td>
-                    <td data-label="Loja própria" className="is-own">
-                      <Mark value={row.own} />
-                    </td>
-                  </tr>
+          <div className="lv-versus">
+            {channelLimits.map((channel, index) => (
+              <motion.article key={channel.title} className="lv-versus__card" {...stagger(index, 0.08)}>
+                <span className="lv-versus__tag">{channel.title}</span>
+                <ul className="lv-versus__list">
+                  {channel.items.map((item) => (
+                    <li key={item}>
+                      <XIcon />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
+            ))}
+
+            <motion.article className="lv-versus__card lv-versus__card--own" {...stagger(2, 0.08)}>
+              <span className="lv-versus__tag">Com loja própria</span>
+              <h3>
+                Tudo trabalhando <em>a seu favor.</em>
+              </h3>
+              <ul className="lv-versus__list">
+                {ownStoreItems.map((item) => (
+                  <li key={item}>
+                    <CheckIcon />
+                    {item}
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </motion.div>
+              </ul>
+            </motion.article>
+          </div>
         </div>
       </section>
 
@@ -488,19 +497,19 @@ export default function LojaVirtualPage() {
           <motion.div className="tp-heading" {...reveal}>
             <span className="section-kicker">Projetos</span>
             <AnimatedTitle title="Lojas que já" accent="saíram do papel." />
-            <p>Alguns e-commerces que desenvolvemos, de segmentos diferentes, todos pensados para vender no celular.</p>
+            <p>Alguns e-commerces que desenvolvemos, de segmentos diferentes, todos pensados para vender no computador e no celular.</p>
           </motion.div>
 
           <div className="lv-projects">
             {projects.map((item, index) => (
               <motion.figure key={item.title} className="lv-project" {...stagger(index, 0.08)}>
-                <div className="lv-project__phone">
+                <div className="lv-project__shot">
                   <Image
                     src={item.image}
-                    alt={`Loja virtual ${item.title} no celular`}
-                    width={item.width}
-                    height={item.height}
-                    sizes="(max-width: 640px) 44vw, 240px"
+                    alt={`Loja virtual ${item.title} no notebook e no celular`}
+                    width={1672}
+                    height={941}
+                    sizes="(max-width: 820px) 92vw, 540px"
                   />
                 </div>
                 <figcaption>
@@ -701,20 +710,19 @@ export default function LojaVirtualPage() {
   );
 }
 
-function Mark({ value }: { value: boolean | string }) {
-  if (typeof value === "string") return <span className="lv-mark lv-mark--partial">{value}</span>;
-  return value ? (
-    <span className="lv-mark lv-mark--yes" aria-label="Sim">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="m5 12.5 4.2 4.2L19 7.4" />
-      </svg>
-    </span>
-  ) : (
-    <span className="lv-mark lv-mark--no" aria-label="Não">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-        <path d="M7 7l10 10M17 7 7 17" />
-      </svg>
-    </span>
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m5 12.5 4.2 4.2L19 7.4" />
+    </svg>
+  );
+}
+
+function XIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+      <path d="M7 7l10 10M17 7 7 17" />
+    </svg>
   );
 }
 
