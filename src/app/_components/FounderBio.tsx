@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, easeOut } from "framer-motion";
 import { AnimatedTitle } from "./AnimatedTitle";
+import { RevealButton, ArrowUpRightIcon } from "./RevealButton";
 
 type Props = {
   id?: string;
@@ -13,6 +14,8 @@ type Props = {
   paragraphs: readonly string[];
   highlights: readonly string[];
   imageAlt: string;
+  /** Botão opcional depois da apresentação */
+  cta?: { href: string; label: string };
 };
 
 const reveal = {
@@ -23,7 +26,7 @@ const reveal = {
 };
 
 /** Seção "quem está por trás": foto, nome e um resumo da trajetória. */
-export function FounderBio({ id, kicker, title, accent, role, paragraphs, highlights, imageAlt }: Props) {
+export function FounderBio({ id, kicker, title, accent, role, paragraphs, highlights, imageAlt, cta }: Props) {
   return (
     <section id={id} className="section founder">
       <div className="shell founder__grid">
@@ -52,6 +55,16 @@ export function FounderBio({ id, kicker, title, accent, role, paragraphs, highli
               <li key={item}>{item}</li>
             ))}
           </ul>
+          {cta && (
+            <div className="founder__cta">
+              <RevealButton
+                href={cta.href}
+                label={cta.label}
+                icon={<ArrowUpRightIcon />}
+                className="wa-btn--accent"
+              />
+            </div>
+          )}
         </motion.div>
       </div>
     </section>

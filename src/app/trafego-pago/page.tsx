@@ -491,6 +491,7 @@ export default function TrafegoPagoPage() {
           "Campo Grande, MS",
         ]}
         imageAlt="Pedro Espindola, gestor de tráfego e fundador da Espindola Studio"
+        cta={{ href: "/formulario", label: "Quero alavancar meu faturamento" }}
       />
 
       <footer className="tp-footer">
@@ -504,6 +505,7 @@ export default function TrafegoPagoPage() {
             </div>
 
             <nav className="tp-footer__links" aria-label="Links do rodapé">
+              <span className="tp-footer__links-title">Links</span>
               <Link href="/formulario">Quero vender mais</Link>
               <Link href="/">Sites e sistemas</Link>
               <a
