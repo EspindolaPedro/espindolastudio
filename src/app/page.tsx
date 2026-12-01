@@ -413,8 +413,8 @@ export default function Home() {
     <main className="page-shell">
       <header className="site-header">
         <div className="shell site-header__inner">
-          <Link href="#top" className="brand-mark" aria-label="Espindola Tech">
-            <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={118} height={29} />
+          <Link href="#top" className="brand-mark" aria-label="Espindola Studio">
+            <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
           </Link>
 
           <nav className="nav-links" aria-label={copy.header.navAria}>
@@ -706,8 +706,8 @@ export default function Home() {
         <div className="shell site-footer__inner">
           <section className="site-footer__top">
             <article className="site-footer__brand">
-              <Link href="#top" className="brand-mark" aria-label="Espindola Tech">
-                <Image src="/svg/logo-dark.svg" alt="Espindola Tech" width={118} height={29} />
+              <Link href="#top" className="brand-mark" aria-label="Espindola Studio">
+                <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
               </Link>
               <p>
                 {copy.footer.text}
@@ -747,7 +747,7 @@ export default function Home() {
           </section>
 
           <div className="site-footer__bottom">
-            <span>Espindola Tech</span>
+            <span>Espindola Studio</span>
             <span>{copy.footer.bottom}</span>
           </div>
         </div>

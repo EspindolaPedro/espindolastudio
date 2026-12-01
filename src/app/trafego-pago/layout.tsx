@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ORG_ID, SITE_NAME, SITE_URL } from "../_lib/site";
 
 const PAGE_URL = `${SITE_URL}/trafego-pago`;
-const TITLE = "Gestão de Tráfego Pago em Campo Grande MS | Espindola Tech";
+const TITLE = "Gestão de Tráfego Pago em Campo Grande MS | Espindola Studio";
 const DESCRIPTION =
   "Gestão de tráfego pago no Meta Ads e Google Ads para empresas que querem vender mais. Análise diária, clientes lucrativos e estratégia focada em faturamento.";
 const SHARE_TITLE = "Gestão de tráfego pago para atrair clientes todos os dias";

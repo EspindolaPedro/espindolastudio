@@ -1,6 +1,6 @@
 import { ogSize, renderOgCard } from "../_components/OgCard";
 
-export const alt = "Gestão de tráfego pago - Espindola Tech";
+export const alt = "Gestão de tráfego pago - Espindola Studio";
 export const size = ogSize;
 export const contentType = "image/png";
 
