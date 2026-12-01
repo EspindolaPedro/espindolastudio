@@ -342,7 +342,7 @@ export default function TrafegoPagoPage() {
           <motion.div className="tp-heading" {...reveal}>
             <span className="section-kicker">Resultados</span>
             <AnimatedTitle title="Números reais de" accent="campanhas reais." />
-            <p>Alguns resultados de campanhas que eu gerencio, direto dos painéis do Google, do Meta e do WhatsApp.</p>
+            <p>Alguns resultados de nossos clientes.</p>
           </motion.div>
 
           <div className="tp-proofs__grid">
