@@ -6,6 +6,8 @@ import { motion, easeOut } from "framer-motion";
 import { RevealButton, ArrowUpRightIcon } from "../_components/RevealButton";
 import { AnimatedTitle } from "../_components/AnimatedTitle";
 import { FounderBio } from "../_components/FounderBio";
+import { Faq } from "../_components/Faq";
+import { lojaFaq, lojaProjects } from "./content";
 import "../trafego-pago/trafego.css";
 import "./loja.css";
 
@@ -157,12 +159,6 @@ const platforms = [
   },
 ];
 
-const projects = [
-  { image: "/projetos-realizados/uniformes-mundial-mockup.jpg", title: "Uniformes Mundial", segment: "Uniformes escolares" },
-  { image: "/projetos-realizados/filadelfia-mockup.jpg", title: "Filadélfia", segment: "Temperos e condimentos" },
-  { image: "/projetos-realizados/rarimodas-mockup.jpg", title: "Rari Modas", segment: "Moda feminina" },
-  { image: "/projetos-realizados/excellence-mockup.jpg", title: "Excellence", segment: "Joias e semijoias" },
-];
 
 const results = [
   {
@@ -450,11 +446,48 @@ export default function LojaVirtualPage() {
           <div className="light-panel tp-invest">
             <motion.div className="tp-heading tp-heading--dark" {...reveal}>
               <span className="section-kicker section-kicker--dark">Investimento</span>
-              <AnimatedTitle title="Quanto custa manter" accent="uma loja no ar?" />
+              <AnimatedTitle title="Quanto custa ter" accent="uma loja virtual?" />
               <p>
-                Além do projeto, toda loja tem um custo mensal com a plataforma ou a hospedagem. Eu te ajudo a escolher
-                o que faz mais sentido para o seu momento.
+                São dois investimentos: a mão de obra para criar a loja e o custo mensal da plataforma ou da hospedagem.
+                Transparência desde o início.
               </p>
+            </motion.div>
+
+            {/* 01 · Mão de obra */}
+            <motion.article className="tp-invest-card tp-invest-card--featured lv-dev-card" {...reveal}>
+              <div className="lv-dev-card__copy">
+                <span className="tp-invest-card__tag">01 · Mão de obra</span>
+                <h3>Desenvolvimento da loja</h3>
+                <p>
+                  Design, configuração, cadastro de produtos, frete, pagamentos e rastreamento dos anúncios. O valor é
+                  personalizado de acordo com o que a sua loja precisa: quantidade de produtos, plataforma e
+                  integrações.
+                </p>
+                <ul className="lv-invest__notes">
+                  <li>Orçamento sob medida, sem pacote engessado</li>
+                  <li>Enviado pelo WhatsApp depois do formulário</li>
+                  <li>Você sabe o valor total antes de começar</li>
+                </ul>
+              </div>
+              <div className="lv-dev-card__price">
+                <span className="tp-invest-card__label">investimento</span>
+                <span className="tp-invest-card__value">
+                  <strong>Sob medida</strong>
+                </span>
+                <span className="lv-invest__alt">orçamento personalizado pelo WhatsApp</span>
+                <RevealButton
+                  href={FORM_PATH}
+                  label="Pedir orçamento"
+                  icon={<ArrowUpRightIcon />}
+                  className="wa-btn--accent lv-dev-card__button"
+                />
+              </div>
+            </motion.article>
+
+            {/* 02 · Plataforma ou hospedagem */}
+            <motion.div className="lv-invest__subhead" {...reveal}>
+              <span className="tp-invest-card__tag">02 · Plataforma ou hospedagem</span>
+              <p>Custo mensal para manter a loja no ar. Eu te ajudo a escolher o que faz mais sentido para o seu momento.</p>
             </motion.div>
 
             <div className="tp-invest__grid lv-invest__grid">
@@ -486,8 +519,7 @@ export default function LojaVirtualPage() {
             </div>
 
             <p className="lv-invest__footnote">
-              Valores das plataformas consultados em dezembro de 2026 e que podem mudar. O desenvolvimento da loja é
-              orçado à parte, de acordo com o projeto.
+              Valores das plataformas consultados em dezembro de 2026 e que podem mudar.
             </p>
           </div>
         </div>
@@ -503,7 +535,7 @@ export default function LojaVirtualPage() {
           </motion.div>
 
           <div className="lv-projects">
-            {projects.map((item, index) => (
+            {lojaProjects.map((item, index) => (
               <motion.figure key={item.title} className="lv-project" {...stagger(index, 0.08)}>
                 <div className="lv-project__shot">
                   <Image
@@ -652,6 +684,9 @@ export default function LojaVirtualPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* PERGUNTAS FREQUENTES */}
+      <Faq title="Dúvidas sobre a" accent="sua loja virtual." items={lojaFaq} />
 
       {/* QUEM ESTÁ POR TRÁS */}
       <FounderBio

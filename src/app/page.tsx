@@ -15,6 +15,7 @@ const navItems = [
   { label: "Arquitetura", href: "#arquitetura" },
   { label: "Processo", href: "#processo" },
   { label: "Tráfego pago", href: "/trafego-pago" },
+  { label: "Loja virtual", href: "/loja-virtual" },
   { label: "Contato", href: "#contato" },
 ];
 
@@ -221,6 +222,7 @@ const pageCopy = {
       { label: "Architecture", href: "#arquitetura" },
       { label: "Process", href: "#processo" },
       { label: "Paid traffic", href: "/trafego-pago" },
+      { label: "Online store", href: "/loja-virtual" },
       { label: "Contact", href: "#contato" },
     ],
     serviceCards: [

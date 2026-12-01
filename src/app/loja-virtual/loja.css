@@ -504,6 +504,69 @@
   }
 }
 
+/* Investimento: mão de obra */
+
+.lv-dev-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+  gap: 32px;
+  align-items: center;
+  margin-top: 44px;
+}
+
+.lv-dev-card__price {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  background: rgba(14, 14, 16, 0.35);
+}
+
+.lv-dev-card .tp-invest-card__value strong {
+  font-size: clamp(2rem, 6vw, 2.4rem);
+}
+
+.lv-dev-card__button {
+  margin-top: 16px;
+}
+
+.lv-invest__subhead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 48px;
+  text-align: center;
+}
+
+.lv-invest__subhead p {
+  max-width: 52ch;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.6;
+}
+
+.lv-invest__subhead + .tp-invest__grid.lv-invest__grid {
+  margin-top: 24px;
+}
+
+@media (max-width: 820px) {
+  .lv-dev-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .lv-dev-card__price {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .lv-dev-card__button {
+    width: 100%;
+  }
+}
+
 /* Projetos */
 
 .lv-projects {

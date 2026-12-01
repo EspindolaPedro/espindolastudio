@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { ORG_ID, SITE_NAME, SITE_URL } from "../_lib/site";
+import { faqSchema } from "../_lib/faq";
+import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "../_lib/site";
+import { trafegoFaq } from "./content";
 
 const PAGE_URL = `${SITE_URL}/trafego-pago`;
 const TITLE = "Gestão de Tráfego Pago em Campo Grande MS | Espindola Studio";
@@ -35,6 +37,19 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      url: PAGE_URL,
+      name: TITLE,
+      description: DESCRIPTION,
+      inLanguage: "pt-BR",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": `${PAGE_URL}#service` },
+      breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
+      mainEntity: { "@id": `${PAGE_URL}#faq` },
+    },
+    faqSchema(trafegoFaq, `${PAGE_URL}#faq`),
+    {
       "@type": "Service",
       "@id": `${PAGE_URL}#service`,
       name: "Gestão de tráfego pago",
@@ -60,6 +75,7 @@ const structuredData = {
     },
     {
       "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
         { "@type": "ListItem", position: 2, name: "Tráfego pago", item: PAGE_URL },
