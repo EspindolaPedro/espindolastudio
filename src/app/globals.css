@@ -28,12 +28,11 @@
   --shadow-float: 0 1px 2px rgba(14, 14, 16, 0.05), 0 18px 40px -16px rgba(14, 14, 16, 0.18);
   --font-display: var(--font-inter-tight), "Inter Tight", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
   --font-body: var(--font-inter), Inter, "Helvetica Neue", Arial, sans-serif;
-  --font-accent: var(--font-serif), "Instrument Serif", Georgia, serif;
+  --font-accent: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --font-inter: var(--font-inter);
 }
 
 * {
@@ -430,6 +429,11 @@ h3 em,
   line-height: 1.02;
   letter-spacing: -0.045em;
   color: var(--text);
+}
+
+/* Home: título mais largo para caber em 4 linhas no desktop */
+.hero--home h1 {
+  max-width: 22ch;
 }
 
 .hero h1 em {

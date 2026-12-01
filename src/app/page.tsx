@@ -455,7 +455,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section id="top" className="hero">
+      <section id="top" className="hero hero--home">
         <div className="hero__glow" aria-hidden="true" />
 
         <div className="shell">
