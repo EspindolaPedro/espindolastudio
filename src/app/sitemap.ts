@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { SITE_URL } from "./_lib/site";
 
 // Só páginas reais: URLs com # (âncoras) são ignoradas pelo Google e não entram no sitemap.
-// /formulario fica de fora porque é noindex.
+// /formulario e /formulario-ecommerce ficam de fora porque são noindex.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -13,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/trafego-pago`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/loja-virtual`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,

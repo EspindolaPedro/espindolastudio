@@ -609,12 +609,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  text-align: left;
   color: var(--text-soft);
   font-weight: 500;
 }
 
 .tp-cta__list li::before,
 .tp-form-intro__list li::before {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
