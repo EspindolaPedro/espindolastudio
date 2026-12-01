@@ -476,6 +476,11 @@
   content: "✓";
 }
 
+.lv-invest__alt {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.88rem;
+}
+
 .lv-invest__best {
   margin-top: 8px;
   color: var(--accent-light);

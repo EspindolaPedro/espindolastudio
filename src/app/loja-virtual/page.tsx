@@ -131,6 +131,7 @@ const platforms = [
     priceLabel: "hospedagem a partir de",
     price: "≈ R$ 30",
     unit: "/mês",
+    alt: "ou cerca de R$ 120 por ano no plano anual",
     notes: ["Domínio .com.br: R$ 40 por ano", "Sem taxa da plataforma por venda", "Você paga só o meio de pagamento"],
   },
   {
@@ -477,6 +478,7 @@ export default function LojaVirtualPage() {
                       <strong>{item.price}</strong>
                       <small>{item.unit}</small>
                     </span>
+                    {"alt" in item && item.alt && <span className="lv-invest__alt">{item.alt}</span>}
                     <span className="lv-invest__best">{item.best}</span>
                   </div>
                 </motion.article>
