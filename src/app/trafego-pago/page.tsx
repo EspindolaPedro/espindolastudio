@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, easeOut } from "framer-motion";
 import { RevealButton, ArrowUpRightIcon } from "../_components/RevealButton";
 import { AnimatedTitle } from "../_components/AnimatedTitle";
+import { FounderBio } from "../_components/FounderBio";
 import "./trafego.css";
 
 const DAILY_BUDGET = "R$ 20 a 30";
@@ -445,6 +446,26 @@ export default function TrafegoPagoPage() {
           </div>
         </div>
       </section>
+
+      {/* QUEM ESTÁ POR TRÁS */}
+      <FounderBio
+        id="sobre"
+        kicker="Quem está por trás"
+        title="Prazer, eu sou o"
+        accent="Pedro Espindola."
+        role="Gestor de tráfego e desenvolvedor"
+        paragraphs={[
+          "Trabalho como desenvolvedor e gestor de tráfego desde 2024 e sou formado em Análise e Desenvolvimento de Sistemas. Antes de abrir a Espindola Studio, prestei serviço para agências nacionais, cuidando das campanhas de clientes de vários segmentos.",
+          "Hoje sou especializado em tráfego pago para negócios locais e e-commerce. Acompanho cada campanha de perto, da estratégia ao relatório, e uso a experiência com tecnologia para medir tudo com precisão e investir onde dá resultado.",
+        ]}
+        highlights={[
+          "Gestor de tráfego desde 2024",
+          "Formado em Análise e Desenvolvimento de Sistemas",
+          "Negócios locais e e-commerce",
+          "Campo Grande, MS",
+        ]}
+        imageAlt="Pedro Espindola, gestor de tráfego e fundador da Espindola Studio"
+      />
 
       {/* CTA PARA O FORMULÁRIO */}
       <section id="formulario" className="section tp-cta-section">

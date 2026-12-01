@@ -460,6 +460,113 @@ h3 em,
   }
 }
 
+/* Quem está por trás (FounderBio) */
+.founder__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 64px;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.founder__photo {
+  position: relative;
+  margin: 0;
+}
+
+.founder__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.founder__photo::before {
+  position: absolute;
+  inset: 24px -18px -18px 24px;
+  z-index: -1;
+  border-radius: 32px;
+  background: linear-gradient(135deg, var(--accent-soft), rgba(128, 18, 218, 0.22));
+  content: "";
+}
+
+.founder__photo figcaption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-float);
+}
+
+.founder__photo figcaption strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.founder__photo figcaption span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.founder__copy h2 {
+  margin-top: 18px;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.founder__copy > p {
+  max-width: 56ch;
+  margin-top: 18px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.founder__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.founder__highlights li {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+@media (max-width: 820px) {
+  .founder__grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .founder__photo {
+    width: min(100%, 360px);
+    margin: 0 auto;
+  }
+
+  .founder__photo::before {
+    inset: 18px -10px -10px 18px;
+  }
+}
+
 /* Home: título mais largo para caber em 4 linhas no desktop */
 .hero--home h1 {
   max-width: 22ch;
