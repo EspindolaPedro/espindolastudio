@@ -92,6 +92,7 @@ const awarenessFit = [
 
 type Result = {
   platform: string;
+  segment?: string;
   highlight: string;
   highlightLabel: string;
   metrics: [string, string][];
@@ -103,6 +104,7 @@ type Result = {
 const results: Result[] = [
   {
     platform: "Google Ads",
+    segment: "E-commerce de camisas personalizadas",
     highlight: "5x",
     highlightLabel: "o valor investido voltou em vendas",
     metrics: [
@@ -121,6 +123,7 @@ const results: Result[] = [
   },
   {
     platform: "Meta Ads",
+    segment: "E-commerce de temperos",
     highlight: "3,19x",
     highlightLabel: "cada R$ 1 investido virou R$ 3,19 em vendas",
     metrics: [
@@ -139,8 +142,9 @@ const results: Result[] = [
   },
   {
     platform: "Meta Ads",
+    segment: "Infoproduto",
     highlight: "38 vendas",
-    highlightLabel: "de um produto de ticket baixo, a R$ 12,71 cada",
+    highlightLabel: "de um infoproduto de ticket baixo, a R$ 12,71 cada",
     metrics: [
       ["Em vendas", "R$ 865"],
       ["Ticket médio", "R$ 22,77"],
@@ -342,7 +346,7 @@ export default function TrafegoPagoPage() {
         <div className="shell">
           <motion.div className="tp-heading" {...reveal}>
             <span className="section-kicker">Resultados</span>
-            <AnimatedTitle title="Números reais de" accent="campanhas reais." />
+            <AnimatedTitle title="Resultados que nossos" accent="clientes tiveram." />
             <p>Alguns resultados de nossos clientes.</p>
           </motion.div>
 
@@ -360,6 +364,7 @@ export default function TrafegoPagoPage() {
                   <span className="tp-proof__platform">{item.platform}</span>
                   <span className="tp-proof__verified">Resultado real</span>
                 </div>
+                {item.segment && <span className="tp-proof__segment">{item.segment}</span>}
                 <p className="tp-proof__highlight">
                   <strong>{item.highlight}</strong>
                   <span>{item.highlightLabel}</span>

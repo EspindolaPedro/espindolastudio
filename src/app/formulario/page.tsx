@@ -130,6 +130,11 @@ const LETTERS = "ABCDEFGH";
 
 type Screen = "welcome" | "questions" | "disqualified" | "done";
 
+// Progresso guardado no navegador enquanto a pessoa preenche (expira em 7 dias)
+const PROGRESS_KEY = "espindola-form-progress-v1";
+const PROGRESS_TTL = 7 * 24 * 60 * 60 * 1000;
+type SavedProgress = { screen: Screen; index: number; answers: Answers; leadId: string; savedAt: number };
+
 export default function FormularioTrafegoPage() {
   const [screen, setScreen] = useState<Screen>("welcome");
   const [index, setIndex] = useState(0);
@@ -154,6 +159,44 @@ export default function FormularioTrafegoPage() {
   useEffect(() => {
     choosingRef.current = false;
   }, [index, screen]);
+
+  // Restaura o progresso salvo, para quem recarregar a página não perder o que já respondeu
+  const restoredRef = useRef(false);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(PROGRESS_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as SavedProgress;
+        const fresh = Date.now() - saved.savedAt < PROGRESS_TTL;
+        if (fresh && saved.answers && saved.index >= 0 && saved.index < questions.length) {
+          setAnswers({ ...emptyAnswers, ...saved.answers });
+          setIndex(saved.index);
+          setScreen(saved.screen === "disqualified" ? "disqualified" : "questions");
+          if (saved.leadId) leadIdRef.current = saved.leadId;
+        } else {
+          localStorage.removeItem(PROGRESS_KEY);
+        }
+      }
+    } catch {
+      // Sem acesso ao armazenamento: o formulário segue normalmente, só não guarda o progresso
+    }
+    restoredRef.current = true;
+  }, []);
+
+  // Salva o progresso a cada mudança e apaga depois do envio final
+  useEffect(() => {
+    if (!restoredRef.current) return;
+    try {
+      if (screen === "done") {
+        localStorage.removeItem(PROGRESS_KEY);
+      } else if (screen !== "welcome") {
+        const data: SavedProgress = { screen, index, answers, leadId: leadIdRef.current, savedAt: Date.now() };
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+      }
+    } catch {
+      // ignora
+    }
+  }, [screen, index, answers]);
 
   const focusInput = () => inputRef.current?.focus({ preventScroll: true });
 
@@ -464,12 +507,13 @@ export default function FormularioTrafegoPage() {
                 Obrigado pela <em>sinceridade!</em>
               </h2>
               <p className="rf__description">
-                Neste momento o tráfego pago ainda não cabe no seu orçamento, e tudo bem. Anunciar com menos do que o
-                mínimo costuma queimar dinheiro sem trazer retorno.
+                Hoje o tráfego pago ainda não cabe no seu momento, e está tudo bem. Preferimos ser transparentes: com
+                uma verba abaixo do mínimo, as campanhas não ganham força para trazer o resultado que o seu negócio
+                merece.
               </p>
               <p className="rf__description">
-                Quando fizer sentido, é só voltar aqui. Enquanto isso, um site profissional pode ser um ótimo primeiro
-                passo.
+                Quando chegar a hora, é só voltar aqui. Enquanto isso, um site profissional ajuda a sua empresa a ser
+                encontrada, passar confiança e já deixa tudo pronto para os anúncios.
               </p>
               <div className="rf__actions rf__actions--center">
                 <Link href="/" className="rf__ok">

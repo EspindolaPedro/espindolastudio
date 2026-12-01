@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
         destination: "https://espindolastudio.com.br/:path*",
         permanent: true,
       },
+      // A página da bio mudou de /links para /bio
+      {
+        source: "/links",
+        destination: "/bio",
+        permanent: true,
+      },
       // Link curto da bio do Instagram para a LP de tráfego (mantém os parâmetros UTM)
       {
         source: "/gestao-de-trafego",

@@ -1,0 +1,678 @@
+/* Página da bio (/bio). Usa os tokens e componentes do site (globals.css).
+   No tema escuro os próprios tokens são trocados, então botões e kickers acompanham.
+   Animações só com transform e opacity. */
+
+.bio {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--text);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.bio[data-theme="dark"] {
+  --background: #0b0a10;
+  --surface: #16141d;
+  --surface-soft: #1f1c28;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f3fa;
+  --text-soft: #d6d2e0;
+  --muted: #9d98aa;
+  --accent-soft: rgba(181, 124, 242, 0.14);
+  --dark: #f5f3fa;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 36px -16px rgba(0, 0, 0, 0.7);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bio:not([data-theme="light"]) {
+    --background: #0b0a10;
+    --surface: #16141d;
+    --surface-soft: #1f1c28;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f5f3fa;
+    --text-soft: #d6d2e0;
+    --muted: #9d98aa;
+    --accent-soft: rgba(181, 124, 242, 0.14);
+    --dark: #f5f3fa;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 36px -16px rgba(0, 0, 0, 0.7);
+    --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+
+/* O botão flutuante do WhatsApp do site some aqui: já existe o botão na página */
+.bio ~ .whatsapp-float {
+  display: none;
+}
+
+.bio__glow {
+  top: -260px;
+  height: 640px;
+}
+
+.bio__shell {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 32px, 480px);
+  margin: 0 auto;
+  padding: 14px 0 32px;
+}
+
+/* Entrada em sequência */
+.bio-in {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  animation: bio-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 0.09s);
+}
+
+@keyframes bio-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Topo ---------- */
+
+.bio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: var(--shadow-float);
+}
+
+.bio-bar__logo {
+  display: inline-flex;
+}
+
+.bio-logo {
+  width: 108px;
+  height: auto;
+}
+
+.bio-logo--dark {
+  display: none;
+}
+
+.bio[data-theme="dark"] .bio-logo--light {
+  display: none;
+}
+
+.bio[data-theme="dark"] .bio-logo--dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bio:not([data-theme="light"]) .bio-logo--light {
+    display: none;
+  }
+
+  .bio:not([data-theme="light"]) .bio-logo--dark {
+    display: block;
+  }
+}
+
+.bio-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.bio-toggle:hover {
+  transform: rotate(-14deg);
+}
+
+.bio-toggle:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+.bio-toggle__icon {
+  grid-area: 1 / 1;
+  display: grid;
+  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bio-toggle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bio-toggle__icon--moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.bio[data-theme="dark"] .bio-toggle__icon--sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+.bio[data-theme="dark"] .bio-toggle__icon--moon {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bio:not([data-theme="light"]) .bio-toggle__icon--sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  .bio:not([data-theme="light"]) .bio-toggle__icon--moon {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Apresentação ---------- */
+
+.bio-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0 28px;
+  text-align: center;
+}
+
+.bio-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 18px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+}
+
+.bio-author__photo {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.bio-author__photo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.bio-author__status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid var(--surface);
+  border-radius: 50%;
+  background: #25d366;
+}
+
+.bio-author__status::after {
+  position: absolute;
+  inset: -2.5px;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.55);
+  content: "";
+  animation: bio-ping 2.2s ease-out infinite;
+}
+
+@keyframes bio-ping {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.bio-author__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bio-author__text strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bio-author__text span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.bio-hero h1 {
+  margin-top: 26px;
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 9vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+}
+
+.bio-hero h1 em,
+.bio-card__title em {
+  font-family: var(--font-accent);
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.bio-hero h1 em,
+.bio-card__title em {
+  color: var(--accent);
+}
+
+.bio[data-theme="dark"] .bio-hero h1 em,
+.bio[data-theme="dark"] .bio-card__title em {
+  color: var(--accent-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bio:not([data-theme="light"]) .bio-hero h1 em,
+  .bio:not([data-theme="light"]) .bio-card__title em {
+    color: var(--accent-light);
+  }
+}
+
+.bio-hero__lead {
+  max-width: 34ch;
+  margin-top: 16px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- Links ---------- */
+
+.bio-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Card claro (desenvolvimento) */
+.bio-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.bio-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin: 8px 8px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0e0e10;
+}
+
+.bio-card__media img {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bio-card__content {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 22px;
+}
+
+.bio-card__kicker {
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.bio[data-theme="dark"] .bio-card__kicker {
+  color: var(--accent-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bio:not([data-theme="light"]) .bio-card__kicker {
+    color: var(--accent-light);
+  }
+}
+
+.bio-card__title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.bio-card__text {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.bio-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.bio-card__cta svg {
+  box-sizing: content-box;
+  width: 14px;
+  height: 14px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--background);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.bio-card:hover,
+.bio-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(14, 14, 16, 0.04), 0 24px 48px -16px rgba(14, 14, 16, 0.22);
+}
+
+.bio-card:hover .bio-card__media img {
+  transform: scale(1.04);
+}
+
+.bio-card:hover .bio-card__cta svg {
+  background: var(--accent);
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+/* Card de tráfego: branco, com um brilho roxo bem suave no canto */
+.bio-card--traffic {
+  position: relative;
+  background:
+    radial-gradient(320px 200px at 100% 0%, rgba(128, 18, 218, 0.1), transparent 70%),
+    var(--surface);
+}
+
+.bio-card--traffic .bio-card__content {
+  padding-top: 24px;
+}
+
+.bio-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.bio-stats__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+}
+
+.bio-stats__item strong {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.bio[data-theme="dark"] .bio-stats__item strong {
+  color: var(--accent-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bio:not([data-theme="light"]) .bio-stats__item strong {
+    color: var(--accent-light);
+  }
+}
+
+.bio-stats__item span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+/* Efeito espelho: um brilho atravessa o card no toque/hover */
+.bio-card,
+.bio-insta,
+.bio-wa {
+  position: relative;
+  overflow: hidden;
+}
+
+.bio-card::after,
+.bio-insta::after,
+.bio-wa::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 55%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  content: "";
+  pointer-events: none;
+  transform: translateX(-130%) skewX(-14deg);
+}
+
+.bio[data-theme="dark"] .bio-card::after,
+.bio[data-theme="dark"] .bio-insta::after {
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bio:not([data-theme="light"]) .bio-card::after,
+  .bio:not([data-theme="light"]) .bio-insta::after {
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  }
+}
+
+.bio-card:hover::after,
+.bio-card:active::after,
+.bio-card:focus-visible::after,
+.bio-insta:hover::after,
+.bio-insta:active::after,
+.bio-wa:hover::after,
+.bio-wa:active::after {
+  transform: translateX(280%) skewX(-14deg);
+  transition: transform 0.85s ease;
+}
+
+.bio-card:active,
+.bio-insta:active {
+  transform: scale(0.985);
+}
+
+/* ---------- Botões neon ---------- */
+
+/* Roxo neon: botão do card de tráfego (leva para a LP e o formulário) */
+.bio-card--traffic .bio-card__cta {
+  margin-top: 18px;
+  padding: 8px 8px 8px 22px;
+  border-top: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a43bff, #7a0fe0);
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow:
+    0 0 0 1px rgba(196, 140, 255, 0.6) inset,
+    0 0 14px rgba(164, 59, 255, 0.75),
+    0 0 34px rgba(164, 59, 255, 0.45);
+  animation: bio-neon-purple 2.4s ease-in-out infinite;
+}
+
+.bio-card--traffic .bio-card__cta svg,
+.bio-card--traffic:hover .bio-card__cta svg {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+@keyframes bio-neon-purple {
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(214, 170, 255, 0.85) inset,
+      0 0 20px rgba(164, 59, 255, 0.95),
+      0 0 48px rgba(164, 59, 255, 0.6);
+  }
+}
+
+/* Verde neon: WhatsApp */
+.bio .bio-wa {
+  background: linear-gradient(135deg, #2bff88, #14d861);
+  color: #04210f;
+  box-shadow:
+    0 0 0 1px rgba(150, 255, 195, 0.7) inset,
+    0 0 14px rgba(43, 255, 136, 0.7),
+    0 0 34px rgba(43, 255, 136, 0.4);
+  animation: bio-neon-green 2.4s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+.bio .bio-wa:hover,
+.bio .bio-wa:focus-visible {
+  background: linear-gradient(135deg, #3dff94, #19e46a);
+}
+
+.bio .bio-wa .wa-btn__icon {
+  background: rgba(4, 33, 15, 0.12);
+}
+
+@keyframes bio-neon-green {
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(190, 255, 215, 0.9) inset,
+      0 0 22px rgba(43, 255, 136, 0.95),
+      0 0 50px rgba(43, 255, 136, 0.55);
+  }
+}
+
+/* WhatsApp + Instagram */
+.bio-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.bio-wa {
+  min-height: 60px;
+}
+
+.bio-insta {
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 22px;
+}
+
+.bio-insta svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.bio-insta small {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 0.86em;
+  font-weight: 500;
+}
+
+.bio-insta:hover {
+  border-color: rgba(214, 41, 118, 0.45);
+}
+
+.bio-card:focus-visible {
+  outline: 3px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+/* ---------- Rodapé ---------- */
+
+.bio-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.bio-footer a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Menos movimento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .bio-author__status::after {
+    animation: none;
+  }
+
+  .bio-card::after,
+  .bio-insta::after,
+  .bio-wa::after {
+    display: none;
+  }
+
+  .bio .bio-wa,
+  .bio-card--traffic .bio-card__cta {
+    animation: none;
+  }
+}
