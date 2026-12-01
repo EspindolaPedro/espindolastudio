@@ -86,7 +86,8 @@ const questions: Question[] = [
         consegue?
       </>
     ),
-    description: "Esse valor é pago direto para o Meta ou Google, não para mim.",
+    description:
+      "Na prática: R$ 20 por dia dá cerca de R$ 600 por mês, e R$ 30 por dia, cerca de R$ 900 por mês. Esse valor é pago direto para o Meta ou Google, não para mim.",
     options: ["Sim, consigo investir", "Não, ainda não consigo"],
     validate: (v) => (v ? null : "Escolha uma opção."),
   },
@@ -217,7 +218,7 @@ export default function FormularioTrafegoPage() {
       `*E-mail:* ${a.email}`,
       `*Faturamento:* ${a.faturamento}`,
       `*Sobre o negócio:* ${a.sobre}`,
-      `*Verba de ${DAILY_BUDGET}/dia:* ${a.verba}`,
+      `*Verba de ${DAILY_BUDGET}/dia (cerca de R$ 600 a R$ 900/mês):* ${a.verba}`,
       `*Gestão a partir de ${MIN_MANAGEMENT_FEE}/mês:* ${a.maoDeObra}`,
     ].join("\n");
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
