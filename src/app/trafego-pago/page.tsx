@@ -64,6 +64,31 @@ const steps = [
   },
 ];
 
+const awarenessStages = [
+  {
+    moment: "1ª vez que vê",
+    thought: "“Quem é essa empresa?”",
+    level: 22,
+  },
+  {
+    moment: "Viu de novo",
+    thought: "“Já vi esse nome em algum lugar.”",
+    level: 58,
+  },
+  {
+    moment: "Vê toda semana",
+    thought: "“Quando eu precisar, vou chamar eles.”",
+    level: 100,
+  },
+];
+
+const awarenessFit = [
+  "Você atende uma cidade ou região e quer ser a empresa mais lembrada dela",
+  "Seus concorrentes aparecem mais que você, mesmo sendo piores",
+  "Você quer vender sem depender só de indicação ou de promoção",
+  "Você topa investir de forma constante, não só uma semana",
+];
+
 export default function TrafegoPagoPage() {
   return (
     <main className="page-shell tp">
@@ -106,7 +131,7 @@ export default function TrafegoPagoPage() {
                 icon={<ArrowUpRightIcon />}
                 className="wa-btn--accent"
               />
-              <Link href="#como-funciona" className="button button--ghost">
+              <Link href="#beneficios" className="button button--ghost">
                 Como funciona
               </Link>
             </div>
@@ -173,6 +198,59 @@ export default function TrafegoPagoPage() {
               </motion.article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* RECONHECIMENTO DE MARCA */}
+      <section id="marca" className="section tp-brand">
+        <div className="shell tp-brand__grid">
+          <motion.div className="tp-brand__copy" {...reveal}>
+            <span className="section-kicker">Reconhecimento de marca</span>
+            <AnimatedTitle title="Tornar a sua marca" accent="conhecida." />
+            <p>
+              Ninguém compra de quem não conhece. Antes de chamar no WhatsApp, o cliente precisa lembrar que você existe
+              e confiar no seu nome.
+            </p>
+            <p>
+              Por isso, parte da estratégia é fazer sua empresa aparecer com frequência para as pessoas da sua região.
+              Assim, quando surgir a necessidade, a primeira marca que vem à cabeça é a sua, e não a do concorrente.
+            </p>
+
+            <div className="tp-brand__fit">
+              <h3>Faz sentido para você se:</h3>
+              <ul className="tp-cta__list tp-brand__list">
+                {awarenessFit.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+
+          <motion.div className="tp-brand__visual" {...reveal} aria-label="Como o cliente passa a enxergar sua marca">
+            <span className="tp-brand__visual-label">Na cabeça do seu cliente</span>
+            <ol className="tp-brand__stages">
+              {awarenessStages.map((stage, index) => (
+                <li key={stage.moment} className="tp-brand__stage">
+                  <div className="tp-brand__stage-top">
+                    <span className="tp-brand__moment">{stage.moment}</span>
+                    <span className="tp-brand__step">0{index + 1}</span>
+                  </div>
+                  <p className="tp-brand__thought">{stage.thought}</p>
+                  <div className="tp-brand__meter" aria-hidden="true">
+                    <motion.span
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${stage.level}%` }}
+                      viewport={{ once: true, amount: 0.6 }}
+                      transition={{ duration: 0.9, delay: 0.2 + index * 0.25, ease: easeOut }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="tp-brand__note">
+              Quanto mais vezes a pessoa vê sua marca, mais ela confia. Quem já confia pergunta menos e fecha mais rápido.
+            </p>
+          </motion.div>
         </div>
       </section>
 
