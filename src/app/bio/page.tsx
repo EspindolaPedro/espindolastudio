@@ -86,8 +86,31 @@ export default function BioPage() {
             </span>
           </Link>
 
+          {/* Loja virtual: mockup real de um e-commerce que desenvolvemos */}
+          <Link href={`/loja-virtual?${UTM}`} className="bio-card bio-in" style={step(5)}>
+            <span className="bio-card__media">
+              <Image
+                src="/projetos-realizados/uniformes-mundial-mockup.jpg"
+                alt="Loja virtual da Uniformes Mundial, criada pela Espindola Studio, no notebook e no celular"
+                fill
+                sizes="(max-width: 520px) 92vw, 480px"
+              />
+            </span>
+            <span className="bio-card__content">
+              <span className="bio-card__kicker">Loja virtual</span>
+              <span className="bio-card__title">
+                Sua loja vendendo <em>24 horas por dia.</em>
+              </span>
+              <span className="bio-card__text">E-commerce em WooCommerce, Shopify ou Nuvemshop, pronto para vender.</span>
+              <span className="bio-card__cta">
+                Quero minha loja
+                <ArrowIcon />
+              </span>
+            </span>
+          </Link>
+
           {/* Tráfego: card branco com resultados reais */}
-          <Link href={`/gestao-de-trafego?${UTM}`} className="bio-card bio-card--traffic bio-in" style={step(5)}>
+          <Link href={`/gestao-de-trafego?${UTM}`} className="bio-card bio-card--traffic bio-in" style={step(6)}>
             <span className="bio-card__content">
               <span className="bio-card__kicker">Tráfego pago · Meta &amp; Google</span>
               <span className="bio-card__title">
@@ -101,7 +124,7 @@ export default function BioPage() {
             </span>
           </Link>
 
-          <div className="bio-actions bio-in" style={step(6)}>
+          <div className="bio-actions bio-in" style={step(7)}>
             <WhatsAppButton href={WHATSAPP_URL} label="Chamar no WhatsApp" className="wa-btn--block bio-wa" />
             <a
               href="https://www.instagram.com/eupedroespindola/"
@@ -117,7 +140,7 @@ export default function BioPage() {
           </div>
         </nav>
 
-        <footer className="bio-footer bio-in" style={step(7)}>
+        <footer className="bio-footer bio-in" style={step(8)}>
           <span>© {new Date().getFullYear()} Espindola Studio</span>
           <Link href={`/?${UTM}`}>espindolastudio.com.br</Link>
         </footer>
