@@ -431,6 +431,17 @@ h3 em,
   color: var(--text);
 }
 
+/* Títulos com revelação letra a letra (AnimatedTitle) */
+.anim-title__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.anim-title__char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
 /* Home: título mais largo para caber em 4 linhas no desktop */
 .hero--home h1 {
   max-width: 22ch;

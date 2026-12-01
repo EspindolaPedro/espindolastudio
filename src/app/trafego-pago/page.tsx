@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, easeOut } from "framer-motion";
 import { RevealButton, ArrowUpRightIcon } from "../_components/RevealButton";
+import { AnimatedTitle } from "../_components/AnimatedTitle";
 import "./trafego.css";
 
 const DAILY_BUDGET = "R$ 20 a 30";
@@ -93,9 +94,7 @@ export default function TrafegoPagoPage() {
             transition={{ duration: 0.7, ease: easeOut }}
           >
             <span className="section-kicker section-kicker--small">Tráfego pago · Meta &amp; Google</span>
-            <h1>
-              Venda o triplo em 30 dias usando apenas <em>anúncios online.</em>
-            </h1>
+            <AnimatedTitle as="h1" title="Venda o triplo em 30 dias usando apenas" accent="anúncios online." delay={0.25} />
             <p className="hero__lead">
               Estratégia, campanhas e análise diária para sua empresa atrair clientes lucrativos todos os dias,
               sem depender de indicação ou sorte.
@@ -120,9 +119,7 @@ export default function TrafegoPagoPage() {
         <div className="shell">
           <motion.div className="tp-heading" {...reveal}>
             <span className="section-kicker">Benefícios</span>
-            <h2>
-              Anúncios que geram <em>alcance, seguidores e vendas.</em>
-            </h2>
+            <AnimatedTitle title="Anúncios que geram" accent="alcance, seguidores e vendas." />
             <p>
               Mais gente te conhecendo, mais engajamento no perfil e, principalmente, mais clientes. Cada real investido
               trabalha para o crescimento da sua empresa.
@@ -153,9 +150,7 @@ export default function TrafegoPagoPage() {
         <div className="shell">
           <motion.div className="tp-heading" {...reveal}>
             <span className="section-kicker">Como funciona</span>
-            <h2>
-              Como funciona o <em>tráfego pago?</em>
-            </h2>
+            <AnimatedTitle title="Como funciona o" accent="tráfego pago?" />
             <p>
               Tráfego pago é pagar para o Instagram, Facebook e Google mostrarem a sua empresa para as pessoas certas.
               Em vez de esperar o cliente te achar, você vai até ele.
@@ -187,9 +182,7 @@ export default function TrafegoPagoPage() {
           <div className="light-panel tp-invest">
             <motion.div className="tp-heading tp-heading--dark" {...reveal}>
               <span className="section-kicker section-kicker--dark">Investimento</span>
-              <h2>
-                Para anunciar, existem <em>dois tipos de investimento.</em>
-              </h2>
+              <AnimatedTitle title="Para anunciar, existem" accent="dois tipos de investimento." />
               <p>Transparência desde o início: você sabe exatamente para onde vai cada real.</p>
             </motion.div>
 
@@ -235,9 +228,7 @@ export default function TrafegoPagoPage() {
         <div className="shell">
           <motion.div className="tp-cta" {...reveal}>
             <span className="section-kicker">Próximo passo</span>
-            <h2>
-              Chegou a hora de alavancar o faturamento da sua empresa com <em>anúncios online!</em>
-            </h2>
+            <AnimatedTitle title="Chegou a hora de alavancar o faturamento da sua empresa com" accent="anúncios online!" />
             <p>
               Responda algumas perguntas rápidas. Com elas eu entendo o momento do seu negócio e te mostro o caminho
               mais rápido para vender mais.

@@ -7,6 +7,7 @@ import { motion, useScroll, useTransform, easeOut } from "framer-motion";
 import { MobileMenu } from "./_components/MobileMenu";
 import { ProjectsCarousel } from "./_components/ProjectsCarousel";
 import { WhatsAppButton } from "./_components/WhatsAppButton";
+import { AnimatedTitle } from "./_components/AnimatedTitle";
 
 const navItems = [
   { label: "Serviços", href: "#servicos" },
@@ -466,10 +467,7 @@ export default function Home() {
             transition={{ duration: 0.7, ease: easeOut }}
           >
             <span className="section-kicker section-kicker--small">{copy.hero.kicker}</span>
-            <h1>
-              {copy.hero.title}
-              <em>{copy.hero.highlight}</em>
-            </h1>
+            <AnimatedTitle as="h1" title={copy.hero.title} accent={copy.hero.highlight} delay={0.25} />
 
             <p className="hero__lead">{copy.hero.lead}</p>
 
@@ -487,9 +485,7 @@ export default function Home() {
         <div className="shell gallery-section gallery-section--standard">
           <motion.div className="gallery-section__heading" {...fadeUp}>
             <span className="section-kicker">{copy.projects.kicker}</span>
-            <h2>
-              {copy.projects.title} <em>{copy.projects.accent}</em>
-            </h2>
+            <AnimatedTitle title={copy.projects.title} accent={copy.projects.accent} />
           </motion.div>
 
           <ProjectsCarousel items={copy.galleryCards} ariaLabel={copy.projects.aria} />
@@ -506,9 +502,7 @@ export default function Home() {
             transition={{ duration: 0.55, ease: easeOut }}
           >
             <span className="section-kicker">{copy.showcase.kicker}</span>
-            <h2>
-              {copy.showcase.title} <em>{copy.showcase.accent}</em>
-            </h2>
+            <AnimatedTitle title={copy.showcase.title} accent={copy.showcase.accent} />
             <p>{copy.showcase.text}</p>
           </motion.div>
 
@@ -545,9 +539,7 @@ export default function Home() {
         <div className="shell manifesto-block">
           <motion.div className="manifesto-block__heading" {...fadeUp}>
             <span className="section-kicker">{copy.manifesto.kicker}</span>
-            <h2>
-              {copy.manifesto.title} <em>{copy.manifesto.accent}</em>
-            </h2>
+            <AnimatedTitle title={copy.manifesto.title} accent={copy.manifesto.accent} />
           </motion.div>
         </div>
       </section>
@@ -594,9 +586,7 @@ export default function Home() {
         <div className="shell architecture-layout">
           <motion.div className="architecture-intro architecture-intro--centered" {...fadeUp}>
             <span className="section-kicker">{copy.architectureIntro.kicker}</span>
-            <h2>
-              {copy.architectureIntro.title} <em>{copy.architectureIntro.accent}</em>
-            </h2>
+            <AnimatedTitle title={copy.architectureIntro.title} accent={copy.architectureIntro.accent} />
             <p>{copy.architectureIntro.text}</p>
           </motion.div>
 
@@ -638,7 +628,7 @@ export default function Home() {
         <motion.div className="shell" style={{ scale: evolutionScale, opacity: evolutionOpacity }}>
           <motion.div className="evolution-banner__content" {...fadeUp}>
             <p>{copy.evolution.intro}</p>
-            <h2>{copy.evolution.title}</h2>
+            <AnimatedTitle title={copy.evolution.title} />
             <span>{copy.evolution.text}</span>
           </motion.div>
         </motion.div>
@@ -649,9 +639,7 @@ export default function Home() {
           <div className="light-panel__header">
             <div className="light-panel__heading">
               <span className="section-kicker section-kicker--dark">{copy.process.kicker}</span>
-              <h2>
-                {copy.process.title} <em>{copy.process.accent}</em>
-              </h2>
+              <AnimatedTitle title={copy.process.title} accent={copy.process.accent} />
             </div>
 
             <p className="light-panel__intro">
@@ -683,9 +671,7 @@ export default function Home() {
         <div className="shell contact-block">
           <motion.article className="contact-block__lead" {...fadeUp}>
             <span className="section-kicker">{copy.contact.kicker}</span>
-            <h2>
-              {copy.contact.title} <em>{copy.contact.accent}</em>
-            </h2>
+            <AnimatedTitle title={copy.contact.title} accent={copy.contact.accent} />
             <p className="contact-block__text">
               {copy.contact.text}
             </p>
