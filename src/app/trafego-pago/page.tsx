@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, easeOut } from "framer-motion";
 import { RevealButton, ArrowUpRightIcon } from "../_components/RevealButton";
 import { AnimatedTitle } from "../_components/AnimatedTitle";
+import { FounderBio } from "../_components/FounderBio";
 import "./trafego.css";
 
 const DAILY_BUDGET = "R$ 20 a 30";
@@ -64,6 +65,112 @@ const steps = [
   },
 ];
 
+const awarenessStages = [
+  {
+    moment: "1ª vez que vê",
+    thought: "“Quem é essa empresa?”",
+    level: 22,
+  },
+  {
+    moment: "Viu de novo",
+    thought: "“Já vi esse nome em algum lugar.”",
+    level: 58,
+  },
+  {
+    moment: "Vê toda semana",
+    thought: "“Quando eu precisar, vou chamar eles.”",
+    level: 100,
+  },
+];
+
+const awarenessFit = [
+  "Você atende uma cidade ou região e quer ser a empresa mais lembrada dela",
+  "Seus concorrentes aparecem mais que você, mesmo sendo piores",
+  "Você quer vender sem depender só de indicação ou de promoção",
+  "Você topa investir de forma constante, não só uma semana",
+];
+
+type Result = {
+  platform: string;
+  highlight: string;
+  highlightLabel: string;
+  metrics: [string, string][];
+  quote?: string;
+  proofLabel: string;
+  image: { src: string; width: number; height: number; alt: string };
+};
+
+const results: Result[] = [
+  {
+    platform: "Google Ads",
+    highlight: "5x",
+    highlightLabel: "o valor investido voltou em vendas",
+    metrics: [
+      ["Investido", "€ 3,04 mil"],
+      ["Em vendas", "€ 15,1 mil"],
+      ["Conversões", "88"],
+      ["Custo por conversão", "€ 34,52"],
+    ],
+    proofLabel: "Print do Google Ads",
+    image: {
+      src: "/resultados/google-ads-resumo.jpg",
+      width: 1080,
+      height: 160,
+      alt: "Resumo do Google Ads: custo por conversão de 34,52 euros, custo de 3,04 mil euros, 88 conversões e 15,1 mil em valor de conversão",
+    },
+  },
+  {
+    platform: "Meta Ads",
+    highlight: "3,19x",
+    highlightLabel: "cada R$ 1 investido virou R$ 3,19 em vendas",
+    metrics: [
+      ["Investido", "R$ 2.674"],
+      ["Em vendas", "R$ 8.530"],
+      ["Compras", "42"],
+      ["Custo por compra", "R$ 63,67"],
+    ],
+    proofLabel: "Print do Gerenciador de Anúncios",
+    image: {
+      src: "/resultados/meta-ads-compras.png",
+      width: 1120,
+      height: 188,
+      alt: "Gerenciador do Meta: R$ 2.674,25 investidos, 42 compras, R$ 63,67 por compra, retorno de 3,19 e R$ 8.530,49 em vendas",
+    },
+  },
+  {
+    platform: "Meta Ads",
+    highlight: "38 vendas",
+    highlightLabel: "de um produto de ticket baixo, a R$ 12,71 cada",
+    metrics: [
+      ["Em vendas", "R$ 865"],
+      ["Ticket médio", "R$ 22,77"],
+      ["Custo por compra", "R$ 12,71"],
+      ["Retorno", "1,79x"],
+    ],
+    proofLabel: "Print do Gerenciador de Anúncios",
+    image: {
+      src: "/resultados/meta-ads-ticket-baixo.png",
+      width: 707,
+      height: 167,
+      alt: "Gerenciador do Meta: 38 compras, retorno de 1,79, R$ 12,71 por compra e R$ 865,13 em vendas",
+    },
+  },
+  {
+    platform: "Academia",
+    highlight: "187 alunos",
+    highlightLabel: "matriculados na academia de um cliente, que já mira os 200",
+    metrics: [],
+    quote: "“Estamos com 187 alunos. Temos que bater a meta dos 200 esse mês.”",
+    proofLabel: "Mensagem do cliente no WhatsApp",
+    image: {
+      src: "/resultados/academia-whatsapp.png",
+      width: 439,
+      height: 98,
+      alt: "Mensagem do cliente no WhatsApp: estamos com 187 alunos, temos que bater a meta dos 200 esse mês",
+    },
+  },
+];
+
 export default function TrafegoPagoPage() {
   return (
     <main className="page-shell tp">
@@ -75,6 +182,7 @@ export default function TrafegoPagoPage() {
           <nav className="nav-links" aria-label="Navegação da página">
             <Link href="#beneficios">Benefícios</Link>
             <Link href="#como-funciona">Como funciona</Link>
+            <Link href="#resultados">Resultados</Link>
             <Link href="#investimento">Investimento</Link>
           </nav>
           <Link href="/formulario" className="button button--small tp-header-cta">
@@ -106,7 +214,7 @@ export default function TrafegoPagoPage() {
                 icon={<ArrowUpRightIcon />}
                 className="wa-btn--accent"
               />
-              <Link href="#como-funciona" className="button button--ghost">
+              <Link href="#beneficios" className="button button--ghost">
                 Como funciona
               </Link>
             </div>
@@ -173,6 +281,122 @@ export default function TrafegoPagoPage() {
               </motion.article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* RECONHECIMENTO DE MARCA */}
+      <section id="marca" className="section tp-brand">
+        <div className="shell tp-brand__grid">
+          <motion.div className="tp-brand__copy" {...reveal}>
+            <span className="section-kicker">Reconhecimento de marca</span>
+            <AnimatedTitle title="Tornar a sua marca" accent="conhecida." />
+            <p>
+              Dificilmente as pessoas compram no primeiro contato. Antes de chamar no WhatsApp, o cliente precisa lembrar que você existe
+              e confiar no seu nome.
+            </p>
+            <p>
+              Por isso, parte da estratégia é fazer sua empresa aparecer com frequência para as pessoas da sua região.
+              Assim, quando surgir a necessidade, a primeira marca que vem à cabeça é a sua, e não a do concorrente.
+            </p>
+
+            <div className="tp-brand__fit">
+              <h3>Faz sentido para você se:</h3>
+              <ul className="tp-cta__list tp-brand__list">
+                {awarenessFit.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+
+          <motion.div className="tp-brand__visual" {...reveal} aria-label="Como o cliente passa a enxergar sua marca">
+            <span className="tp-brand__visual-label">Na cabeça do seu cliente</span>
+            <ol className="tp-brand__stages">
+              {awarenessStages.map((stage, index) => (
+                <li key={stage.moment} className="tp-brand__stage">
+                  <div className="tp-brand__stage-top">
+                    <span className="tp-brand__moment">{stage.moment}</span>
+                    <span className="tp-brand__step">0{index + 1}</span>
+                  </div>
+                  <p className="tp-brand__thought">{stage.thought}</p>
+                  <div className="tp-brand__meter" aria-hidden="true">
+                    <motion.span
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${stage.level}%` }}
+                      viewport={{ once: true, amount: 0.6 }}
+                      transition={{ duration: 0.9, delay: 0.2 + index * 0.25, ease: easeOut }}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="tp-brand__note">
+              Quanto mais vezes a pessoa vê sua marca, mais ela confia. Quem já confia pergunta menos e fecha mais rápido.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* RESULTADOS */}
+      <section id="resultados" className="section tp-proofs">
+        <div className="shell">
+          <motion.div className="tp-heading" {...reveal}>
+            <span className="section-kicker">Resultados</span>
+            <AnimatedTitle title="Números reais de" accent="campanhas reais." />
+            <p>Alguns resultados de nossos clientes.</p>
+          </motion.div>
+
+          <div className="tp-proofs__grid">
+            {results.map((item, index) => (
+              <motion.article
+                key={item.image.src}
+                className="tp-proof"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: (index % 2) * 0.08, ease: easeOut }}
+              >
+                <div className="tp-proof__top">
+                  <span className="tp-proof__platform">{item.platform}</span>
+                  <span className="tp-proof__verified">Resultado real</span>
+                </div>
+                <p className="tp-proof__highlight">
+                  <strong>{item.highlight}</strong>
+                  <span>{item.highlightLabel}</span>
+                </p>
+
+                {item.metrics.length > 0 && (
+                  <dl className="tp-proof__metrics">
+                    {item.metrics.map(([label, value]) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                {item.quote && <blockquote className="tp-proof__quote">{item.quote}</blockquote>}
+
+                <figure className="tp-proof__shot">
+                  <figcaption>{item.proofLabel}</figcaption>
+                  <div className="tp-proof__shot-frame">
+                    <Image
+                      src={item.image.src}
+                      width={item.image.width}
+                      height={item.image.height}
+                      alt={item.image.alt}
+                      sizes="(max-width: 820px) 92vw, 560px"
+                    />
+                  </div>
+                </figure>
+              </motion.article>
+            ))}
+          </div>
+
+          <p className="tp-proofs__disclaimer">
+            Resultados de clientes reais. Os números variam de acordo com o negócio, a oferta e o investimento.
+          </p>
         </div>
       </section>
 
@@ -248,6 +472,26 @@ export default function TrafegoPagoPage() {
         </div>
       </section>
 
+
+      {/* QUEM ESTÁ POR TRÁS */}
+      <FounderBio
+        id="sobre"
+        kicker="Quem está por trás"
+        title="Prazer, eu sou o"
+        accent="Pedro Espindola."
+        role="Gestor de tráfego e desenvolvedor"
+        paragraphs={[
+          "Trabalho como desenvolvedor e gestor de tráfego desde 2024 e sou formado em Análise e Desenvolvimento de Sistemas. Antes de abrir a Espindola Studio, prestei serviço para agências nacionais, cuidando das campanhas de clientes de vários segmentos.",
+          "Hoje sou especializado em tráfego pago para negócios locais e e-commerce. Acompanho cada campanha de perto, da estratégia ao relatório, e uso a experiência com tecnologia para medir tudo com precisão e investir onde dá resultado.",
+        ]}
+        highlights={[
+          "Gestor de tráfego desde 2024",
+          "Formado em Análise e Desenvolvimento de Sistemas",
+          "Negócios locais e e-commerce",
+          "Campo Grande, MS",
+        ]}
+        imageAlt="Pedro Espindola, gestor de tráfego e fundador da Espindola Studio"
+      />
 
       <footer className="tp-footer">
         <div className="shell">

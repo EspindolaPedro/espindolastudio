@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type Props = {
   /** Parte normal do título */
@@ -13,83 +13,77 @@ type Props = {
   delay?: number;
 };
 
-const MAX_SPREAD = 0.9; // tempo máximo (s) entre a primeira e a última letra
-
-const letter: Variants = {
-  hidden: { opacity: 0, y: "0.45em", filter: "blur(6px)" },
-  visible: {
-    opacity: 1,
-    y: "0em",
-    filter: "blur(0px)",
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+const MAX_SPREAD = 0.8; // tempo máximo (s) entre a primeira e a última letra
 
 /**
  * Título com revelação letra a letra quando entra na tela.
- * As palavras nunca quebram no meio, leitores de tela recebem o texto inteiro
- * e quem prefere menos movimento vê o título parado.
+ * A animação é só CSS (opacity + transform), disparada por um único
+ * IntersectionObserver, para não pesar no scroll. As palavras nunca quebram
+ * no meio, leitores de tela recebem o texto inteiro e quem prefere menos
+ * movimento vê o título parado.
  */
 export function AnimatedTitle({ title, accent, as = "h2", className, delay = 0 }: Props) {
-  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLHeadingElement>(null);
+  const [visible, setVisible] = useState(false);
   const Tag = as;
   const fullText = [title, accent].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
 
-  if (reduceMotion) {
-    return (
-      <Tag className={className}>
-        {title} {accent && <em>{accent}</em>}
-      </Tag>
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
     );
-  }
-
-  const parts = [
-    { text: title, accent: false },
-    { text: accent ?? "", accent: true },
-  ].filter((p) => p.text.trim());
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const totalLetters = fullText.replace(/\s/g, "").length || 1;
   const stagger = Math.min(0.03, MAX_SPREAD / totalLetters);
+  let letterIndex = 0;
 
-  const MotionTag = as === "h1" ? motion.h1 : motion.h2;
+  const renderWords = (text: string) => {
+    const words = text.trim().split(/\s+/);
+    return words.map((word, wordIndex) => (
+      <span key={wordIndex}>
+        <span className="anim-title__word">
+          {Array.from(word).map((char, charIndex) => {
+            const style = { "--d": `${(delay + letterIndex++ * stagger).toFixed(3)}s` } as CSSProperties;
+            return (
+              <span key={charIndex} className="anim-title__char" style={style}>
+                {char}
+              </span>
+            );
+          })}
+        </span>
+        {wordIndex < words.length - 1 ? " " : null}
+      </span>
+    ));
+  };
+
+  const classes = ["anim-title", visible ? "is-visible" : "", className ?? ""].filter(Boolean).join(" ");
 
   return (
-    <MotionTag
-      key={fullText}
-      className={className}
-      aria-label={fullText}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ staggerChildren: stagger, delayChildren: delay }}
-    >
-      {parts.map((part, partIndex) => {
-        const words = part.text.trim().split(/\s+/);
-        const content = words.map((word, wordIndex) => (
-          <span key={wordIndex}>
-            <span className="anim-title__word" aria-hidden="true">
-              {Array.from(word).map((char, charIndex) => (
-                <motion.span key={charIndex} className="anim-title__char" variants={letter}>
-                  {char}
-                </motion.span>
-              ))}
-            </span>
-            {wordIndex < words.length - 1 ? " " : null}
-          </span>
-        ));
-        const spacer = partIndex > 0 ? " " : null;
-        return part.accent ? (
-          <span key={partIndex}>
-            {spacer}
-            <motion.em transition={{ staggerChildren: stagger }}>{content}</motion.em>
-          </span>
-        ) : (
-          <span key={partIndex}>
-            {spacer}
-            {content}
-          </span>
-        );
-      })}
-    </MotionTag>
+    <Tag ref={ref} className={classes} aria-label={fullText}>
+      <span aria-hidden="true">
+        {title.trim() && renderWords(title)}
+        {accent?.trim() && (
+          <>
+            {title.trim() ? " " : null}
+            <em>{renderWords(accent)}</em>
+          </>
+        )}
+      </span>
+    </Tag>
   );
 }

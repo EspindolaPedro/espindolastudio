@@ -8,6 +8,7 @@ import { MobileMenu } from "./_components/MobileMenu";
 import { ProjectsCarousel } from "./_components/ProjectsCarousel";
 import { WhatsAppButton } from "./_components/WhatsAppButton";
 import { AnimatedTitle } from "./_components/AnimatedTitle";
+import { FounderBio } from "./_components/FounderBio";
 
 const navItems = [
   { label: "Serviços", href: "#servicos" },
@@ -183,6 +184,23 @@ const pageCopy = {
       accent: "operar, vender e crescer.",
       text: "Quando tecnologia, atendimento e aquisição passam a trabalhar juntos, o negócio ganha mais clareza, continuidade e consistência operacional.",
     },
+    about: {
+      kicker: "Quem está por trás",
+      title: "Prazer, eu sou o",
+      accent: "Pedro Espindola.",
+      role: "Desenvolvedor e fundador",
+      paragraphs: [
+        "Trabalho com desenvolvimento desde 2024 e sou formado em Análise e Desenvolvimento de Sistemas. Antes de abrir a Espindola Studio, prestei serviço para agências nacionais, atendendo projetos de clientes de vários segmentos.",
+        "Hoje desenvolvo sistemas, sites e automações sob medida para empresas que querem organizar a operação e crescer com tecnologia. E, como também sou gestor de tráfego, cada projeto já nasce pensado para gerar resultado.",
+      ],
+      highlights: [
+        "Desenvolvedor desde 2024",
+        "Formado em Análise e Desenvolvimento de Sistemas",
+        "Sistemas, sites e automações",
+        "Campo Grande, MS",
+      ],
+      imageAlt: "Pedro Espindola, desenvolvedor e fundador da Espindola Studio",
+    },
     contact: {
       kicker: "Contato",
       title: "Se a operação precisa de mais clareza,",
@@ -349,6 +367,23 @@ const pageCopy = {
       title: "A smarter base to",
       accent: "operate, sell and grow.",
       text: "When technology, support and acquisition start working together, the business gains more clarity, continuity and operational consistency.",
+    },
+    about: {
+      kicker: "The person behind it",
+      title: "Nice to meet you, I'm",
+      accent: "Pedro Espindola.",
+      role: "Developer and founder",
+      paragraphs: [
+        "I have been working in software development since 2024 and hold a degree in Systems Analysis and Development. Before founding Espindola Studio, I worked as a contractor for agencies across Brazil, delivering projects for clients in many industries.",
+        "Today I build custom systems, websites and automations for companies that want to organize their operation and grow with technology. And since I also manage paid traffic, every project is designed from day one to deliver results.",
+      ],
+      highlights: [
+        "Developer since 2024",
+        "Degree in Systems Analysis and Development",
+        "Systems, websites and automations",
+        "Campo Grande, Brazil",
+      ],
+      imageAlt: "Pedro Espindola, developer and founder of Espindola Studio",
     },
     contact: {
       kicker: "Contact",
@@ -666,6 +701,17 @@ export default function Home() {
         </div>
       </section>
       </div>
+
+      <FounderBio
+        id="sobre"
+        kicker={copy.about.kicker}
+        title={copy.about.title}
+        accent={copy.about.accent}
+        role={copy.about.role}
+        paragraphs={copy.about.paragraphs}
+        highlights={copy.about.highlights}
+        imageAlt={copy.about.imageAlt}
+      />
 
       <section id="contato" className="section contact-section">
         <div className="shell contact-block">
