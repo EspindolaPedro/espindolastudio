@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
         destination: "https://espindolastudio.com.br/:path*",
         permanent: true,
       },
+      // Link curto da bio do Instagram para a LP de tráfego (mantém os parâmetros UTM)
+      {
+        source: "/gestao-de-trafego",
+        destination: "/trafego-pago",
+        permanent: false,
+      },
     ];
   },
 };
