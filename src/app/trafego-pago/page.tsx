@@ -505,6 +505,7 @@ export default function TrafegoPagoPage() {
             </div>
 
             <nav className="tp-footer__links" aria-label="Links do rodapé">
+              <span className="tp-footer__links-title">Links</span>
               <Link href="/formulario">Quero vender mais</Link>
               <Link href="/">Sites e sistemas</Link>
               <a
