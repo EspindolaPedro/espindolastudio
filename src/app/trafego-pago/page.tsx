@@ -208,7 +208,7 @@ export default function TrafegoPagoPage() {
             <span className="section-kicker">Reconhecimento de marca</span>
             <AnimatedTitle title="Tornar a sua marca" accent="conhecida." />
             <p>
-              Ninguém compra de quem não conhece. Antes de chamar no WhatsApp, o cliente precisa lembrar que você existe
+              Dificilmente as pessoas compram no primeiro contato. Antes de chamar no WhatsApp, o cliente precisa lembrar que você existe
               e confiar no seu nome.
             </p>
             <p>
