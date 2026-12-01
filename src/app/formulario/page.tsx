@@ -5,10 +5,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import "./respondi.css";
+import {
+  AlertIcon,
+  ArrowRightIcon,
+  CheckIcon,
+  ChevronIcon,
+  ClockIcon,
+  LETTERS,
+  WelcomeEnter,
+  formatPhone,
+} from "../_components/form/shared";
+import { trackPixelCustom } from "../_lib/pixel";
 
 const WHATSAPP_NUMBER = "5567991593756";
 const DAILY_BUDGET = "R$ 20 a R$ 30";
 const MIN_MANAGEMENT_FEE = "R$ 597";
+// Faixa de faturamento que não atendemos no tráfego pago
+const MIN_REVENUE_OPTION = "Até R$ 10 mil";
 
 type Answers = {
   nome: string;
@@ -127,7 +140,6 @@ const emptyAnswers: Answers = {
   email: "",
 };
 
-const LETTERS = "ABCDEFGH";
 
 type Screen = "welcome" | "questions" | "disqualified" | "done";
 
@@ -263,7 +275,9 @@ export default function FormularioTrafegoPage() {
         return;
       }
 
-      if ((q.key === "verba" || q.key === "maoDeObra") && current[q.key].startsWith("Não")) {
+      // Só seguem empresas que faturam acima de R$ 10 mil e topam a verba e a gestão. Os demais ficam salvos como desqualificados.
+      const belowRevenue = q.key === "faturamento" && current.faturamento === MIN_REVENUE_OPTION;
+      if (belowRevenue || ((q.key === "verba" || q.key === "maoDeObra") && current[q.key].startsWith("Não"))) {
         pushEvent("lead_trafego_desqualificado");
         sendLead("desqualificado", current, q.key);
         setScreen("disqualified");
@@ -279,6 +293,7 @@ export default function FormularioTrafegoPage() {
       }
 
       pushEvent("lead_trafego");
+      trackPixelCustom("LeadTrafegoQualificado", { faturamento: current.faturamento });
       sendLead("qualificado", current, "final");
       window.open(whatsappUrl(current), "_blank", "noopener,noreferrer");
       setScreen("done");
@@ -507,11 +522,18 @@ export default function FormularioTrafegoPage() {
               <h2 className="rf__title rf__title--big">
                 Obrigado pela <em>sinceridade!</em>
               </h2>
-              <p className="rf__description">
-                Hoje o tráfego pago ainda não cabe no seu momento, e está tudo bem. Preferimos ser transparentes: com
-                uma verba abaixo do mínimo, as campanhas não ganham força para trazer o resultado que o seu negócio
-                merece.
-              </p>
+              {question.key === "faturamento" ? (
+                <p className="rf__description">
+                  Hoje a nossa gestão de tráfego atende empresas que já faturam acima de R$ 10 mil por mês. É a partir
+                  daí que os anúncios conseguem escalar com segurança e dar o retorno que o seu negócio merece.
+                </p>
+              ) : (
+                <p className="rf__description">
+                  Hoje o tráfego pago ainda não cabe no seu momento, e está tudo bem. Preferimos ser transparentes: com
+                  uma verba abaixo do mínimo, as campanhas não ganham força para trazer o resultado que o seu negócio
+                  merece.
+                </p>
+              )}
               <p className="rf__description">
                 Quando chegar a hora, é só voltar aqui. Enquanto isso, um site profissional ajuda a sua empresa a ser
                 encontrada, passar confiança e já deixa tudo pronto para os anúncios.
@@ -570,72 +592,3 @@ export default function FormularioTrafegoPage() {
   );
 }
 
-function WelcomeEnter({ onEnter }: { onEnter: () => void }) {
-  useEffect(() => {
-    const handler = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Enter") onEnter();
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [onEnter]);
-  return null;
-}
-
-function formatPhone(value: string) {
-  const digits = value.replace(/\D/g, "").slice(0, 11);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 6) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-  if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
-  return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
-}
-
-const iconProps = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
-};
-
-function CheckIcon() {
-  return (
-    <svg {...iconProps} strokeWidth={2.6} className="rf__icon">
-      <path d="m5 12.5 4.2 4.2L19 7.4" />
-    </svg>
-  );
-}
-
-function ArrowRightIcon() {
-  return (
-    <svg {...iconProps} strokeWidth={2.4} className="rf__icon">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-function ChevronIcon({ up = false }: { up?: boolean }) {
-  return (
-    <svg {...iconProps} strokeWidth={2.4} className="rf__icon">
-      <path d={up ? "m6 15 6-6 6 6" : "m6 9 6 6 6-6"} />
-    </svg>
-  );
-}
-
-function AlertIcon() {
-  return (
-    <svg {...iconProps} strokeWidth={2.2} className="rf__icon">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8v5M12 16v.5" />
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg {...iconProps} strokeWidth={2} className="rf__icon">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
-    </svg>
-  );
-}

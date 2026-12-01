@@ -470,7 +470,7 @@ export default function TrafegoPagoPage() {
             />
             <ul className="tp-cta__list">
               <li>Leva menos de 2 minutos</li>
-              <li>Análise feita por mim, pessoalmente</li>
+              <li>Para empresas que faturam acima de R$ 10 mil/mês</li>
               <li>Retorno pelo WhatsApp</li>
             </ul>
           </motion.div>

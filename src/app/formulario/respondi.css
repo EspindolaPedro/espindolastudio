@@ -415,3 +415,24 @@ body:has(.rf) .whatsapp-float {
 .rf__screen[style*="opacity: 0"] {
   pointer-events: none;
 }
+
+/* Muitas opções (ex.: segmento): duas colunas no desktop */
+.rf__choices--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 640px;
+}
+
+@media (max-width: 560px) {
+  .rf__choices--grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Campo que aparece ao escolher "Outro" */
+.rf__other {
+  max-width: 460px;
+}
+
+.rf__other .rf__input {
+  margin-top: 18px;
+}

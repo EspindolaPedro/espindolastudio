@@ -23,12 +23,6 @@ const WHATSAPP_URL =
 // Aplica o tema salvo antes da primeira pintura, para não piscar
 const themeScript = `(function(){try{var t=localStorage.getItem("espindola-bio-theme");if(t==="light"||t==="dark"){document.currentScript.parentElement.setAttribute("data-theme",t)}}catch(e){}})();`;
 
-const results = [
-  { value: "5x", label: "retorno no Google Ads" },
-  { value: "3,19x", label: "retorno no Meta Ads" },
-  { value: "187", label: "alunos numa academia" },
-];
-
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function BioPage() {
@@ -100,14 +94,6 @@ export default function BioPage() {
                 Anúncios que <em>geram clientes.</em>
               </span>
               <span className="bio-card__text">Campanhas no Instagram, Facebook e Google com análise diária.</span>
-              <span className="bio-stats">
-                {results.map((item) => (
-                  <span key={item.label} className="bio-stats__item">
-                    <strong>{item.value}</strong>
-                    <span>{item.label}</span>
-                  </span>
-                ))}
-              </span>
               <span className="bio-card__cta">
                 Quero vender mais
                 <ArrowIcon />

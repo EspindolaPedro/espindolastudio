@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 /**
- * Recebe as respostas do /formulario e repassa para o webhook do n8n.
+ * Recebe as respostas do /formulario (tráfego) e do /formulario-ecommerce e repassa para o webhook do n8n.
  * Configure a URL em N8N_WEBHOOK_URL (.env.local e nas variáveis de ambiente da Vercel).
  */
 
@@ -19,7 +19,17 @@ const FIELDS = [
   "maoDeObra",
   "etapa",
   "leadId",
+  // formulário de e-commerce
+  "segmento",
+  "estagio",
+  "interesse",
 ] as const;
+
+// Qual formulário enviou. O n8n recebe isso no campo "origem".
+const ORIGENS: Record<string, string> = {
+  trafego: "formulario-trafego-pago",
+  ecommerce: "formulario-ecommerce",
+};
 
 // Limite simples por IP (por instância do servidor): no máximo 5 envios a cada 10 minutos
 const RATE_LIMIT = 5;
@@ -83,7 +93,7 @@ export async function POST(request: Request) {
 
   const payload = {
     ...lead,
-    origem: "formulario-trafego-pago",
+    origem: ORIGENS[typeof body.formulario === "string" ? body.formulario : ""] ?? ORIGENS.trafego,
     pagina: request.headers.get("referer") ?? "",
     userAgent: request.headers.get("user-agent") ?? "",
     enviadoEm: new Date().toISOString(),
