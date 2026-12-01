@@ -561,6 +561,17 @@
   }
 }
 
+/* Instagram: ícone com o degradê da marca */
+.lb-link--instagram .lb-link__icon {
+  background: radial-gradient(circle at 30% 110%, #feda75 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%);
+  color: #fff;
+}
+
+.lb-link--instagram:hover,
+.lb-link--instagram:focus-visible {
+  border-color: rgba(214, 41, 118, 0.45);
+}
+
 /* ---------- Rodapé ---------- */
 
 .lb-footer {

@@ -44,6 +44,14 @@ const links = [
     variant: "whatsapp",
     external: true,
   },
+  {
+    href: "https://www.instagram.com/eupedroespindola/",
+    title: "Instagram",
+    text: "@eupedroespindola · me segue por lá",
+    icon: <InstagramIcon />,
+    variant: "instagram",
+    external: true,
+  },
 ] as const;
 
 export default function LinksPage() {
@@ -116,16 +124,7 @@ export default function LinksPage() {
           ))}
         </nav>
 
-        <footer className="lb-footer lb-in" style={{ "--i": 9 } as React.CSSProperties}>
-          <a
-            href="https://www.instagram.com/eupedroespindola/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="lb-social"
-            aria-label="Instagram @eupedroespindola"
-          >
-            <InstagramIcon />
-          </a>
+        <footer className="lb-footer lb-in" style={{ "--i": 10 } as React.CSSProperties}>
           <span>© {new Date().getFullYear()} Espindola Studio</span>
         </footer>
       </div>
