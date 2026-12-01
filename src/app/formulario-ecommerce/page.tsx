@@ -26,6 +26,7 @@ const LP_PATH = "/loja-virtual";
 type Answers = {
   nome: string;
   telefone: string;
+  email: string;
   instagram: string;
   segmento: string;
   segmentoOutro: string;
@@ -38,7 +39,7 @@ type Key = keyof Answers;
 
 type Question = {
   key: Key;
-  type: "text" | "tel" | "textarea" | "choice";
+  type: "text" | "tel" | "email" | "textarea" | "choice";
   title: (a: Answers) => React.ReactNode;
   description?: React.ReactNode;
   placeholder?: string;
@@ -82,6 +83,14 @@ const questions: Question[] = [
     description: "É por lá que eu vou falar com você sobre a sua loja.",
     placeholder: "(67) 99999-9999",
     validate: (v) => (v.replace(/\D/g, "").length >= 10 ? null : "Informe um número com DDD."),
+  },
+  {
+    key: "email",
+    type: "email",
+    title: () => "Qual é o seu melhor e-mail?",
+    description: "Para eu te enviar a proposta e os materiais da loja.",
+    placeholder: "voce@sualoja.com.br",
+    validate: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? null : "Informe um e-mail válido."),
   },
   {
     key: "instagram",
@@ -147,6 +156,7 @@ const visibleQuestions = (a: Answers) => questions.filter((q) => !q.when || q.wh
 const emptyAnswers: Answers = {
   nome: "",
   telefone: "",
+  email: "",
   instagram: "",
   segmento: "",
   segmentoOutro: "",
@@ -158,7 +168,7 @@ const emptyAnswers: Answers = {
 type Screen = "welcome" | "questions" | "done" | "later";
 
 // Progresso guardado no navegador enquanto a pessoa preenche (expira em 7 dias)
-const PROGRESS_KEY = "espindola-ecommerce-progress-v1";
+const PROGRESS_KEY = "espindola-ecommerce-progress-v2";
 const PROGRESS_TTL = 7 * 24 * 60 * 60 * 1000;
 type SavedProgress = { screen: Screen; index: number; answers: Answers; leadId: string; savedAt: number };
 
@@ -242,6 +252,7 @@ export default function FormularioEcommercePage() {
       "",
       `*Nome:* ${a.nome}`,
       `*WhatsApp:* ${a.telefone}`,
+      `*E-mail:* ${a.email.trim()}`,
       `*Instagram:* ${s.instagram}`,
       `*Segmento:* ${s.segmento}`,
       `*Momento:* ${a.estagio}`,
@@ -261,6 +272,7 @@ export default function FormularioEcommercePage() {
       leadId: leadIdRef.current,
       nome: a.nome,
       telefone: a.telefone,
+      email: a.email.trim(),
       instagram: s.instagram,
       segmento: s.segmento,
       estagio: a.estagio,
@@ -497,10 +509,12 @@ export default function FormularioEcommercePage() {
                         inputRef.current = el;
                       }}
                       className="rf__input"
-                      type={question.type === "tel" ? "tel" : "text"}
+                      type={question.type === "tel" || question.type === "email" ? question.type : "text"}
                       autoFocus
-                      inputMode={question.type === "tel" ? "tel" : "text"}
-                      autoComplete={question.key === "nome" ? "name" : question.key === "telefone" ? "tel" : "off"}
+                      inputMode={question.type === "tel" || question.type === "email" ? question.type : "text"}
+                      autoComplete={
+                        question.key === "nome" ? "name" : question.key === "telefone" ? "tel" : question.key === "email" ? "email" : "off"
+                      }
                       value={value}
                       placeholder={question.placeholder}
                       onChange={(e) => setValue(question.key, question.type, e.target.value)}

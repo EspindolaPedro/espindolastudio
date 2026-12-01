@@ -114,7 +114,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const services = [
-    { name: "Desenvolvimento de sites e e-commerce", description: "Sites profissionais, lojas virtuais e landing pages" },
+    { name: "Desenvolvimento de sites", description: "Sites profissionais, landing pages e sistemas sob medida", url: SITE_URL },
+    {
+      name: "Criação de loja virtual",
+      description: "E-commerce em WooCommerce, Shopify e Nuvemshop",
+      url: `${SITE_URL}/loja-virtual`,
+    },
     { name: "Agentes de IA e automação", description: "Automação de atendimento e processos com inteligência artificial" },
     { name: "Gestão de tráfego pago", description: "Campanhas no Meta Ads e Google Ads", url: `${SITE_URL}/trafego-pago` },
     { name: "Integrações e APIs", description: "Conexão entre ferramentas e sistemas" },
@@ -145,6 +150,15 @@ export default function RootLayout({
         email: "studioespindola@gmail.com",
         priceRange: "$$",
         foundingDate: "2024",
+        founder: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#pedro-espindola`,
+          name: "Pedro Espindola",
+          jobTitle: "Desenvolvedor e gestor de tráfego",
+          image: `${SITE_URL}/pedro-espindola.jpg`,
+          worksFor: { "@id": ORG_ID },
+          sameAs: ["https://www.instagram.com/eupedroespindola"],
+        },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Campo Grande",

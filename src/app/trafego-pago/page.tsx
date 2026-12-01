@@ -6,6 +6,8 @@ import { motion, easeOut } from "framer-motion";
 import { RevealButton, ArrowUpRightIcon } from "../_components/RevealButton";
 import { AnimatedTitle } from "../_components/AnimatedTitle";
 import { FounderBio } from "../_components/FounderBio";
+import { Faq } from "../_components/Faq";
+import { trafegoFaq } from "./content";
 import "./trafego.css";
 
 const DAILY_BUDGET = "R$ 20 a 30";
@@ -477,6 +479,9 @@ export default function TrafegoPagoPage() {
         </div>
       </section>
 
+
+      {/* PERGUNTAS FREQUENTES */}
+      <Faq title="Dúvidas sobre" accent="tráfego pago." items={trafegoFaq} />
 
       {/* QUEM ESTÁ POR TRÁS */}
       <FounderBio
