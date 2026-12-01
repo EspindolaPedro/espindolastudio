@@ -1,18 +1,32 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { ORG_ID, SITE_ALT_NAME, SITE_NAME, SITE_PHONE, SITE_URL, WEBSITE_ID } from "./_lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
 
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
 const whatsappBudgetUrl =
   "https://wa.me/+5567991593756?text=Ol%C3%A1%2C%20venho%20do%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
 
 export const metadata: Metadata = {
-  title: "Espindola Studio - Agência Digital em Campo Grande MS | Soluções Tech, IA e Performance",
+  metadataBase: new URL(SITE_URL),
+  title: "Espindola Tech - Agência Digital em Campo Grande MS | Soluções Tech, IA e Performance",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
@@ -51,9 +65,9 @@ export const metadata: Metadata = {
     "consultoria em tecnologia Campo Grande",
     "solução tech Campo Grande",
   ].join(", "),
-  authors: [{ name: "Espindola Studio" }],
-  creator: "Espindola Studio",
-  publisher: "Espindola Studio",
+  authors: [{ name: "Espindola Tech" }],
+  creator: "Espindola Tech",
+  publisher: "Espindola Tech",
   formatDetection: {
     email: true,
     telephone: true,
@@ -62,26 +76,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://espindolastudio.vercel.app",
-    siteName: "Espindola Studio",
-    title: "Espindola Studio - Agência Digital em Campo Grande MS | Gestor de Tráfego e Desenvolvedor de Sites",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: "Espindola Tech - Agência Digital em Campo Grande MS | Gestor de Tráfego e Desenvolvedor de Sites",
     description:
       "Gestor de tráfego pago, desenvolvedor de sites e empresa de tecnologia em Campo Grande MS. Soluções digitais completas com IA para crescimento empresarial.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Espindola Studio - Agência Digital",
-      },
-    ],
+    // imagem gerada por src/app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
-    title: "Espindola Studio - Gestor de Tráfego e Desenvolvedor de Sites em Campo Grande MS",
+    title: "Espindola Tech - Gestor de Tráfego e Desenvolvedor de Sites em Campo Grande MS",
     description:
       "Gestor de tráfego pago, desenvolvedor de sites, programador web e empresa de tecnologia. Agência digital especializada em Campo Grande MS.",
-    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -95,7 +101,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://espindolastudio.vercel.app",
+    canonical: "/",
   },
   verification: {
     google: "D2xqzCGLdPFI6dSUYokldo58DyYLAtvxw_2NGAPw_d4", // Adicionar depois de gerar
@@ -107,91 +113,71 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const services = [
+    { name: "Desenvolvimento de sites e e-commerce", description: "Sites profissionais, lojas virtuais e landing pages" },
+    { name: "Agentes de IA e automação", description: "Automação de atendimento e processos com inteligência artificial" },
+    { name: "Gestão de tráfego pago", description: "Campanhas no Meta Ads e Google Ads", url: `${SITE_URL}/trafego-pago` },
+    { name: "Integrações e APIs", description: "Conexão entre ferramentas e sistemas" },
+  ];
+
+  // Um único grafo: o site (WebSite) e a empresa (ProfessionalService, tipo de LocalBusiness)
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://espindolastudio.vercel.app",
-    name: "Espindola Studio",
-    image: "https://espindolastudio.vercel.app/logo.svg",
-    description:
-      "Agência digital especializada em soluções tech, IA, sites e tráfego estratégico em Campo Grande, MS",
-    url: "https://espindolastudio.vercel.app",
-    telephone: "+55 67 99159-3756",
-    email: "studioespindola@gmail.com",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Campo Grande",
-      addressLocality: "Campo Grande",
-      addressRegion: "MS",
-      postalCode: "79000",
-      addressCountry: "BR",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "-20.4428",
-      longitude: "-55.4915",
-    },
-    areaServed: {
-      "@type": "City",
-      name: "Campo Grande",
-      containedInPlace: {
-        "@type": "State",
-        name: "Mato Grosso do Sul",
-        containedInPlace: {
-          "@type": "Country",
-          name: "Brazil",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: SITE_URL,
+        name: SITE_NAME,
+        alternateName: SITE_ALT_NAME,
+        inLanguage: "pt-BR",
+        publisher: { "@id": ORG_ID },
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": ORG_ID,
+        name: SITE_NAME,
+        alternateName: SITE_ALT_NAME,
+        url: SITE_URL,
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/svg/logo.svg` },
+        image: `${SITE_URL}/opengraph-image`,
+        description:
+          "Agência digital especializada em sites, automações com IA e tráfego pago em Campo Grande, MS.",
+        telephone: SITE_PHONE,
+        email: "studioespindola@gmail.com",
+        priceRange: "$$",
+        foundingDate: "2024",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Campo Grande",
+          addressRegion: "MS",
+          addressCountry: "BR",
         },
-      },
-    },
-    serviceScopeArea: [
-      {
-        "@type": "Place",
-        name: "Campo Grande",
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: "-20.4428",
-          longitude: "-55.4915",
+        geo: { "@type": "GeoCoordinates", latitude: -20.4697, longitude: -54.6201 },
+        areaServed: [
+          { "@type": "City", name: "Campo Grande" },
+          { "@type": "Country", name: "Brasil" },
+        ],
+        sameAs: [
+          "https://www.instagram.com/eupedroespindola",
+          "https://www.linkedin.com/company/espindolastudio",
+          "https://www.facebook.com/espindolastudio",
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          telephone: SITE_PHONE,
+          areaServed: "BR",
+          availableLanguage: ["Portuguese", "English"],
         },
-      },
-    ],
-    priceRange: "R$$ - R$$$",
-    sameAs: [
-      "https://www.instagram.com/eupedroespindola",
-      "https://www.linkedin.com/company/espindolastudio",
-      "https://www.facebook.com/espindolastudio",
-    ],
-    foundingDate: "2024",
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "Customer Service",
-      telephone: "+55 67 99159-3756",
-      areaServed: ["BR"],
-      availableLanguage: ["pt-BR"],
-    },
-    service: [
-      {
-        "@type": "Service",
-        name: "Desenvolvimento Web",
-        description: "Sites profissionais e e-commerce",
-        areaServed: "Campo Grande, MS",
-      },
-      {
-        "@type": "Service",
-        name: "Agentes de IA",
-        description: "Automação com inteligência artificial",
-        areaServed: "Campo Grande, MS",
-      },
-      {
-        "@type": "Service",
-        name: "Tráfego Pago",
-        description: "Campanhas de marketing digital",
-        areaServed: "Campo Grande, MS",
-      },
-      {
-        "@type": "Service",
-        name: "Integrações e APIs",
-        description: "Conectar ferramentas e sistemas",
-        areaServed: "Campo Grande, MS",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Serviços",
+          itemListElement: services.map((service) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", ...service },
+          })),
+        },
       },
     ],
   };
@@ -211,7 +197,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className={`${inter.variable} antialiased`}>
+      <body className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable} antialiased`}>
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5K722LJ4"
