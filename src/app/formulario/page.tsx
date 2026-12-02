@@ -14,7 +14,9 @@ import {
   LETTERS,
   WelcomeEnter,
   formatPhone,
+  pushDataLayer,
 } from "../_components/form/shared";
+import { clarityEvent, claritySet, clarityUpgrade } from "../_lib/clarity";
 import { trackPixelCustom } from "../_lib/pixel";
 
 const WHATSAPP_NUMBER = "5567991593756";
@@ -173,6 +175,23 @@ export default function FormularioTrafegoPage() {
     choosingRef.current = false;
   }, [index, screen]);
 
+  // Funil do formulário no Clarity e no GTM: quem abriu e em que pergunta está (a última registrada é onde parou)
+  const funnelStepRef = useRef("");
+  useEffect(() => {
+    if (screen !== "questions") return;
+    const step = `${index + 1}-${question.key}`;
+    if (funnelStepRef.current === step) return;
+    if (!funnelStepRef.current) {
+      clarityEvent("form_trafego_aberto");
+      clarityUpgrade("form_trafego");
+      pushDataLayer({ event: "form_trafego_aberto" });
+    }
+    funnelStepRef.current = step;
+    claritySet("form_trafego_etapa", step);
+    pushDataLayer({ event: "form_trafego_etapa", etapa: step });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screen, index]);
+
   // Restaura o progresso salvo, para quem recarregar a página não perder o que já respondeu
   const restoredRef = useRef(false);
   useEffect(() => {
@@ -279,6 +298,7 @@ export default function FormularioTrafegoPage() {
       const belowRevenue = q.key === "faturamento" && current.faturamento === MIN_REVENUE_OPTION;
       if (belowRevenue || ((q.key === "verba" || q.key === "maoDeObra") && current[q.key].startsWith("Não"))) {
         pushEvent("lead_trafego_desqualificado");
+        clarityEvent("form_trafego_desqualificado");
         sendLead("desqualificado", current, q.key);
         setScreen("disqualified");
         return;
@@ -293,6 +313,7 @@ export default function FormularioTrafegoPage() {
       }
 
       pushEvent("lead_trafego");
+      clarityEvent("form_trafego_qualificado");
       trackPixelCustom("LeadTrafegoQualificado", { faturamento: current.faturamento });
       sendLead("qualificado", current, "final");
       window.open(whatsappUrl(current), "_blank", "noopener,noreferrer");
@@ -446,6 +467,7 @@ export default function FormularioTrafegoPage() {
                       ref={(el) => {
                         inputRef.current = el;
                       }}
+                      data-clarity-mask="true"
                       className="rf__input rf__input--area"
                       rows={3}
                       autoFocus
@@ -459,6 +481,7 @@ export default function FormularioTrafegoPage() {
                       ref={(el) => {
                         inputRef.current = el;
                       }}
+                      data-clarity-mask="true"
                       className="rf__input"
                       type={question.type}
                       autoFocus

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SITE_NAME, SITE_PHONE } from "../_lib/site";
 import "./privacidade.css";
 
-const UPDATED_AT = "1 de dezembro de 2026";
+const UPDATED_AT = "2 de dezembro de 2026";
 const WHATSAPP_URL = "https://wa.me/5567991593756?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20os%20meus%20dados.";
 
 export const metadata: Metadata = {
@@ -45,6 +45,12 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
           <strong>Dados de navegação.</strong> Ao visitar o site, ferramentas de medição registram automaticamente
           informações como páginas visitadas, origem do acesso (por exemplo, um anúncio), tipo de navegador e
           dispositivo, endereço IP e ações realizadas, como o envio de um formulário.
+        </p>
+        <p>
+          <strong>Gravações de sessão e mapas de calor.</strong> Usamos o Microsoft Clarity para ver, de forma
+          agregada, como as pessoas navegam: cliques, rolagem e movimentos na página, além de em que pergunta de um
+          formulário a pessoa parou. O que você digita nos campos dos formulários (nome, telefone, e-mail e demais
+          respostas escritas) fica oculto nessas gravações.
         </p>
         <p>
           Não coletamos dados sensíveis (como saúde, religião ou origem racial) nem dados de pagamento.
@@ -88,8 +94,9 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
             as respostas dos formulários e avisa a nossa equipe pelo WhatsApp;
           </li>
           <li>
-            <strong>Medição e anúncios:</strong> Google Tag Manager, Google Analytics e Pixel da Meta (Facebook e
-            Instagram), que registram visitas e conversões para medir e otimizar anúncios;
+            <strong>Medição e anúncios:</strong> Google Tag Manager, Google Analytics, Pixel da Meta (Facebook e
+            Instagram) e Microsoft Clarity, que registram visitas, comportamento na página e conversões para medir e
+            otimizar o site e os anúncios;
           </li>
           <li>
             <strong>Autoridades:</strong> quando exigido por lei ou ordem judicial.
@@ -108,8 +115,9 @@ const sections: { id: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         <p>
-          O site usa cookies e tecnologias parecidas das ferramentas de medição citadas acima (Google e Meta) para
-          contar visitas e saber quais anúncios trazem contatos.
+          O site usa cookies e tecnologias parecidas das ferramentas de medição citadas acima (Google, Meta e
+          Microsoft Clarity) para contar visitas, entender como o site é usado e saber quais anúncios trazem
+          contatos.
         </p>
         <p>
           Os formulários também guardam no seu próprio navegador as respostas que você já deu, por até 7 dias, para
