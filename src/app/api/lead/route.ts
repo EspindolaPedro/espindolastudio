@@ -31,8 +31,9 @@ const ORIGENS: Record<string, string> = {
   ecommerce: "formulario-ecommerce",
 };
 
-// Limite simples por IP (por instância do servidor): no máximo 5 envios a cada 10 minutos
-const RATE_LIMIT = 5;
+// Limite simples por IP (por instância do servidor): no máximo 30 envios a cada 10 minutos.
+// Os formulários enviam um "incompleto" a cada pergunta depois do WhatsApp, então um lead pode gerar ~10 envios.
+const RATE_LIMIT = 30;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const hits = new Map<string, number[]>();
 

@@ -148,6 +148,7 @@ type Screen = "welcome" | "questions" | "disqualified" | "done";
 // Progresso guardado no navegador enquanto a pessoa preenche (expira em 7 dias)
 const PROGRESS_KEY = "espindola-form-progress-v1";
 const PROGRESS_TTL = 7 * 24 * 60 * 60 * 1000;
+const TELEFONE_INDEX = questions.findIndex((q) => q.key === "telefone");
 type SavedProgress = { screen: Screen; index: number; answers: Answers; leadId: string; savedAt: number };
 
 export default function FormularioTrafegoPage() {
@@ -256,7 +257,7 @@ export default function FormularioTrafegoPage() {
   };
 
   // Salva as respostas no n8n (via /api/lead). keepalive garante o envio mesmo se a pessoa sair da página.
-  const sendLead = (status: "qualificado" | "desqualificado", a: Answers, etapa: string) => {
+  const sendLead = (status: "qualificado" | "desqualificado" | "incompleto", a: Answers, etapa: string) => {
     if (!leadIdRef.current) {
       leadIdRef.current =
         typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -305,6 +306,8 @@ export default function FormularioTrafegoPage() {
       }
 
       if (index < questions.length - 1) {
+        // A partir do WhatsApp já dá para contatar: salva como incompleto a cada passo, para quem abandonar no meio
+        if (index >= TELEFONE_INDEX) sendLead("incompleto", current, questions[index + 1].key);
         releaseFocus();
         setDirection(1);
         setError(null);

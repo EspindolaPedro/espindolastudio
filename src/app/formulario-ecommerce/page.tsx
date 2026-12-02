@@ -280,13 +280,13 @@ export default function FormularioEcommercePage() {
   };
 
   // Salva as respostas no n8n (via /api/lead). Quem quer começar hoje e quem ainda está pesquisando: os dois ficam salvos.
-  const sendLead = (status: "qualificado" | "futuro", a: Answers) => {
+  const sendLead = (status: "qualificado" | "futuro" | "incompleto", a: Answers, etapa = "final") => {
     if (!leadIdRef.current) leadIdRef.current = newLeadId();
     const s = summary(a);
     postLead({
       formulario: "ecommerce",
       status,
-      etapa: "final",
+      etapa,
       leadId: leadIdRef.current,
       nome: a.nome,
       telefone: a.telefone,
@@ -324,6 +324,10 @@ export default function FormularioEcommercePage() {
       }
 
       if (index < currentList.length - 1) {
+        // A partir do WhatsApp já dá para contatar: salva como incompleto a cada passo, para quem abandonar no meio
+        if (currentList.findIndex((x) => x.key === "telefone") <= index) {
+          sendLead("incompleto", current, currentList[index + 1].key);
+        }
         releaseFocus();
         setDirection(1);
         setError(null);
