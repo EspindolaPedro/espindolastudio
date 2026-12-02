@@ -1925,3 +1925,7 @@ h3 em,
     clip: rect(0, 0, 0, 0);
   }
 }
+
+.site-footer__bottom a:hover {
+  color: var(--accent);
+}

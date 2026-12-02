@@ -1074,3 +1074,7 @@
     flex-direction: column;
   }
 }
+
+.tp-footer__bottom a:hover {
+  color: var(--accent);
+}

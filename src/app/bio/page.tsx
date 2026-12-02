@@ -143,6 +143,7 @@ export default function BioPage() {
         <footer className="bio-footer bio-in" style={step(8)}>
           <span>© {new Date().getFullYear()} Espindola Studio</span>
           <Link href={`/?${UTM}`}>espindolastudio.com.br</Link>
+          <Link href="/politica-de-privacidade">Privacidade</Link>
         </footer>
       </div>
     </main>
