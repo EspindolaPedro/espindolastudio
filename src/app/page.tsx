@@ -214,6 +214,7 @@ const pageCopy = {
       text: "Estrutura digital para negócios que precisam vender com mais clareza, conectar processos e operar com menos fricção.",
       navAria: "Navegação do rodapé",
       bottom: "Sites, automações, tráfego pago e IA aplicada ao comercial",
+      privacy: "Política de privacidade",
     },
   },
   en: {
@@ -399,6 +400,7 @@ const pageCopy = {
       text: "Digital structure for businesses that need to sell with more clarity, connect processes and operate with less friction.",
       navAria: "Footer navigation",
       bottom: "Websites, automations, paid traffic and AI applied to sales",
+      privacy: "Privacy policy (PT)",
     },
   },
 } as const;
@@ -783,6 +785,7 @@ export default function Home() {
           <div className="site-footer__bottom">
             <span>Espindola Studio</span>
             <span>{copy.footer.bottom}</span>
+            <Link href="/politica-de-privacidade">{copy.footer.privacy}</Link>
           </div>
         </div>
       </footer>

@@ -739,7 +739,7 @@ export default function LojaVirtualPage() {
 
           <div className="tp-footer__bottom">
             <span>© {new Date().getFullYear()} Espindola Studio · Campo Grande, MS</span>
-            <span>espindolastudio.com.br</span>
+            <Link href="/politica-de-privacidade">Política de privacidade</Link>
           </div>
         </div>
       </footer>
