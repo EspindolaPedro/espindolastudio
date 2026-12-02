@@ -18,6 +18,7 @@ import {
   postLead,
   pushDataLayer,
 } from "../_components/form/shared";
+import { clarityEvent, claritySet, clarityUpgrade } from "../_lib/clarity";
 import { trackPixelCustom } from "../_lib/pixel";
 
 const WHATSAPP_NUMBER = "5567991593756";
@@ -195,6 +196,23 @@ export default function FormularioEcommercePage() {
     choosingRef.current = false;
   }, [index, screen]);
 
+  // Funil do formulário no Clarity e no GTM: quem abriu e em que pergunta está (a última registrada é onde parou)
+  const funnelStepRef = useRef("");
+  useEffect(() => {
+    if (screen !== "questions") return;
+    const step = `${index + 1}-${question.key}`;
+    if (funnelStepRef.current === step) return;
+    if (!funnelStepRef.current) {
+      clarityEvent("form_ecommerce_aberto");
+      clarityUpgrade("form_ecommerce");
+      pushDataLayer({ event: "form_ecommerce_aberto" });
+    }
+    funnelStepRef.current = step;
+    claritySet("form_ecommerce_etapa", step);
+    pushDataLayer({ event: "form_ecommerce_etapa", etapa: step });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screen, index]);
+
   // Restaura o progresso salvo, para quem recarregar a página não perder o que já respondeu
   const restoredRef = useRef(false);
   useEffect(() => {
@@ -316,12 +334,14 @@ export default function FormularioEcommercePage() {
       if (isQualified(current)) {
         // Só este evento conta como conversão nos anúncios: quem já tem loja e quer começar hoje
         const s = summary(current);
+        clarityEvent("form_ecommerce_qualificado");
         pushDataLayer({ event: "lead_ecommerce", segmento: s.segmento, faturamento: s.faturamento });
         trackPixelCustom("LeadEcommerceQualificado", { segmento: s.segmento, faturamento: s.faturamento });
         sendLead("qualificado", current);
         window.open(whatsappUrl(current), "_blank", "noopener,noreferrer");
         setScreen("done");
       } else {
+        clarityEvent("form_ecommerce_futuro");
         pushDataLayer({ event: "lead_ecommerce_futuro", segmento: segmentOf(current) });
         sendLead("futuro", current);
         setScreen("later");
@@ -483,7 +503,8 @@ export default function FormularioEcommercePage() {
                         >
                           <input
                             ref={otherRef}
-                            className="rf__input"
+                            data-clarity-mask="true"
+                      className="rf__input"
                             type="text"
                             aria-label="Qual é o segmento da sua loja?"
                             value={answers.segmentoOutro}
@@ -508,6 +529,7 @@ export default function FormularioEcommercePage() {
                       ref={(el) => {
                         inputRef.current = el;
                       }}
+                      data-clarity-mask="true"
                       className="rf__input"
                       type={question.type === "tel" || question.type === "email" ? question.type : "text"}
                       autoFocus
