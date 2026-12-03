@@ -54,7 +54,7 @@ export default function BioPage() {
             </span>
           </div>
 
-          <AnimatedTitle as="h1" title="Tecnologia e tráfego para empresas que querem" accent="vender mais." delay={0.2} />
+          <AnimatedTitle as="h1" title="Tecnologia e tráfego para empresas que querem" accent="vender mais." />
 
           <p className="bio-hero__lead bio-in" style={step(3)}>
             Sites, sistemas, automações e anúncios que trazem clientes. Escolha por onde quer começar:

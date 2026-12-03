@@ -256,7 +256,7 @@ export default function LojaVirtualPage() {
             transition={{ duration: 0.7, ease: easeOut }}
           >
             <span className="section-kicker section-kicker--small">Loja virtual</span>
-            <AnimatedTitle as="h1" title="Sua loja vendendo 24 horas por dia para" accent="o Brasil inteiro." delay={0.25} />
+            <AnimatedTitle as="h1" title="Sua loja vendendo 24 horas por dia para" accent="o Brasil inteiro." />
             <p className="hero__lead">
               Criamos a sua loja virtual completa, do design ao primeiro pedido, já pronta para receber anúncios e
               transformar visitas em vendas todos os dias.

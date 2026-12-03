@@ -460,11 +460,30 @@ h3 em,
   transform: none;
 }
 
+/* h1 do topo: animação só com CSS, começa assim que a página é pintada (não espera o JavaScript) */
+.anim-title--eager .anim-title__char {
+  transition: none;
+  animation: anim-title-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+}
+
+@keyframes anim-title-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.4em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .anim-title__char {
+  .anim-title__char,
+  .anim-title--eager .anim-title__char {
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none;
   }
 }
 
