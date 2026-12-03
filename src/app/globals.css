@@ -1929,3 +1929,8 @@ h3 em,
 .site-footer__bottom a:hover {
   color: var(--accent);
 }
+
+/* Sem botão flutuante do WhatsApp nas páginas de tráfego pago e loja virtual: o contato é pelo formulário */
+body:has(.tp) .whatsapp-float {
+  display: none;
+}
