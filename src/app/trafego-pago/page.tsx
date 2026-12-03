@@ -208,7 +208,7 @@ export default function TrafegoPagoPage() {
             transition={{ duration: 0.7, ease: easeOut }}
           >
             <span className="section-kicker section-kicker--small">Tráfego pago · Meta &amp; Google</span>
-            <AnimatedTitle as="h1" title="Venda o dobro em 30 dias usando apenas" accent="anúncios online." delay={0.25} />
+            <AnimatedTitle as="h1" title="Venda o dobro em 30 dias usando apenas" accent="anúncios online." />
             <p className="hero__lead">
               Estratégia, campanhas e análise diária para sua empresa atrair clientes lucrativos todos os dias,
               sem depender de indicação ou sorte.

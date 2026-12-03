@@ -54,7 +54,7 @@ export default function BioPage() {
             </span>
           </div>
 
-          <AnimatedTitle as="h1" title="Tecnologia e tráfego para empresas que querem" accent="vender mais." delay={0.2} />
+          <AnimatedTitle as="h1" title="Tecnologia e tráfego para empresas que querem" accent="vender mais." />
 
           <p className="bio-hero__lead bio-in" style={step(3)}>
             Sites, sistemas, automações e anúncios que trazem clientes. Escolha por onde quer começar:
@@ -63,8 +63,23 @@ export default function BioPage() {
 
         {/* Links */}
         <nav className="bio-links" aria-label="Links da bio">
+          {/* Tráfego: card branco com resultados reais */}
+          <Link href={`/gestao-de-trafego?${UTM}`} className="bio-card bio-card--traffic bio-in" style={step(4)}>
+            <span className="bio-card__content">
+              <span className="bio-card__kicker">Tráfego pago · Meta &amp; Google</span>
+              <span className="bio-card__title">
+                Anúncios que <em>geram clientes.</em>
+              </span>
+              <span className="bio-card__text">Campanhas no Instagram, Facebook e Google com análise diária.</span>
+              <span className="bio-card__cta">
+                Quero vender mais
+                <ArrowIcon />
+              </span>
+            </span>
+          </Link>
+
           {/* Desenvolvimento: card claro com mockup real, como os cards de serviço do site */}
-          <Link href={`/?${UTM}`} className="bio-card bio-in" style={step(4)}>
+          <Link href={`/?${UTM}`} className="bio-card bio-in" style={step(5)}>
             <span className="bio-card__media">
               <Image
                 src="/servicos/sistemas-e-apps.png"
@@ -87,7 +102,7 @@ export default function BioPage() {
           </Link>
 
           {/* Loja virtual: mockup real de um e-commerce que desenvolvemos */}
-          <Link href={`/loja-virtual?${UTM}`} className="bio-card bio-in" style={step(5)}>
+          <Link href={`/loja-virtual?${UTM}`} className="bio-card bio-in" style={step(6)}>
             <span className="bio-card__media">
               <Image
                 src="/projetos-realizados/uniformes-mundial-mockup.jpg"
@@ -104,21 +119,6 @@ export default function BioPage() {
               <span className="bio-card__text">E-commerce em WooCommerce, Shopify ou Nuvemshop, pronto para vender.</span>
               <span className="bio-card__cta">
                 Quero minha loja
-                <ArrowIcon />
-              </span>
-            </span>
-          </Link>
-
-          {/* Tráfego: card branco com resultados reais */}
-          <Link href={`/gestao-de-trafego?${UTM}`} className="bio-card bio-card--traffic bio-in" style={step(6)}>
-            <span className="bio-card__content">
-              <span className="bio-card__kicker">Tráfego pago · Meta &amp; Google</span>
-              <span className="bio-card__title">
-                Anúncios que <em>geram clientes.</em>
-              </span>
-              <span className="bio-card__text">Campanhas no Instagram, Facebook e Google com análise diária.</span>
-              <span className="bio-card__cta">
-                Quero vender mais
                 <ArrowIcon />
               </span>
             </span>

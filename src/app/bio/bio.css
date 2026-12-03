@@ -600,9 +600,11 @@
 
 .bio-footer {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   margin-top: 28px;
+  text-align: center;
   padding: 0 6px;
   color: var(--muted);
   font-size: 0.8rem;

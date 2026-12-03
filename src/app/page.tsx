@@ -506,7 +506,7 @@ export default function Home() {
             transition={{ duration: 0.7, ease: easeOut }}
           >
             <span className="section-kicker section-kicker--small">{copy.hero.kicker}</span>
-            <AnimatedTitle as="h1" title={copy.hero.title} accent={copy.hero.highlight} delay={0.25} />
+            <AnimatedTitle as="h1" title={copy.hero.title} accent={copy.hero.highlight} />
 
             <p className="hero__lead">{copy.hero.lead}</p>
 
