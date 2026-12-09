@@ -6,7 +6,6 @@ import type { PostCta } from "../_lib/types";
 /** Header no mesmo estilo das LPs: logo, links principais e um botão de contato. */
 export function BlogHeader({ cta = "site" }: { cta?: PostCta }) {
   const action = ctaConfig[cta];
-  const label = cta === "site" ? "Fale comigo" : cta === "loja" ? "Quero minha loja" : "Quero anunciar";
   return (
     <header className="site-header">
       <div className="shell site-header__inner">
@@ -19,15 +18,9 @@ export function BlogHeader({ cta = "site" }: { cta?: PostCta }) {
           <Link href="/">Sites e sistemas</Link>
           <Link href="/blog">Blog</Link>
         </nav>
-        {action.external ? (
-          <a href={action.href} className="button button--small tp-header-cta" target="_blank" rel="noopener noreferrer">
-            {label}
-          </a>
-        ) : (
-          <Link href={action.href} className="button button--small tp-header-cta">
-            {label}
-          </Link>
-        )}
+        <a href={action.href} className="button button--small tp-header-cta" target="_blank" rel="noopener noreferrer">
+          Entrar em contato
+        </a>
       </div>
     </header>
   );

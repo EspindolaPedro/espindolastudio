@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { PostCta, PostSource } from "../_lib/types";
 
@@ -51,34 +50,30 @@ export function Table({ caption, head, rows }: { caption?: string; head: string[
 
 const WHATSAPP = "https://wa.me/5567991593756";
 
-export const ctaConfig: Record<
-  PostCta,
-  { kicker: string; title: string; text: string; href: string; label: string; external?: boolean; secondary: { href: string; label: string } }
-> = {
+/** Link do WhatsApp com uma mensagem pronta sobre o assunto do post. */
+export function whatsappLink(message: string) {
+  return `${WHATSAPP}?text=${encodeURIComponent(message)}`;
+}
+
+/** Contato do blog: sempre um botão só, direto para o WhatsApp. */
+export const ctaConfig: Record<PostCta, { kicker: string; title: string; text: string; href: string }> = {
   trafego: {
     kicker: "Tráfego pago",
     title: "Quer anúncios que tragam clientes, e não só curtidas?",
-    text: "Responda 4 perguntas rápidas sobre a sua empresa. Eu analiso o seu caso e te chamo no WhatsApp com uma recomendação de investimento e de canal.",
-    href: "/formulario",
-    label: "Quero uma análise do meu negócio",
-    secondary: { href: "/trafego-pago", label: "Como funciona a gestão de tráfego" },
+    text: "Me chama no WhatsApp e conte sobre a sua empresa. Eu respondo com uma recomendação de investimento e de canal para o seu caso.",
+    href: whatsappLink("Olá, vim pelo blog da Espindola Studio e quero falar sobre tráfego pago."),
   },
   loja: {
     kicker: "Loja virtual",
     title: "Quer uma loja virtual pronta para vender e anunciar?",
-    text: "Conte em poucos passos o que você vende. Eu indico a plataforma certa para o seu volume e envio o orçamento pelo WhatsApp.",
-    href: "/formulario-ecommerce",
-    label: "Quero minha loja virtual",
-    secondary: { href: "/loja-virtual", label: "Ver como criamos lojas" },
+    text: "Me chama no WhatsApp e conte o que você vende. Eu indico a plataforma certa para o seu volume e passo o orçamento.",
+    href: whatsappLink("Olá, vim pelo blog da Espindola Studio e quero falar sobre loja virtual."),
   },
   site: {
     kicker: "Sites, sistemas e IA",
     title: "Tem um projeto em mente? Vamos conversar.",
-    text: "Me conte o que a sua empresa precisa. Eu respondo pelo WhatsApp com os próximos passos e uma estimativa de prazo e investimento.",
-    href: `${WHATSAPP}?text=${encodeURIComponent("Olá, vim pelo blog da Espindola Studio e quero conversar sobre um projeto.")}`,
-    label: "Conversar no WhatsApp",
-    external: true,
-    secondary: { href: "/", label: "Conhecer a Espindola Studio" },
+    text: "Me chama no WhatsApp e conte o que a sua empresa precisa. Eu respondo com os próximos passos e uma estimativa de prazo e investimento.",
+    href: whatsappLink("Olá, vim pelo blog da Espindola Studio e quero conversar sobre um projeto."),
   },
 };
 
@@ -90,18 +85,9 @@ export function PostCtaBox({ kind }: { kind: PostCta }) {
       <h2 id="post-cta-title">{cta.title}</h2>
       <p>{cta.text}</p>
       <div className="post-cta__actions">
-        {cta.external ? (
-          <a href={cta.href} className="button button--accent" target="_blank" rel="noopener noreferrer">
-            {cta.label}
-          </a>
-        ) : (
-          <Link href={cta.href} className="button button--accent">
-            {cta.label}
-          </Link>
-        )}
-        <Link href={cta.secondary.href} className="button button--ghost">
-          {cta.secondary.label}
-        </Link>
+        <a href={cta.href} className="button button--accent" target="_blank" rel="noopener noreferrer">
+          Entrar em contato pelo WhatsApp
+        </a>
       </div>
     </section>
   );
