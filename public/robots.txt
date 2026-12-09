@@ -1,4 +1,21 @@
+# Todos os buscadores e assistentes de IA podem ler o site (menos a API interna).
 User-agent: *
+Allow: /
+Disallow: /api/
+
+# Crawlers de IA liberados de forma explícita, para o conteúdo poder ser citado
+# no ChatGPT, Perplexity, Claude, Gemini e afins.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
 Allow: /
 Disallow: /api/
 
