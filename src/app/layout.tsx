@@ -27,13 +27,13 @@ const whatsappBudgetUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Espindola Studio - Agência Digital em Campo Grande MS | Soluções Tech, IA e Performance",
+  title: "Agência de Tráfego Pago e Criação de Sites em Campo Grande MS | Espindola Studio",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
   },
   description:
-    "Agência digital em Campo Grande, MS especializada em soluções tech, IA, sites, e-commerce e tráfego estratégico. Estruturamos presença digital para empresas que querem crescer com inteligência.",
+    "Agência de tráfego pago e criação de sites em Campo Grande, MS. Anúncios no Meta Ads e no Google Ads, sites, landing pages e lojas virtuais feitos para trazer clientes.",
   keywords: [
     "gestor de tráfego Campo Grande MS",
     "gestor de tráfego pago Campo Grande",
@@ -79,16 +79,16 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: "Espindola Studio - Agência Digital em Campo Grande MS | Gestor de Tráfego e Desenvolvedor de Sites",
+    title: "Agência de tráfego pago e criação de sites em Campo Grande MS",
     description:
-      "Gestor de tráfego pago, desenvolvedor de sites e empresa de tecnologia em Campo Grande MS. Soluções digitais completas com IA para crescimento empresarial.",
+      "Agência de tráfego pago e criação de sites em Campo Grande, MS. Anúncios no Meta Ads e no Google Ads, sites, landing pages e lojas virtuais feitos para trazer clientes.",
     // imagem gerada por src/app/opengraph-image.tsx
   },
   twitter: {
     card: "summary_large_image",
-    title: "Espindola Studio - Gestor de Tráfego e Desenvolvedor de Sites em Campo Grande MS",
+    title: "Agência de tráfego pago e criação de sites em Campo Grande MS",
     description:
-      "Gestor de tráfego pago, desenvolvedor de sites, programador web e empresa de tecnologia. Agência digital especializada em Campo Grande MS.",
+      "Agência de tráfego pago e criação de sites em Campo Grande, MS. Anúncios no Meta Ads e no Google Ads, sites, landing pages e lojas virtuais feitos para trazer clientes.",
   },
   robots: {
     index: true,
@@ -146,7 +146,7 @@ export default function RootLayout({
         logo: { "@type": "ImageObject", url: `${SITE_URL}/svg/logo.svg` },
         image: `${SITE_URL}/opengraph-image`,
         description:
-          "Agência digital especializada em sites, automações com IA e tráfego pago em Campo Grande, MS.",
+          "Agência de tráfego pago e criação de sites em Campo Grande, MS: anúncios no Meta Ads e no Google Ads, sites, landing pages e lojas virtuais.",
         telephone: SITE_PHONE,
         email: "studioespindola@gmail.com",
         priceRange: "$$",

@@ -41,7 +41,7 @@ function Content() {
       <ul>
         <li>Serviços urgentes: desentupidora, chaveiro, guincho, assistência técnica.</li>
         <li>Serviços que a pessoa compara antes de fechar: advogado, contador, clínica, dentista.</li>
-        <li>Buscas com cidade: "dentista em Campo Grande", "conserto de celular perto de mim".</li>
+        <li>Buscas com cidade: “dentista em Campo Grande”, “conserto de celular perto de mim”.</li>
         <li>Lojas virtuais com produtos que as pessoas procuram pelo nome ou pelo modelo.</li>
       </ul>
       <p>

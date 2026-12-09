@@ -10,7 +10,7 @@ export function GET() {
 
   const body = `# Espindola Studio
 
-> Agência digital em Campo Grande, Mato Grosso do Sul (Brasil), fundada por Pedro Espindola. Cria sites, lojas virtuais (WooCommerce, Shopify e Nuvemshop), sistemas sob medida e automações com IA, e faz gestão de tráfego pago no Meta Ads (Instagram e Facebook) e no Google Ads. Atende empresas de Campo Grande e de todo o Brasil, com processo 100% online.
+> Agência de tráfego pago e criação de sites em Campo Grande, Mato Grosso do Sul (Brasil), fundada por Pedro Espindola. Cria sites, lojas virtuais (WooCommerce, Shopify e Nuvemshop), sistemas sob medida e automações com IA, e faz gestão de tráfego pago no Meta Ads (Instagram e Facebook) e no Google Ads. Atende empresas de Campo Grande e de todo o Brasil, com processo 100% online.
 
 - Fundador: Pedro Espindola, desenvolvedor e gestor de tráfego, formado em Análise e Desenvolvimento de Sistemas. Instagram: https://www.instagram.com/eupedroespindola
 - Contato: WhatsApp +55 67 99159-3756 · studioespindola@gmail.com
