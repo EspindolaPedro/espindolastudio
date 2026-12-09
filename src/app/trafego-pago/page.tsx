@@ -216,7 +216,7 @@ export default function TrafegoPagoPage() {
             <div className="hero__actions">
               <RevealButton
                 href="/formulario"
-                label="Quero alavancar meu faturamento"
+                label="Entrar em contato"
                 icon={<ArrowUpRightIcon />}
                 className="wa-btn--accent"
               />
@@ -466,7 +466,7 @@ export default function TrafegoPagoPage() {
             </p>
             <RevealButton
               href="/formulario"
-              label="Quero alavancar meu faturamento"
+              label="Entrar em contato"
               icon={<ArrowUpRightIcon />}
               className="wa-btn--accent tp-cta__button"
             />
@@ -501,7 +501,7 @@ export default function TrafegoPagoPage() {
           "Campo Grande, MS",
         ]}
         imageAlt="Pedro Espindola, gestor de tráfego e fundador da Espindola Studio"
-        cta={{ href: "/formulario", label: "Quero alavancar meu faturamento" }}
+        cta={{ href: "/formulario", label: "Entrar em contato" }}
       />
 
       <footer className="tp-footer">

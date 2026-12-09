@@ -405,7 +405,7 @@ body:has(.rf) .whatsapp-float {
 @media (max-width: 640px) {
   .rf__stage {
     padding-top: 12px;
-    padding-bottom: 72px;
+    padding-bottom: 24px;
   }
 
   .rf__question {
@@ -421,9 +421,22 @@ body:has(.rf) .whatsapp-float {
     max-width: none;
   }
 
+  /* No celular a navegação fica no fluxo, abaixo da pergunta: nunca cobre o botão OK (nem com o teclado aberto) */
   .rf__nav {
-    left: 20px;
-    right: auto;
+    position: static;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin: 0 20px 16px;
+  }
+
+  /* Com o teclado aberto a navegação some: sobra espaço para a pergunta e o OK (o Enter também avança) */
+  [data-rf-keyboard] .rf__nav {
+    display: none;
+  }
+
+  .rf__header {
+    padding-top: 16px;
+    padding-bottom: 8px;
   }
 }
 

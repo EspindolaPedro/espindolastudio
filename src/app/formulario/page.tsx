@@ -30,6 +30,7 @@ type Answers = {
   nome: string;
   telefone: string;
   instagram: string;
+  sobre: string;
   faturamento: string;
 };
 
@@ -75,6 +76,13 @@ const questions: Question[] = [
     validate: (v) => (v.trim().replace("@", "").length > 1 ? null : "Informe o @ do Instagram."),
   },
   {
+    key: "sobre",
+    type: "textarea",
+    title: () => "Conte sobre a sua empresa: qual é o nicho e em que momento ela está hoje?",
+    placeholder: "Ex.: Loja de roupas femininas, vendo pelo Instagram há 2 anos e quero atrair mais clientes...",
+    validate: (v) => (v.trim().length >= 10 ? null : "Conte um pouco mais (mínimo de 10 caracteres)."),
+  },
+  {
     key: "faturamento",
     type: "choice",
     title: (a) => (
@@ -91,6 +99,7 @@ const emptyAnswers: Answers = {
   nome: "",
   telefone: "",
   instagram: "",
+  sobre: "",
   faturamento: "",
 };
 
@@ -98,8 +107,9 @@ const emptyAnswers: Answers = {
 type Screen = "welcome" | "questions" | "disqualified" | "done";
 
 // Progresso guardado no navegador enquanto a pessoa preenche (expira em 7 dias)
-const PROGRESS_KEY = "espindola-form-progress-v2";
+const PROGRESS_KEY = "espindola-form-progress-v3";
 const PROGRESS_TTL = 7 * 24 * 60 * 60 * 1000;
+const REDIRECT_SECONDS = 3;
 const TELEFONE_INDEX = questions.findIndex((q) => q.key === "telefone");
 type SavedProgress = { screen: Screen; index: number; answers: Answers; leadId: string; savedAt: number };
 
@@ -109,6 +119,8 @@ export default function FormularioTrafegoPage() {
   const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<Answers>(emptyAnswers);
   const [error, setError] = useState<string | null>(null);
+  // Contagem na página de obrigado antes de ir para o WhatsApp (null = sem contagem)
+  const [countdown, setCountdown] = useState<number | null>(null);
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
   // Bloqueia cliques repetidos enquanto uma escolha está sendo processada
   const choosingRef = useRef(false);
@@ -183,6 +195,20 @@ export default function FormularioTrafegoPage() {
     }
   }, [screen, index, answers]);
 
+  // Depois de 3 s na página de obrigado, leva para o WhatsApp na mesma aba.
+  // (Na mesma aba porque um window.open fora do clique seria bloqueado como pop-up.)
+  useEffect(() => {
+    if (countdown === null) return;
+    if (countdown <= 0) {
+      setCountdown(null);
+      window.location.href = whatsappUrl(answers);
+      return;
+    }
+    const t = setTimeout(() => setCountdown((c) => (c === null ? null : c - 1)), 1000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [countdown]);
+
   const focusInput = () => inputRef.current?.focus({ preventScroll: true });
 
   const pushEvent = (event: string, a: Answers) => {
@@ -199,6 +225,7 @@ export default function FormularioTrafegoPage() {
       `*Nome:* ${a.nome}`,
       `*WhatsApp:* ${a.telefone}`,
       `*Instagram:* ${instagram}`,
+      `*Sobre a empresa:* ${a.sobre}`,
       `*Faturamento:* ${a.faturamento}`,
     ].join("\n");
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -251,7 +278,7 @@ export default function FormularioTrafegoPage() {
         pushEvent("lead_trafego_desqualificado", current);
         clarityEvent("form_trafego_desqualificado");
         sendLead("desqualificado", current, "final");
-        window.open(whatsappUrl(current), "_blank", "noopener,noreferrer");
+        setCountdown(REDIRECT_SECONDS);
         setScreen("disqualified");
         return;
       }
@@ -270,7 +297,7 @@ export default function FormularioTrafegoPage() {
       clarityEvent("form_trafego_qualificado");
       trackPixelCustom("LeadTrafegoQualificado", { faturamento: current.faturamento });
       sendLead("qualificado", current, "final");
-      window.open(whatsappUrl(current), "_blank", "noopener,noreferrer");
+      setCountdown(REDIRECT_SECONDS);
       setScreen("done");
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -497,9 +524,11 @@ export default function FormularioTrafegoPage() {
                 Obrigado por responder. Recebi suas informações e vou te chamar no WhatsApp para conversarmos sobre o seu
                 negócio.
               </p>
-              <p className="rf__description rf__description--small">Se o WhatsApp não abriu automaticamente, clique abaixo:</p>
+              <p className="rf__description rf__description--small" aria-live="polite">
+                {countdown ? `Abrindo o WhatsApp em ${countdown}...` : "Se o WhatsApp não abriu, clique abaixo:"}
+              </p>
               <div className="rf__actions rf__actions--center">
-                <a href={whatsappUrl(answers)} target="_blank" rel="noopener noreferrer" className="rf__ok">
+                <a href={whatsappUrl(answers)} className="rf__ok" onClick={() => setCountdown(null)}>
                   Enviar pelo WhatsApp
                 </a>
               </div>
@@ -524,9 +553,11 @@ export default function FormularioTrafegoPage() {
                 Recebi suas informações. Vou analisar o seu negócio e te chamar no WhatsApp para mostrar o plano de
                 anúncios ideal para a sua empresa.
               </p>
-              <p className="rf__description rf__description--small">Se o WhatsApp não abriu automaticamente, clique abaixo:</p>
+              <p className="rf__description rf__description--small" aria-live="polite">
+                {countdown ? `Abrindo o WhatsApp em ${countdown}...` : "Se o WhatsApp não abriu, clique abaixo:"}
+              </p>
               <div className="rf__actions rf__actions--center">
-                <a href={whatsappUrl(answers)} target="_blank" rel="noopener noreferrer" className="rf__ok">
+                <a href={whatsappUrl(answers)} className="rf__ok" onClick={() => setCountdown(null)}>
                   Enviar pelo WhatsApp
                 </a>
               </div>
