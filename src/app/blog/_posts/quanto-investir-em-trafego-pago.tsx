@@ -215,6 +215,6 @@ export const post: Post = {
     },
   ],
   cta: "trafego",
-  related: [],
+  related: ["google-ads-ou-meta-ads", "quanto-custa-loja-virtual"],
   Content,
 };
