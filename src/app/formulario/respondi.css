@@ -1,11 +1,15 @@
 /* Formulário conversacional (estilo Respondi): uma pergunta por tela */
 
+/* Ocupa só a área visível (acima do teclado no celular): --rf-vh e --rf-top vêm de useVisibleViewport */
 .rf {
-  position: relative;
+  position: fixed;
+  top: var(--rf-top, 0px);
+  left: 0;
+  right: 0;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: var(--rf-vh, 100dvh);
   overflow: hidden;
   background:
     radial-gradient(900px 500px at 85% -10%, rgba(128, 18, 218, 0.1), transparent 70%),
@@ -14,7 +18,7 @@
 }
 
 .rf__progress {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -38,15 +42,31 @@
 
 .rf__stage {
   flex: 1;
+  min-height: 0;
   display: flex;
-  align-items: center;
   justify-content: center;
+  overflow-y: auto;
   padding: 24px clamp(20px, 5vw, 48px) 96px;
 }
 
+/* margin auto centraliza na vertical sem cortar o topo quando o conteúdo é maior que a tela */
 .rf__screen {
   width: 100%;
   max-width: 720px;
+  margin: auto 0;
+}
+
+.rf__keeper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px; /* evita o zoom automático do iPhone */
+  pointer-events: none;
 }
 
 .rf__screen--center {
@@ -322,7 +342,7 @@
 }
 
 .rf__nav {
-  position: fixed;
+  position: absolute;
   right: clamp(16px, 4vw, 40px);
   bottom: 24px;
   z-index: 40;
@@ -384,8 +404,8 @@ body:has(.rf) .whatsapp-float {
 
 @media (max-width: 640px) {
   .rf__stage {
-    align-items: flex-start;
-    padding-top: 8vh;
+    padding-top: 12px;
+    padding-bottom: 72px;
   }
 
   .rf__question {
