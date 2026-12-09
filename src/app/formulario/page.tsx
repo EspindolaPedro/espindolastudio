@@ -172,7 +172,7 @@ export default function FormularioTrafegoPage() {
   useEffect(() => {
     if (!restoredRef.current) return;
     try {
-      if (screen === "done") {
+      if (screen === "done" || screen === "disqualified") {
         localStorage.removeItem(PROGRESS_KEY);
       } else if (screen !== "welcome") {
         const data: SavedProgress = { screen, index, answers, leadId: leadIdRef.current, savedAt: Date.now() };
@@ -246,11 +246,12 @@ export default function FormularioTrafegoPage() {
         return;
       }
 
-      // Lead qualificado = fatura acima de R$ 10 mil. Os demais ficam salvos como desqualificados (sem Pixel).
+      // Até R$ 10 mil: segue normalmente (salva e vai para o WhatsApp), só não conta como conversão no Meta e no Google.
       if (q.key === "faturamento" && current.faturamento === MIN_REVENUE_OPTION) {
         pushEvent("lead_trafego_desqualificado", current);
         clarityEvent("form_trafego_desqualificado");
-        sendLead("desqualificado", current, q.key);
+        sendLead("desqualificado", current, "final");
+        window.open(whatsappUrl(current), "_blank", "noopener,noreferrer");
         setScreen("disqualified");
         return;
       }
@@ -486,22 +487,21 @@ export default function FormularioTrafegoPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
+              <div className="rf__done-icon">
+                <CheckIcon />
+              </div>
               <h2 className="rf__title rf__title--big">
                 Muito bem, <em>{firstName(answers)}!</em>
               </h2>
-              <p className="rf__description">Obrigado por responder.</p>
               <p className="rf__description">
-                Hoje a nossa gestão de tráfego atende empresas que já faturam acima de R$ 10 mil por mês. É a partir daí
-                que os anúncios conseguem escalar com segurança e dar o retorno que o seu negócio merece.
+                Obrigado por responder. Recebi suas informações e vou te chamar no WhatsApp para conversarmos sobre o seu
+                negócio.
               </p>
-              <p className="rf__description">
-                Quando chegar a hora, é só voltar aqui. Enquanto isso, um site profissional ajuda a sua empresa a ser
-                encontrada, passar confiança e já deixa tudo pronto para os anúncios.
-              </p>
+              <p className="rf__description rf__description--small">Se o WhatsApp não abriu automaticamente, clique abaixo:</p>
               <div className="rf__actions rf__actions--center">
-                <Link href="/" className="rf__ok">
-                  Conhecer os sites
-                </Link>
+                <a href={whatsappUrl(answers)} target="_blank" rel="noopener noreferrer" className="rf__ok">
+                  Enviar pelo WhatsApp
+                </a>
               </div>
             </motion.section>
           )}
