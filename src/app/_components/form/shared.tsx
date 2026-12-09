@@ -29,6 +29,8 @@ export function useVisibleViewport() {
     const update = () => {
       root.style.setProperty("--rf-vh", `${vv.height}px`);
       root.style.setProperty("--rf-top", `${vv.offsetTop}px`);
+      // Teclado aberto: a área visível encolhe bastante em relação à janela
+      root.toggleAttribute("data-rf-keyboard", window.innerHeight - vv.height > 120);
     };
     update();
     vv.addEventListener("resize", update);
@@ -38,6 +40,7 @@ export function useVisibleViewport() {
       vv.removeEventListener("scroll", update);
       root.style.removeProperty("--rf-vh");
       root.style.removeProperty("--rf-top");
+      root.removeAttribute("data-rf-keyboard");
     };
   }, []);
 }
