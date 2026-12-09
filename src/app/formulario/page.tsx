@@ -12,16 +12,17 @@ import {
   ChevronIcon,
   ClockIcon,
   LETTERS,
+  KeyboardKeeper,
   WelcomeEnter,
   formatPhone,
+  handOffFocus,
   pushDataLayer,
+  useVisibleViewport,
 } from "../_components/form/shared";
 import { clarityEvent, claritySet, clarityUpgrade } from "../_lib/clarity";
 import { trackPixelCustom } from "../_lib/pixel";
 
 const WHATSAPP_NUMBER = "5567991593756";
-const DAILY_BUDGET = "R$ 20 a R$ 30";
-const MIN_MANAGEMENT_FEE = "R$ 597";
 // Faixa de faturamento que não atendemos no tráfego pago
 const MIN_REVENUE_OPTION = "Até R$ 10 mil";
 
@@ -30,17 +31,13 @@ type Answers = {
   telefone: string;
   instagram: string;
   faturamento: string;
-  sobre: string;
-  verba: string;
-  maoDeObra: string;
-  email: string;
 };
 
 type Key = keyof Answers;
 
 type Question = {
   key: Key;
-  type: "text" | "tel" | "email" | "textarea" | "choice";
+  type: "text" | "tel" | "textarea" | "choice";
   title: (a: Answers) => React.ReactNode;
   description?: React.ReactNode;
   placeholder?: string;
@@ -80,54 +77,13 @@ const questions: Question[] = [
   {
     key: "faturamento",
     type: "choice",
-    title: () => "Qual é o faturamento mensal da sua empresa hoje?",
-    options: ["Até R$ 10 mil", "De R$ 10 a 30 mil", "De R$ 30 a 100 mil", "Acima de R$ 100 mil"],
-    validate: (v) => (v ? null : "Escolha uma opção."),
-  },
-  {
-    key: "sobre",
-    type: "textarea",
-    title: () => "Fale um pouco sobre o seu negócio.",
-    description: "Qual o seu segmento, seus pontos fortes e seus pontos fracos?",
-    placeholder: "Ex.: Tenho uma loja de roupas femininas. Ponto forte: atendimento. Ponto fraco: poucos clientes novos...",
-    validate: (v) => (v.trim().length >= 10 ? null : "Conte um pouco mais (mínimo de 10 caracteres)."),
-  },
-  {
-    key: "verba",
-    type: "choice",
-    title: () => (
-      <>
-        Para ter resultado, é preciso investir <em>entre R$ 20 e R$ 30 por dia</em> em anúncios. Você
-        consegue?
-      </>
-    ),
-    description:
-      "Na prática: R$ 20 por dia dá cerca de R$ 600 por mês, e R$ 30 por dia, cerca de R$ 900 por mês. Esse valor é pago direto para o Meta ou Google, não para mim.",
-    options: ["Sim, consigo investir", "Não, ainda não consigo"],
-    validate: (v) => (v ? null : "Escolha uma opção."),
-  },
-  {
-    key: "maoDeObra",
-    type: "choice",
-    title: () => (
-      <>
-        Os planos de gestão de tráfego começam a partir de <em>{MIN_MANAGEMENT_FEE} por mês</em>. Está dentro do seu
-        orçamento?
-      </>
-    ),
-    options: ["Sim, está dentro", "Não, está fora do orçamento"],
-    validate: (v) => (v ? null : "Escolha uma opção."),
-  },
-  {
-    key: "email",
-    type: "email",
     title: (a) => (
       <>
-        Última pergunta, <em>{firstName(a)}</em>! Qual o seu melhor e-mail?
+        Última pergunta, <em>{firstName(a)}</em>! Qual é o faturamento mensal da sua empresa hoje?
       </>
     ),
-    placeholder: "voce@empresa.com.br",
-    validate: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? null : "Informe um e-mail válido."),
+    options: ["Até R$ 10 mil", "De R$ 10 a 30 mil", "De R$ 30 a 100 mil", "Acima de R$ 100 mil"],
+    validate: (v) => (v ? null : "Escolha uma opção."),
   },
 ];
 
@@ -136,17 +92,13 @@ const emptyAnswers: Answers = {
   telefone: "",
   instagram: "",
   faturamento: "",
-  sobre: "",
-  verba: "",
-  maoDeObra: "",
-  email: "",
 };
 
 
 type Screen = "welcome" | "questions" | "disqualified" | "done";
 
 // Progresso guardado no navegador enquanto a pessoa preenche (expira em 7 dias)
-const PROGRESS_KEY = "espindola-form-progress-v1";
+const PROGRESS_KEY = "espindola-form-progress-v2";
 const PROGRESS_TTL = 7 * 24 * 60 * 60 * 1000;
 const TELEFONE_INDEX = questions.findIndex((q) => q.key === "telefone");
 type SavedProgress = { screen: Screen; index: number; answers: Answers; leadId: string; savedAt: number };
@@ -220,7 +172,7 @@ export default function FormularioTrafegoPage() {
   useEffect(() => {
     if (!restoredRef.current) return;
     try {
-      if (screen === "done") {
+      if (screen === "done" || screen === "disqualified") {
         localStorage.removeItem(PROGRESS_KEY);
       } else if (screen !== "welcome") {
         const data: SavedProgress = { screen, index, answers, leadId: leadIdRef.current, savedAt: Date.now() };
@@ -233,10 +185,10 @@ export default function FormularioTrafegoPage() {
 
   const focusInput = () => inputRef.current?.focus({ preventScroll: true });
 
-  const pushEvent = (event: string) => {
+  const pushEvent = (event: string, a: Answers) => {
     const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
     w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({ event, faturamento: answers.faturamento });
+    w.dataLayer.push({ event, faturamento: a.faturamento });
   };
 
   const whatsappUrl = (a: Answers) => {
@@ -247,11 +199,7 @@ export default function FormularioTrafegoPage() {
       `*Nome:* ${a.nome}`,
       `*WhatsApp:* ${a.telefone}`,
       `*Instagram:* ${instagram}`,
-      `*E-mail:* ${a.email}`,
       `*Faturamento:* ${a.faturamento}`,
-      `*Sobre o negócio:* ${a.sobre}`,
-      `*Verba de ${DAILY_BUDGET}/dia (cerca de R$ 600 a R$ 900/mês):* ${a.verba}`,
-      `*Gestão a partir de ${MIN_MANAGEMENT_FEE}/mês:* ${a.maoDeObra}`,
     ].join("\n");
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   };
@@ -276,11 +224,14 @@ export default function FormularioTrafegoPage() {
       .catch((err) => console.error("Falha ao salvar lead", err));
   };
 
-  // Tira o foco do campo atual antes da transição, para nada digitado cair na pergunta que está saindo
-  const releaseFocus = () => (document.activeElement as HTMLElement | null)?.blur();
+  const keeperRef = useRef<HTMLInputElement>(null);
+  useVisibleViewport();
+  // Antes da transição: segura o teclado aberto se a próxima pergunta também é de digitar
+  const releaseFocus = (next?: number) =>
+    handOffFocus(keeperRef.current, next !== undefined && questions[next]?.type !== "choice");
 
   const goTo = (next: number) => {
-    releaseFocus();
+    releaseFocus(next);
     setDirection(next > index ? 1 : -1);
     setError(null);
     setIndex(next);
@@ -295,12 +246,12 @@ export default function FormularioTrafegoPage() {
         return;
       }
 
-      // Só seguem empresas que faturam acima de R$ 10 mil e topam a verba e a gestão. Os demais ficam salvos como desqualificados.
-      const belowRevenue = q.key === "faturamento" && current.faturamento === MIN_REVENUE_OPTION;
-      if (belowRevenue || ((q.key === "verba" || q.key === "maoDeObra") && current[q.key].startsWith("Não"))) {
-        pushEvent("lead_trafego_desqualificado");
+      // Até R$ 10 mil: segue normalmente (salva e vai para o WhatsApp), só não conta como conversão no Meta e no Google.
+      if (q.key === "faturamento" && current.faturamento === MIN_REVENUE_OPTION) {
+        pushEvent("lead_trafego_desqualificado", current);
         clarityEvent("form_trafego_desqualificado");
-        sendLead("desqualificado", current, q.key);
+        sendLead("desqualificado", current, "final");
+        window.open(whatsappUrl(current), "_blank", "noopener,noreferrer");
         setScreen("disqualified");
         return;
       }
@@ -308,14 +259,14 @@ export default function FormularioTrafegoPage() {
       if (index < questions.length - 1) {
         // A partir do WhatsApp já dá para contatar: salva como incompleto a cada passo, para quem abandonar no meio
         if (index >= TELEFONE_INDEX) sendLead("incompleto", current, questions[index + 1].key);
-        releaseFocus();
+        releaseFocus(index + 1);
         setDirection(1);
         setError(null);
         setIndex(index + 1);
         return;
       }
 
-      pushEvent("lead_trafego");
+      pushEvent("lead_trafego", current);
       clarityEvent("form_trafego_qualificado");
       trackPixelCustom("LeadTrafegoQualificado", { faturamento: current.faturamento });
       sendLead("qualificado", current, "final");
@@ -366,14 +317,6 @@ export default function FormularioTrafegoPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screen, index, answers]);
 
-  // Volta para a pergunta em que a pessoa respondeu "Não", mantendo tudo o que já foi preenchido
-  const tryAgain = () => {
-    setAnswers((a) => ({ ...a, [questions[index].key]: "" }));
-    setError(null);
-    setDirection(-1);
-    setScreen("questions");
-  };
-
   const slide = {
     initial: (d: number) => ({ opacity: 0, y: d > 0 ? 60 : -60 }),
     animate: { opacity: 1, y: 0 },
@@ -382,6 +325,7 @@ export default function FormularioTrafegoPage() {
 
   return (
     <main className="rf">
+      <KeyboardKeeper inputRef={keeperRef} />
       <div className="rf__progress" aria-hidden="true">
         <motion.span animate={{ width: `${progress}%` }} transition={{ duration: 0.4 }} />
       </div>
@@ -418,7 +362,7 @@ export default function FormularioTrafegoPage() {
                 </span>
               </div>
               <p className="rf__time">
-                <ClockIcon /> Leva menos de 2 minutos
+                <ClockIcon /> Leva menos de 1 minuto
               </p>
               <WelcomeEnter onEnter={() => setScreen("questions")} />
             </motion.section>
@@ -473,7 +417,6 @@ export default function FormularioTrafegoPage() {
                       data-clarity-mask="true"
                       className="rf__input rf__input--area"
                       rows={3}
-                      autoFocus
                       value={value}
                       placeholder={question.placeholder}
                       onChange={(e) => setValue(question.key, question.type, e.target.value)}
@@ -487,10 +430,9 @@ export default function FormularioTrafegoPage() {
                       data-clarity-mask="true"
                       className="rf__input"
                       type={question.type}
-                      autoFocus
-                      inputMode={question.type === "tel" ? "tel" : question.type === "email" ? "email" : "text"}
+                      inputMode={question.type === "tel" ? "tel" : "text"}
                       autoComplete={
-                        question.key === "nome" ? "name" : question.key === "telefone" ? "tel" : question.key === "email" ? "email" : "off"
+                        question.key === "nome" ? "name" : question.key === "telefone" ? "tel" : "off"
                       }
                       value={value}
                       placeholder={question.placeholder}
@@ -545,32 +487,21 @@ export default function FormularioTrafegoPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
             >
+              <div className="rf__done-icon">
+                <CheckIcon />
+              </div>
               <h2 className="rf__title rf__title--big">
-                Obrigado pela <em>sinceridade!</em>
+                Muito bem, <em>{firstName(answers)}!</em>
               </h2>
-              {question.key === "faturamento" ? (
-                <p className="rf__description">
-                  Hoje a nossa gestão de tráfego atende empresas que já faturam acima de R$ 10 mil por mês. É a partir
-                  daí que os anúncios conseguem escalar com segurança e dar o retorno que o seu negócio merece.
-                </p>
-              ) : (
-                <p className="rf__description">
-                  Hoje o tráfego pago ainda não cabe no seu momento, e está tudo bem. Preferimos ser transparentes: com
-                  uma verba abaixo do mínimo, as campanhas não ganham força para trazer o resultado que o seu negócio
-                  merece.
-                </p>
-              )}
               <p className="rf__description">
-                Quando chegar a hora, é só voltar aqui. Enquanto isso, um site profissional ajuda a sua empresa a ser
-                encontrada, passar confiança e já deixa tudo pronto para os anúncios.
+                Obrigado por responder. Recebi suas informações e vou te chamar no WhatsApp para conversarmos sobre o seu
+                negócio.
               </p>
+              <p className="rf__description rf__description--small">Se o WhatsApp não abriu automaticamente, clique abaixo:</p>
               <div className="rf__actions rf__actions--center">
-                <Link href="/" className="rf__ok">
-                  Conhecer os sites
-                </Link>
-                <button type="button" className="rf__ghost" onClick={tryAgain}>
-                  Tentar novamente
-                </button>
+                <a href={whatsappUrl(answers)} target="_blank" rel="noopener noreferrer" className="rf__ok">
+                  Enviar pelo WhatsApp
+                </a>
               </div>
             </motion.section>
           )}
@@ -587,7 +518,7 @@ export default function FormularioTrafegoPage() {
                 <CheckIcon />
               </div>
               <h2 className="rf__title rf__title--big">
-                Obrigado, <em>{firstName(answers)}!</em>
+                Obrigado por participar, <em>{firstName(answers)}!</em>
               </h2>
               <p className="rf__description">
                 Recebi suas informações. Vou analisar o seu negócio e te chamar no WhatsApp para mostrar o plano de

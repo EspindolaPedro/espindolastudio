@@ -17,6 +17,62 @@ export function WelcomeEnter({ onEnter }: { onEnter: () => void }) {
   return null;
 }
 
+/**
+ * Prende o formulário na área visível da tela (acima do teclado do celular).
+ * Sem isso, ao abrir o teclado o navegador empurra a página para cima e a pergunta sai do centro.
+ */
+export function useVisibleViewport() {
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const root = document.documentElement;
+    const update = () => {
+      root.style.setProperty("--rf-vh", `${vv.height}px`);
+      root.style.setProperty("--rf-top", `${vv.offsetTop}px`);
+    };
+    update();
+    vv.addEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    return () => {
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+      root.style.removeProperty("--rf-vh");
+      root.style.removeProperty("--rf-top");
+    };
+  }, []);
+}
+
+/**
+ * Campo invisível que segura o foco (e o teclado do celular aberto) enquanto uma pergunta de texto
+ * troca pela próxima. Sem ele o teclado fecha e abre de novo a cada pergunta, e a tela pula.
+ */
+export function KeyboardKeeper({ inputRef }: { inputRef: React.RefObject<HTMLInputElement | null> }) {
+  return (
+    <input
+      ref={inputRef}
+      className="rf__keeper"
+      aria-hidden="true"
+      tabIndex={-1}
+      autoComplete="off"
+      onFocus={(e) => (e.currentTarget.value = "")}
+    />
+  );
+}
+
+/**
+ * Tira o foco do campo atual antes da transição, para nada digitado cair na pergunta que está saindo.
+ * Se a próxima pergunta também é de digitar, passa o foco para o KeyboardKeeper e o teclado continua aberto.
+ */
+export function handOffFocus(keeper: HTMLInputElement | null, nextIsTyping: boolean) {
+  const active = document.activeElement as HTMLElement | null;
+  const typing = active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement;
+  if (nextIsTyping && typing && keeper) {
+    keeper.focus({ preventScroll: true });
+    return;
+  }
+  active?.blur();
+}
+
 export function formatPhone(value: string) {
   const digits = value.replace(/\D/g, "").slice(0, 11);
   if (digits.length <= 2) return digits;

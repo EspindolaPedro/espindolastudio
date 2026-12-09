@@ -11,12 +11,15 @@ import {
   CheckIcon,
   ChevronIcon,
   ClockIcon,
+  KeyboardKeeper,
   LETTERS,
   WelcomeEnter,
   formatPhone,
+  handOffFocus,
   newLeadId,
   postLead,
   pushDataLayer,
+  useVisibleViewport,
 } from "../_components/form/shared";
 import { clarityEvent, claritySet, clarityUpgrade } from "../_lib/clarity";
 import { trackPixelCustom } from "../_lib/pixel";
@@ -301,11 +304,14 @@ export default function FormularioEcommercePage() {
     });
   };
 
-  // Tira o foco do campo atual antes da transição, para nada digitado cair na pergunta que está saindo
-  const releaseFocus = () => (document.activeElement as HTMLElement | null)?.blur();
+  const keeperRef = useRef<HTMLInputElement>(null);
+  useVisibleViewport();
+  // Antes da transição: segura o teclado aberto se a próxima pergunta também é de digitar
+  const releaseFocus = (nextQuestion?: Question) =>
+    handOffFocus(keeperRef.current, Boolean(nextQuestion && nextQuestion.type !== "choice"));
 
   const goTo = (next: number) => {
-    releaseFocus();
+    releaseFocus(list[next]);
     setDirection(next > index ? 1 : -1);
     setError(null);
     setIndex(next);
@@ -328,7 +334,7 @@ export default function FormularioEcommercePage() {
         if (currentList.findIndex((x) => x.key === "telefone") <= index) {
           sendLead("incompleto", current, currentList[index + 1].key);
         }
-        releaseFocus();
+        releaseFocus(currentList[index + 1]);
         setDirection(1);
         setError(null);
         setIndex(index + 1);
@@ -413,6 +419,7 @@ export default function FormularioEcommercePage() {
 
   return (
     <main className="rf">
+      <KeyboardKeeper inputRef={keeperRef} />
       <div className="rf__progress" aria-hidden="true">
         <motion.span animate={{ width: `${progress}%` }} transition={{ duration: 0.4 }} />
       </div>
@@ -536,7 +543,6 @@ export default function FormularioEcommercePage() {
                       data-clarity-mask="true"
                       className="rf__input"
                       type={question.type === "tel" || question.type === "email" ? question.type : "text"}
-                      autoFocus
                       inputMode={question.type === "tel" || question.type === "email" ? question.type : "text"}
                       autoComplete={
                         question.key === "nome" ? "name" : question.key === "telefone" ? "tel" : question.key === "email" ? "email" : "off"
