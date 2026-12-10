@@ -6,13 +6,20 @@ import { post as custoLoja } from "../_posts/quanto-custa-loja-virtual";
 import { post as iaWhatsapp } from "../_posts/atendimento-com-ia-no-whatsapp";
 import { post as siteCampoGrande } from "../_posts/criacao-de-site-campo-grande";
 import { post as sistemaSobMedida } from "../_posts/sistema-sob-medida-ou-software-pronto";
+import { post as pixelMeta } from "../_posts/pixel-do-meta-e-api-de-conversoes";
+import { post as negativasGoogle } from "../_posts/palavras-chave-negativas-google-ads";
+import { post as avaliacoesGoogle } from "../_posts/como-conseguir-avaliacoes-no-google";
+import { post as dominioComBr } from "../_posts/como-registrar-dominio-com-br";
+import { post as cookiesLgpd } from "../_posts/banner-de-cookies-lgpd";
+import { post as pixLoja } from "../_posts/pix-na-loja-virtual";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
  * 1. crie o arquivo em ../_posts/<slug>.tsx seguindo o modelo dos outros;
  * 2. importe e adicione aqui. O sitemap, o llms.txt e a listagem se atualizam sozinhos.
  */
-const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, siteCampoGrande, sistemaSobMedida];
+const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, siteCampoGrande, sistemaSobMedida,
+  pixelMeta, negativasGoogle, avaliacoesGoogle, dominioComBr, cookiesLgpd, pixLoja];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
