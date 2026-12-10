@@ -5,6 +5,7 @@ import { faqSchema } from "../../_lib/faq";
 import { ORG_ID, SITE_NAME, SITE_URL } from "../../_lib/site";
 import { AuthorBox, PostCtaBox, SourcesList } from "../_components/blocks";
 import { BlogFooter, BlogHeader } from "../_components/BlogChrome";
+import { categoryPath, getCategory } from "../_lib/categories";
 import { BLOG_ID, BLOG_URL, formatDate, getPost, getPosts, isoDateTime, postUrl } from "../_lib/posts";
 import "../../trafego-pago/trafego.css";
 import "../blog.css";
@@ -98,7 +99,13 @@ export default async function PostPage({ params }: Params) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Início", item: SITE_URL },
           { "@type": "ListItem", position: 2, name: "Blog", item: BLOG_URL },
-          { "@type": "ListItem", position: 3, name: post.title, item: url },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: post.category,
+            item: `${SITE_URL}${categoryPath(getCategory(post.category))}`,
+          },
+          { "@type": "ListItem", position: 4, name: post.title, item: url },
         ],
       },
       ...(post.faq.length > 0 ? [faqSchema(post.faq, `${url}#faq`)] : []),
@@ -116,7 +123,7 @@ export default async function PostPage({ params }: Params) {
           <span aria-hidden="true">/</span>
           <Link href="/blog">Blog</Link>
           <span aria-hidden="true">/</span>
-          <span>{post.category}</span>
+          <Link href={categoryPath(getCategory(post.category))}>{post.category}</Link>
         </nav>
 
         <header className="post-header">

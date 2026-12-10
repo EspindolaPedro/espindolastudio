@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID } from "../_lib/site";
 import { PostCtaBox } from "./_components/blocks";
 import { BlogFooter, BlogHeader } from "./_components/BlogChrome";
-import { BLOG_ID, BLOG_URL, formatDate, getPosts, isoDateTime, postUrl } from "./_lib/posts";
+import { BlogListing } from "./_components/BlogListing";
+import { BLOG_ID, BLOG_URL, getPosts, isoDateTime, postUrl } from "./_lib/posts";
 import "../trafego-pago/trafego.css";
 import "./blog.css";
 
@@ -71,32 +71,16 @@ export default function BlogPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <BlogHeader />
 
-      <section className="shell blog-hero">
-        <span className="section-kicker section-kicker--small">Blog</span>
-        <h1>
-          Tráfego pago, sites e IA <em>sem enrolação.</em>
-        </h1>
-        <p>
-          Guias para donos de pequenas e médias empresas decidirem melhor onde investir. Escritos por Pedro Espindola, com
-          base nos projetos da Espindola Studio e em fontes oficiais citadas em cada texto.
-        </p>
-      </section>
-
-      <section className="shell blog-list" aria-label="Posts">
-        {posts.map((post) => (
-          <article key={post.slug} className="blog-card">
-            <span className="blog-card__category">{post.category}</span>
-            <h2>
-              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-            </h2>
-            <p>{post.description}</p>
-            <div className="blog-card__meta">
-              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-              <span>{post.readingMinutes} min de leitura</span>
-            </div>
-          </article>
-        ))}
-      </section>
+      <BlogListing
+        title={
+          <>
+            Tráfego pago, sites e IA <em>sem enrolação.</em>
+          </>
+        }
+        intro="Guias para donos de pequenas e médias empresas decidirem melhor onde investir. Escritos por Pedro Espindola, com base nos projetos da Espindola Studio e em fontes oficiais citadas em cada texto."
+        posts={posts}
+        allPosts={posts}
+      />
 
       <div className="shell blog-bottom-cta">
         <PostCtaBox kind="site" />
