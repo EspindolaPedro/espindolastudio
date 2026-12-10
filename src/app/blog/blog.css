@@ -279,6 +279,33 @@
   color: var(--accent);
 }
 
+.post-cover--news {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.post-cover--news .post-cover__brand,
+.post-cover--news .post-cover__rings {
+  color: var(--accent);
+}
+
+.post-cover--news .post-cover__tag {
+  background: var(--accent);
+  color: #fff;
+}
+
+.post-cover--news .post-cover__tag::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #fff;
+  vertical-align: 1px;
+}
+
 /* Menu do celular */
 .blog-header__actions {
   display: flex;

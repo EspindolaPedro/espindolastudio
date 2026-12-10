@@ -63,7 +63,8 @@ export default async function PostPage({ params }: Params) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "BlogPosting",
+        // Notícias usam NewsArticle; os guias, BlogPosting
+        "@type": post.category === "Notícias" ? "NewsArticle" : "BlogPosting",
         "@id": `${url}#article`,
         headline: post.title,
         description: post.description,

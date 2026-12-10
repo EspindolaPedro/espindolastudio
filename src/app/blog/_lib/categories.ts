@@ -11,7 +11,7 @@ export type Category = {
   seoTitle: string;
   seoDescription: string;
   /** Estilo da capa dos cards dessa categoria (ver .post-cover--* em blog.css) */
-  cover: "accent" | "dark" | "light" | "gradient" | "soft";
+  cover: "accent" | "dark" | "light" | "gradient" | "soft" | "news";
 };
 
 /** Ordem em que as categorias aparecem no filtro do blog. */
@@ -60,6 +60,15 @@ export const categories: Category[] = [
     seoDescription:
       "Guias sobre sistemas para empresas: sistema sob medida ou software pronto, custos e como decidir.",
     cover: "soft",
+  },
+  {
+    name: "Notícias",
+    slug: "noticias",
+    intro: "O que está acontecendo em IA, Google, Meta e marketing digital, e o que isso muda para a sua empresa.",
+    seoTitle: "Notícias de IA e marketing digital para empresas | Blog Espindola Studio",
+    seoDescription:
+      "Notícias de inteligência artificial, Google, Meta e marketing digital explicadas para donos de empresa: o que aconteceu e o que muda no seu negócio.",
+    cover: "news",
   },
 ];
 

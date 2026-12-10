@@ -25,7 +25,7 @@ export type Post = {
   description: string;
   /** Palavra-chave principal (para controle interno e JSON-LD) */
   keyword: string;
-  category: "Tráfego pago" | "Loja virtual" | "Sites" | "IA e automação" | "Sistemas";
+  category: "Tráfego pago" | "Loja virtual" | "Sites" | "IA e automação" | "Sistemas" | "Notícias";
   /** Datas no formato AAAA-MM-DD */
   publishedAt: string;
   updatedAt: string;
