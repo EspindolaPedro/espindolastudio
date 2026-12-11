@@ -12,6 +12,14 @@ import { post as avaliacoesGoogle } from "../_posts/como-conseguir-avaliacoes-no
 import { post as dominioComBr } from "../_posts/como-registrar-dominio-com-br";
 import { post as cookiesLgpd } from "../_posts/banner-de-cookies-lgpd";
 import { post as pixLoja } from "../_posts/pix-na-loja-virtual";
+import { post as geminiAgent } from "../_posts/google-gemini-agent-para-empresas";
+import { post as whatsappAds } from "../_posts/anuncio-clique-para-whatsapp-meta-ads";
+import { post as performanceMax } from "../_posts/performance-max-google-ads";
+import { post as velocidadeSite } from "../_posts/velocidade-do-site-core-web-vitals";
+import { post as googleMaps } from "../_posts/como-colocar-empresa-no-google-maps";
+import { post as googleShopping } from "../_posts/produtos-gratis-no-google-shopping";
+import { post as iaEmpresas } from "../_posts/ia-nas-empresas-brasileiras";
+import { post as nfseNacional } from "../_posts/nfs-e-nacional-reforma-tributaria";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -19,7 +27,8 @@ import { post as pixLoja } from "../_posts/pix-na-loja-virtual";
  * 2. importe e adicione aqui. O sitemap, o llms.txt e a listagem se atualizam sozinhos.
  */
 const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, siteCampoGrande, sistemaSobMedida,
-  pixelMeta, negativasGoogle, avaliacoesGoogle, dominioComBr, cookiesLgpd, pixLoja];
+  pixelMeta, negativasGoogle, avaliacoesGoogle, dominioComBr, cookiesLgpd, pixLoja,
+  geminiAgent, whatsappAds, performanceMax, velocidadeSite, googleMaps, googleShopping, iaEmpresas, nfseNacional];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
