@@ -20,6 +20,14 @@ import { post as googleMaps } from "../_posts/como-colocar-empresa-no-google-map
 import { post as googleShopping } from "../_posts/produtos-gratis-no-google-shopping";
 import { post as iaEmpresas } from "../_posts/ia-nas-empresas-brasileiras";
 import { post as nfseNacional } from "../_posts/nfs-e-nacional-reforma-tributaria";
+import { post as instabilidadeMeta } from "../_posts/instabilidade-meta-ads-whatsapp-api-dezembro";
+import { post as localGoogleAds } from "../_posts/segmentacao-por-local-google-ads";
+import { post as indiceQualidade } from "../_posts/indice-de-qualidade-google-ads";
+import { post as searchConsole } from "../_posts/google-search-console-para-empresas";
+import { post as arrependimentoLoja } from "../_posts/direito-de-arrependimento-loja-virtual";
+import { post as mensagensWhatsapp } from "../_posts/mensagens-automaticas-whatsapp-business";
+import { post as chatgptLgpd } from "../_posts/chatgpt-na-empresa-dados-de-clientes-lgpd";
+import { post as agendamentoOnline } from "../_posts/sistema-de-agendamento-online";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -28,7 +36,9 @@ import { post as nfseNacional } from "../_posts/nfs-e-nacional-reforma-tributari
  */
 const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, siteCampoGrande, sistemaSobMedida,
   pixelMeta, negativasGoogle, avaliacoesGoogle, dominioComBr, cookiesLgpd, pixLoja,
-  geminiAgent, whatsappAds, performanceMax, velocidadeSite, googleMaps, googleShopping, iaEmpresas, nfseNacional];
+  geminiAgent, whatsappAds, performanceMax, velocidadeSite, googleMaps, googleShopping, iaEmpresas, nfseNacional,
+  instabilidadeMeta, localGoogleAds, indiceQualidade, searchConsole, arrependimentoLoja, mensagensWhatsapp, chatgptLgpd,
+  agendamentoOnline];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
