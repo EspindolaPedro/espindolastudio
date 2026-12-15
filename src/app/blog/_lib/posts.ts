@@ -28,6 +28,14 @@ import { post as arrependimentoLoja } from "../_posts/direito-de-arrependimento-
 import { post as mensagensWhatsapp } from "../_posts/mensagens-automaticas-whatsapp-business";
 import { post as chatgptLgpd } from "../_posts/chatgpt-na-empresa-dados-de-clientes-lgpd";
 import { post as agendamentoOnline } from "../_posts/sistema-de-agendamento-online";
+import { post as bibliotecaAnuncios } from "../_posts/biblioteca-de-anuncios-meta";
+import { post as ligacaoGoogleAds } from "../_posts/recurso-de-ligacao-google-ads";
+import { post as linkWhatsapp } from "../_posts/link-do-whatsapp-no-site";
+import { post as siteHttps } from "../_posts/site-nao-seguro-https";
+import { post as freteDevolucao } from "../_posts/frete-e-devolucao-no-google";
+import { post as iaMetaAds } from "../_posts/ia-generativa-meta-ads";
+import { post as pixAutomatico } from "../_posts/pix-automatico-para-empresas";
+import { post as geminiLigacoes } from "../_posts/gemini-agente-liga-para-empresas";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -38,7 +46,8 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   pixelMeta, negativasGoogle, avaliacoesGoogle, dominioComBr, cookiesLgpd, pixLoja,
   geminiAgent, whatsappAds, performanceMax, velocidadeSite, googleMaps, googleShopping, iaEmpresas, nfseNacional,
   instabilidadeMeta, localGoogleAds, indiceQualidade, searchConsole, arrependimentoLoja, mensagensWhatsapp, chatgptLgpd,
-  agendamentoOnline];
+  agendamentoOnline, bibliotecaAnuncios, ligacaoGoogleAds, linkWhatsapp, siteHttps, freteDevolucao, iaMetaAds,
+  pixAutomatico, geminiLigacoes];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
