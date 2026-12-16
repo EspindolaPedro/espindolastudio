@@ -36,6 +36,14 @@ import { post as freteDevolucao } from "../_posts/frete-e-devolucao-no-google";
 import { post as iaMetaAds } from "../_posts/ia-generativa-meta-ads";
 import { post as pixAutomatico } from "../_posts/pix-automatico-para-empresas";
 import { post as geminiLigacoes } from "../_posts/gemini-agente-liga-para-empresas";
+import { post as openaiSkydive } from "../_posts/openai-skydive-chatgpt-controla-computador";
+import { post as lancesGoogleAds } from "../_posts/estrategias-de-lances-google-ads";
+import { post as remarketingMeta } from "../_posts/remarketing-publico-personalizado-meta-ads";
+import { post as googleAnalytics } from "../_posts/google-analytics-4-no-site";
+import { post as emailProfissional } from "../_posts/email-profissional-com-dominio";
+import { post as vendaInstagram } from "../_posts/vender-pelo-instagram-etiquetas-de-produto";
+import { post as respostasIaGoogle } from "../_posts/como-aparecer-nas-respostas-de-ia-do-google";
+import { post as deliveryIfood } from "../_posts/delivery-proprio-ou-ifood";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -47,7 +55,8 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   geminiAgent, whatsappAds, performanceMax, velocidadeSite, googleMaps, googleShopping, iaEmpresas, nfseNacional,
   instabilidadeMeta, localGoogleAds, indiceQualidade, searchConsole, arrependimentoLoja, mensagensWhatsapp, chatgptLgpd,
   agendamentoOnline, bibliotecaAnuncios, ligacaoGoogleAds, linkWhatsapp, siteHttps, freteDevolucao, iaMetaAds,
-  pixAutomatico, geminiLigacoes];
+  pixAutomatico, geminiLigacoes, openaiSkydive, lancesGoogleAds, remarketingMeta, googleAnalytics, emailProfissional,
+  vendaInstagram, respostasIaGoogle, deliveryIfood];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
