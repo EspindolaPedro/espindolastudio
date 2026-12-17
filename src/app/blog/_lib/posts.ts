@@ -44,6 +44,14 @@ import { post as emailProfissional } from "../_posts/email-profissional-com-domi
 import { post as vendaInstagram } from "../_posts/vender-pelo-instagram-etiquetas-de-produto";
 import { post as respostasIaGoogle } from "../_posts/como-aparecer-nas-respostas-de-ia-do-google";
 import { post as deliveryIfood } from "../_posts/delivery-proprio-ou-ifood";
+import { post as metaMuseVideo } from "../_posts/meta-muse-video-2-anuncios";
+import { post as anuncioReprovado } from "../_posts/anuncio-reprovado-meta-ads";
+import { post as conversoesOtimizadas } from "../_posts/conversoes-otimizadas-google-ads";
+import { post as infoObrigatoriasLoja } from "../_posts/informacoes-obrigatorias-loja-virtual";
+import { post as catalogoWhatsapp } from "../_posts/catalogo-whatsapp-business";
+import { post as acessibilidadeSite } from "../_posts/acessibilidade-no-site-da-empresa";
+import { post as rotuloIa } from "../_posts/rotulo-de-ia-no-instagram-e-facebook";
+import { post as assinaturaEletronica } from "../_posts/assinatura-eletronica-de-contratos";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -56,7 +64,8 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   instabilidadeMeta, localGoogleAds, indiceQualidade, searchConsole, arrependimentoLoja, mensagensWhatsapp, chatgptLgpd,
   agendamentoOnline, bibliotecaAnuncios, ligacaoGoogleAds, linkWhatsapp, siteHttps, freteDevolucao, iaMetaAds,
   pixAutomatico, geminiLigacoes, openaiSkydive, lancesGoogleAds, remarketingMeta, googleAnalytics, emailProfissional,
-  vendaInstagram, respostasIaGoogle, deliveryIfood];
+  vendaInstagram, respostasIaGoogle, deliveryIfood, metaMuseVideo, anuncioReprovado, conversoesOtimizadas,
+  infoObrigatoriasLoja, catalogoWhatsapp, acessibilidadeSite, rotuloIa, assinaturaEletronica];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
