@@ -539,6 +539,24 @@
   color: var(--accent);
 }
 
+/* Bloco de código (exemplos de JSON-LD, por exemplo) */
+.post-body pre {
+  margin-top: 16px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  border-radius: 12px;
+  background: rgba(127, 127, 127, 0.08);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.post-body pre code {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+}
+
 .post-body strong {
   color: var(--text);
   font-weight: 600;

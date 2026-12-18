@@ -52,6 +52,14 @@ import { post as catalogoWhatsapp } from "../_posts/catalogo-whatsapp-business";
 import { post as acessibilidadeSite } from "../_posts/acessibilidade-no-site-da-empresa";
 import { post as rotuloIa } from "../_posts/rotulo-de-ia-no-instagram-e-facebook";
 import { post as assinaturaEletronica } from "../_posts/assinatura-eletronica-de-contratos";
+import { post as gptLive12 } from "../_posts/openai-gpt-live-1-2-video-no-chatgpt";
+import { post as chatgptBusiness } from "../_posts/chatgpt-business-para-empresas";
+import { post as verificacaoAnunciante } from "../_posts/verificacao-do-anunciante-google-ads";
+import { post as sitelinksGoogleAds } from "../_posts/sitelinks-e-recursos-google-ads";
+import { post as perfilSuspenso } from "../_posts/perfil-da-empresa-suspenso-no-google";
+import { post as dadosEstruturados } from "../_posts/dados-estruturados-empresa-local";
+import { post as classificacaoLoja } from "../_posts/classificacao-da-loja-no-google";
+import { post as appOuPwa } from "../_posts/aplicativo-ou-pwa-para-empresa";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -65,7 +73,9 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   agendamentoOnline, bibliotecaAnuncios, ligacaoGoogleAds, linkWhatsapp, siteHttps, freteDevolucao, iaMetaAds,
   pixAutomatico, geminiLigacoes, openaiSkydive, lancesGoogleAds, remarketingMeta, googleAnalytics, emailProfissional,
   vendaInstagram, respostasIaGoogle, deliveryIfood, metaMuseVideo, anuncioReprovado, conversoesOtimizadas,
-  infoObrigatoriasLoja, catalogoWhatsapp, acessibilidadeSite, rotuloIa, assinaturaEletronica];
+  infoObrigatoriasLoja, catalogoWhatsapp, acessibilidadeSite, rotuloIa, assinaturaEletronica, gptLive12,
+  chatgptBusiness, verificacaoAnunciante, sitelinksGoogleAds, perfilSuspenso, dadosEstruturados, classificacaoLoja,
+  appOuPwa];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
