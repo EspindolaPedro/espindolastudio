@@ -98,7 +98,7 @@
 
 .blog-card__category {
   position: relative;
-  z-index: 1;
+  z-index: 3; /* continua clicável por cima do link do card */
   padding: 4px 12px;
   border: 1px solid var(--accent-light);
   border-radius: 999px;
@@ -127,6 +127,8 @@
   content: "";
   position: absolute;
   inset: 0;
+  /* Acima da capa (que é position: relative e vinha depois no HTML, cobrindo o link) */
+  z-index: 2;
 }
 
 .blog-card h2 a:hover {
