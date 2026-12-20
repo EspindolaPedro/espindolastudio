@@ -60,6 +60,13 @@ import { post as perfilSuspenso } from "../_posts/perfil-da-empresa-suspenso-no-
 import { post as dadosEstruturados } from "../_posts/dados-estruturados-empresa-local";
 import { post as classificacaoLoja } from "../_posts/classificacao-da-loja-no-google";
 import { post as appOuPwa } from "../_posts/aplicativo-ou-pwa-para-empresa";
+import { post as chatgptMarketing } from "../_posts/chatgpt-for-marketing-plugin";
+import { post as testeAbMeta } from "../_posts/teste-ab-meta-ads";
+import { post as correspondenciaGoogleAds } from "../_posts/correspondencia-de-palavras-chave-google-ads";
+import { post as politicaPrivacidade } from "../_posts/politica-de-privacidade-site-lgpd";
+import { post as imagensProduto500 } from "../_posts/imagens-de-produto-google-500-pixels";
+import { post as workspaceGemini } from "../_posts/google-workspace-com-gemini-para-empresas";
+import { post as apiWhatsappPreco } from "../_posts/api-oficial-do-whatsapp-preco";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -75,7 +82,8 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   vendaInstagram, respostasIaGoogle, deliveryIfood, metaMuseVideo, anuncioReprovado, conversoesOtimizadas,
   infoObrigatoriasLoja, catalogoWhatsapp, acessibilidadeSite, rotuloIa, assinaturaEletronica, gptLive12,
   chatgptBusiness, verificacaoAnunciante, sitelinksGoogleAds, perfilSuspenso, dadosEstruturados, classificacaoLoja,
-  appOuPwa];
+  appOuPwa, chatgptMarketing, testeAbMeta, correspondenciaGoogleAds, politicaPrivacidade, imagensProduto500,
+  workspaceGemini, apiWhatsappPreco];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
