@@ -67,6 +67,14 @@ import { post as politicaPrivacidade } from "../_posts/politica-de-privacidade-s
 import { post as imagensProduto500 } from "../_posts/imagens-de-produto-google-500-pixels";
 import { post as workspaceGemini } from "../_posts/google-workspace-com-gemini-para-empresas";
 import { post as apiWhatsappPreco } from "../_posts/api-oficial-do-whatsapp-preco";
+import { post as limitePixNoite } from "../_posts/limite-pix-noite-fim-de-semana-resolucao-bcb-639";
+import { post as programacaoAnuncios } from "../_posts/programacao-de-anuncios-google-ads";
+import { post as parametrosUtm } from "../_posts/parametros-utm-nos-anuncios";
+import { post as mobileFirst } from "../_posts/indexacao-mobile-first-site-no-celular";
+import { post as garantiaLegal } from "../_posts/garantia-legal-produto-com-defeito-loja-virtual";
+import { post as precoPixCartao } from "../_posts/preco-diferente-pix-e-cartao-loja-virtual";
+import { post as transcricaoAudio } from "../_posts/transcricao-de-audio-whatsapp-empresa";
+import { post as vazamentoAnpd } from "../_posts/vazamento-de-dados-comunicar-anpd";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -83,7 +91,8 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   infoObrigatoriasLoja, catalogoWhatsapp, acessibilidadeSite, rotuloIa, assinaturaEletronica, gptLive12,
   chatgptBusiness, verificacaoAnunciante, sitelinksGoogleAds, perfilSuspenso, dadosEstruturados, classificacaoLoja,
   appOuPwa, chatgptMarketing, testeAbMeta, correspondenciaGoogleAds, politicaPrivacidade, imagensProduto500,
-  workspaceGemini, apiWhatsappPreco];
+  workspaceGemini, apiWhatsappPreco, limitePixNoite, programacaoAnuncios, parametrosUtm, mobileFirst, garantiaLegal,
+  precoPixCartao, transcricaoAudio, vazamentoAnpd];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
