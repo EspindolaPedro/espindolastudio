@@ -75,6 +75,14 @@ import { post as garantiaLegal } from "../_posts/garantia-legal-produto-com-defe
 import { post as precoPixCartao } from "../_posts/preco-diferente-pix-e-cartao-loja-virtual";
 import { post as transcricaoAudio } from "../_posts/transcricao-de-audio-whatsapp-empresa";
 import { post as vazamentoAnpd } from "../_posts/vazamento-de-dados-comunicar-anpd";
+import { post as claudeOpus56 } from "../_posts/claude-opus-5-6-e-sonnet-5-6-plano-gratuito";
+import { post as pagamentoGoogleAds } from "../_posts/formas-de-pagamento-google-ads-pix";
+import { post as mudarDominio } from "../_posts/mudar-de-dominio-sem-perder-o-google-redirecionamento-301";
+import { post as registroMarca } from "../_posts/registro-de-marca-inpi-quanto-custa";
+import { post as carrinhoAbandonado } from "../_posts/carrinho-abandonado-loja-virtual";
+import { post as promptEmpresa } from "../_posts/como-escrever-prompt-para-empresa";
+import { post as donoDoCodigo } from "../_posts/de-quem-e-o-codigo-do-sistema-sob-medida";
+import { post as certificadoDigital } from "../_posts/certificado-digital-a1-ou-a3-empresa";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -92,7 +100,8 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   chatgptBusiness, verificacaoAnunciante, sitelinksGoogleAds, perfilSuspenso, dadosEstruturados, classificacaoLoja,
   appOuPwa, chatgptMarketing, testeAbMeta, correspondenciaGoogleAds, politicaPrivacidade, imagensProduto500,
   workspaceGemini, apiWhatsappPreco, limitePixNoite, programacaoAnuncios, parametrosUtm, mobileFirst, garantiaLegal,
-  precoPixCartao, transcricaoAudio, vazamentoAnpd];
+  precoPixCartao, transcricaoAudio, vazamentoAnpd, claudeOpus56, pagamentoGoogleAds,
+  mudarDominio, registroMarca, carrinhoAbandonado, promptEmpresa, donoDoCodigo, certificadoDigital];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
