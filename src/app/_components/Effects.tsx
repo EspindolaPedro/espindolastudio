@@ -1,5 +1,6 @@
 "use client";
 
+import { dragMarquees } from "./dragMarquee";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
@@ -117,7 +118,12 @@ export function Effects() {
         const words = el.dataset.progress === "words";
         const p = words ? (vh * 0.86 - r.top) / (r.height + vh * 0.2) : (vh * 0.66 - r.top) / r.height;
         // o palco começa inclinado e endireita nos primeiros pixels de rolagem
-        const q = el.dataset.progress === "stage" ? scrollY / (vh * 0.5) : p;
+        const q =
+          el.dataset.progress === "stage"
+            ? scrollY / (vh * 0.5)
+            : el.dataset.progress === "rise"
+              ? (vh - r.top) / (r.height * 2.2)
+              : p;
         const value = Math.max(0, Math.min(1, q)).toFixed(3);
         if (el.style.getPropertyValue("--p") !== value) el.style.setProperty("--p", value);
       });
@@ -137,6 +143,9 @@ export function Effects() {
 
     return () => cleanups.forEach((fn) => fn());
   }, [pathname]);
+
+  // faixas que correm sozinhas também se arrastam
+  useEffect(dragMarquees, []);
 
   // rolagem suave só com mouse
   useEffect(() => {

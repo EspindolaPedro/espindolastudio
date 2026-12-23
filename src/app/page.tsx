@@ -1,5 +1,6 @@
 "use client";
 
+import { Ambilight } from "./_components/Ambilight";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
@@ -115,6 +116,7 @@ export default function Home() {
         <div className="shell">
           <div className="hero__stage" data-progress="stage">
             <div className="hero__set">
+              <Ambilight />
               <div className="notebook">
                 <div className="notebook__lid">
                   <div className="screen screen--desktop">
@@ -153,7 +155,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="strip" data-watch="" aria-label={copy.stripLabel}>
+      <div className="strip" data-marquee="" data-watch="" aria-label={copy.stripLabel}>
         <div className="strip__track">
           {[0, 1].map((n) => (
             <ul key={n} aria-hidden={n === 1}>
@@ -180,6 +182,7 @@ export default function Home() {
           {LIVE.map(({ slug, tone }, i) => (
             <article key={slug} className="work" data-card="" style={{ ["--tone" as string]: tone }}>
               <div className="work__stage">
+                <Ambilight />
                 <div className="notebook">
                   <div className="notebook__lid">
                     <div className="screen screen--desktop">
@@ -211,15 +214,13 @@ export default function Home() {
                   <h3>{SITES[slug].name}</h3>
                   <p>{copy.projects.live[i]}</p>
                 </div>
-                <a className="link" href={`https://${SITES[slug].url}`} target="_blank" rel="noopener noreferrer">
-                  {copy.projects.open} <ArrowRight size={16} style={{ rotate: "-45deg" }} aria-hidden="true" />
-                </a>
               </div>
             </article>
           ))}
           {STORES.map((store, i) => (
             <article key={store.name} className="work" data-card="" style={{ ["--tone" as string]: store.tone }}>
               <div className="work__stage work__stage--shot">
+                <Ambilight />
                 <Image
                   src={store.image}
                   alt={`${copy.projects.storeAlt} ${store.name}`}
@@ -249,7 +250,7 @@ export default function Home() {
 
         <div className="more" data-watch="">
           <p className="more__label">{copy.projects.more}</p>
-          <div className="more__window">
+          <div className="more__window" data-marquee="">
             <div className="more__track">
               {[0, 1].map((n) => (
                 <ul key={n} aria-hidden={n === 1}>

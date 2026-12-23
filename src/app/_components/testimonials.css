@@ -27,10 +27,14 @@
   animation-play-state: running;
 }
 
-.chats__window--marquee:hover .chats__track,
-.chats__window--marquee:focus-within .chats__track,
-.chats__window--marquee:active .chats__track {
+.chats__window--marquee:has(:focus-visible) .chats__track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .chats__window--marquee:hover .chats__track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes marquee-chats {

@@ -65,7 +65,7 @@ export function Testimonials({
         {text ? <p className="lead">{text}</p> : null}
       </div>
 
-      <div className={`chats__window${marquee ? " chats__window--marquee" : ""}`} data-watch="">
+      <div className={`chats__window${marquee ? " chats__window--marquee" : ""}`} data-marquee={marquee ? "" : undefined} data-watch="">
         <div className="chats__track">
           {(marquee ? [0, 1] : [0]).map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className={copy === 1 ? "chats__clone" : undefined}>

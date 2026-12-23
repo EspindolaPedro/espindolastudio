@@ -3,6 +3,7 @@ import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./_components/tchan.css";
 import { Effects } from "./_components/Effects";
 import { WhatsAppIcon } from "./_components/ui/brands";
 import { WHATSAPP_BUDGET as whatsappBudgetUrl } from "./_lib/links";

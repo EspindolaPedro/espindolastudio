@@ -145,7 +145,7 @@ export function HeroBackdrop({ tone = "warm" }: { tone?: BackdropTone }) {
   }, [tone]);
 
   return (
-    <div className={`backdrop backdrop--${tone}`} aria-hidden="true">
+    <div className={`backdrop backdrop--${tone}`} data-watch="" aria-hidden="true">
       <canvas ref={ref} />
     </div>
   );

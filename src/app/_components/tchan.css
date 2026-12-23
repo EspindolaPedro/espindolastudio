@@ -1,0 +1,271 @@
+/* acabamentos do tema escuro: luz ambiente, grão de filme, feixe, bordas de luz e vidro */
+
+/* ---------- Luz ambiente atrás das telas ---------- */
+.hero__set,
+.work__stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.ambi {
+  position: absolute;
+  z-index: -1;
+  top: -4%;
+  left: 6%;
+  width: 88%;
+  height: 92%;
+  filter: blur(48px) saturate(1.8);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.ambi[data-on] {
+  opacity: 0.55;
+}
+
+.work__stage .ambi {
+  top: 4%;
+}
+
+@media (max-width: 700px) {
+  /* sem filtro no celular: a máscara em degradê já dissolve as bordas e não pesa */
+  .ambi {
+    top: -16%;
+    left: -10%;
+    width: 120%;
+    height: 132%;
+    filter: none;
+    -webkit-mask: radial-gradient(closest-side, #000 20%, transparent);
+    mask: radial-gradient(closest-side, #000 20%, transparent);
+  }
+
+  .hero__set {
+    overflow: visible;
+  }
+
+  .work__stage .ambi {
+    display: none;
+  }
+}
+
+/* ---------- Grão de filme ---------- */
+body {
+  background-image: url("/grain-dark.png");
+}
+
+@media (min-width: 900px) and (pointer: fine) {
+  body {
+    background-image: none;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: 390;
+    inset: -128px;
+    background: url("/grain-dark.png");
+    pointer-events: none;
+    animation: grain 0.8s steps(1) infinite;
+  }
+}
+
+@keyframes grain {
+  20% {
+    transform: translate3d(-41px, 23px, 0);
+  }
+  40% {
+    transform: translate3d(29px, -37px, 0);
+  }
+  60% {
+    transform: translate3d(-17px, -53px, 0);
+  }
+  80% {
+    transform: translate3d(47px, 31px, 0);
+  }
+}
+
+/* ---------- Profundidade nas seções escuras ---------- */
+main > .section:not(.paper),
+.showcase {
+  background-image: radial-gradient(110% 65% at 50% 45%, rgba(255, 255, 255, 0.04), transparent 70%);
+}
+
+.kicker::before {
+  box-shadow: 0 0 12px 1px var(--accent-light);
+}
+
+/* ---------- Feixe de luz no hero ---------- */
+.backdrop::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -35%;
+  bottom: -35%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.035) 35%, rgba(255, 255, 255, 0.085) 50%, rgba(255, 255, 255, 0.035) 65%, transparent);
+  rotate: 24deg;
+  transform: translate3d(40%, 0, 0);
+  animation: beam 13s ease-in-out infinite alternate paused;
+}
+
+.backdrop[data-seen]::before {
+  animation-play-state: running;
+}
+
+@keyframes beam {
+  from {
+    transform: translate3d(-30%, 0, 0);
+  }
+  to {
+    transform: translate3d(240%, 0, 0);
+  }
+}
+
+html[data-fx="baixo"] .backdrop::before {
+  animation: none;
+}
+
+/* ---------- Borda de luz no hover ---------- */
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work,
+  .hero__set .notebook__lid {
+    position: relative;
+  }
+
+  [data-tilt]::before,
+  .work::before,
+  .hero__set .notebook__lid::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--spin), transparent 0 60%, rgba(255, 255, 255, 0.85) 76%, #a35cf0 83%, transparent 92%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  [data-tilt]:hover::before,
+  .work:hover::before,
+  .hero__set:hover .notebook__lid::after {
+    opacity: 1;
+    animation: edge 3.2s linear infinite;
+  }
+}
+
+@keyframes edge {
+  to {
+    --spin: 360deg;
+  }
+}
+
+/* ---------- Reflexo de vidro que passa com a rolagem ---------- */
+@supports (animation-timeline: view()) {
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .notebook,
+    .phone {
+      view-timeline: --glass block;
+    }
+
+    .notebook .screen::after,
+    .phone .screen::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: -20% -70%;
+      background: linear-gradient(112deg, transparent 43%, rgba(255, 255, 255, 0.16) 50%, transparent 55%);
+      pointer-events: none;
+      animation: glass linear both;
+      animation-timeline: --glass;
+    }
+  }
+}
+
+@keyframes glass {
+  from {
+    transform: translate3d(-55%, 0, 0);
+  }
+  to {
+    transform: translate3d(55%, 0, 0);
+  }
+}
+
+/* ---------- Assinatura gigante no fim da página ---------- */
+.signature {
+  margin-bottom: 56px;
+}
+
+.signature svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-display);
+  font-size: 128px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.signature__line {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1;
+}
+
+.signature__fill {
+  fill: #f4f2ee;
+  clip-path: inset(-20% calc((1 - var(--p, 1)) * 100%) -40% 0);
+}
+
+.signature circle {
+  fill: var(--accent-light);
+}
+
+/* ---------- Faixas que também se arrastam ---------- */
+[data-marquee] {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-marquee] button {
+  cursor: inherit;
+}
+
+[data-marquee] img {
+  -webkit-user-drag: none;
+}
+
+[data-marquee][data-drag="on"] {
+  cursor: grabbing;
+}
+
+[data-marquee][data-drag] > * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-marquee] {
+    cursor: auto;
+    touch-action: auto;
+  }
+
+  body::after,
+  .backdrop::before {
+    animation: none;
+  }
+}

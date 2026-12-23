@@ -23,6 +23,16 @@ export function SiteFooter({
   return (
     <footer className="footer">
       <div className="shell">
+        <div className="signature" data-progress="rise" aria-hidden="true">
+          <svg viewBox="0 0 1000 132">
+            {["signature__line", "signature__fill"].map((layer) => (
+              <text key={layer} className={layer} x="0" y="100" textLength="962" lengthAdjust="spacingAndGlyphs">
+                Espindola Studio
+              </text>
+            ))}
+            <circle cx="984" cy="90" r="11" />
+          </svg>
+        </div>
         <div className="footer__top">
           <div className="footer__brand">
             <Link href="/" aria-label="Espindola Studio, página inicial">
@@ -51,9 +61,6 @@ export function SiteFooter({
         <div className="footer__bottom">
           <span>© {new Date().getFullYear()} Espindola Studio · Campo Grande, MS</span>
           <Link href="/politica-de-privacidade">{copy.privacy}</Link>
-        </div>
-        <div className="footer__giant" aria-hidden="true">
-          espindola
         </div>
       </div>
     </footer>
