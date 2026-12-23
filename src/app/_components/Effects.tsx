@@ -1,7 +1,7 @@
 "use client";
 
 import { dragMarquees } from "./dragMarquee";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -13,6 +13,28 @@ import { useEffect } from "react";
  */
 export function Effects() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  // troca de página: deixa o navegador pintar o toque antes de montar a próxima (INP).
+  // Sem isso, a montagem inteira da página entra no tempo de resposta do clique.
+  useEffect(() => {
+    const go = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target || a.hasAttribute("download")) return;
+      if (a.origin !== location.origin || a.pathname === location.pathname) return;
+      // arquivos e rotas de API seguem o caminho normal do navegador
+      if (a.pathname.startsWith("/api/") || /\.\w+$/.test(a.pathname)) return;
+      e.preventDefault();
+      // o link apaga um pouco: resposta visível já no primeiro quadro
+      a.dataset.going = "";
+      setTimeout(() => delete a.dataset.going, 2000);
+      requestAnimationFrame(() => setTimeout(() => router.push(a.pathname + a.search + a.hash)));
+    };
+    // na captura: o <Link> vê o defaultPrevented e não navega por conta própria
+    document.addEventListener("click", go, true);
+    return () => document.removeEventListener("click", go, true);
+  }, [router]);
 
   // nível de efeitos pelo aparelho: <html data-fx="alto|medio|baixo">
   useEffect(() => {

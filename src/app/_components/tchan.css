@@ -318,3 +318,28 @@ html[data-fx="baixo"] .backdrop::before {
     will-change: auto;
   }
 }
+
+/* Celular: os carrosséis correm sempre, sem depender do observador, e sem máscara
+   (no Safari a máscara sobre uma camada animada deixa a faixa parada na tela) */
+@media (pointer: coarse) {
+  html .chats__window--marquee .chats__track,
+  html .strip__track,
+  html .more__track {
+    animation-play-state: running;
+    will-change: transform;
+  }
+
+  html .chats__window--marquee,
+  html .more__window {
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+
+/* com "reduzir movimento" ligado no aparelho nada corre sozinho: arrasta com o dedo */
+@media (prefers-reduced-motion: reduce) {
+  .strip,
+  .more__window {
+    overflow-x: auto;
+  }
+}

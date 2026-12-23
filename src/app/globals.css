@@ -1130,3 +1130,7 @@ html[data-fx="baixo"] .ring::before {
   --border-strong: rgba(255, 255, 255, 0.12);
   color: var(--text);
 }
+
+a[data-going] {
+  opacity: 0.6;
+}

@@ -31,7 +31,7 @@
   animation-play-state: paused;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .chats__window--marquee:hover .chats__track {
     animation-play-state: paused;
   }

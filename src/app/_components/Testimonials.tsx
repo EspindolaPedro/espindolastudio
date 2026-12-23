@@ -49,7 +49,9 @@ export function Testimonials({
   const [open, setOpen] = useState<number | null>(null);
   const items = keys.map((k) => CHATS[k]);
   const current = open === null ? null : items[open];
-  const marquee = items.length > 3;
+  const marquee = items.length > 1;
+  // poucos prints: repete para a faixa dar a volta sem buraco em tela larga
+  const reel = items.length > 1 && items.length < 5 ? [...items, ...items] : items;
 
   const show = (i: number) => {
     setOpen(i);
@@ -69,9 +71,9 @@ export function Testimonials({
         <div className="chats__track">
           {(marquee ? [0, 1] : [0]).map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className={copy === 1 ? "chats__clone" : undefined}>
-              {items.map((chat, i) => (
-                <li key={chat.n}>
-                  <button type="button" onClick={() => show(i)} tabIndex={copy === 1 ? -1 : 0}>
+              {reel.map((chat, i) => (
+                <li key={i} aria-hidden={i >= items.length || undefined}>
+                  <button type="button" onClick={() => show(i % items.length)} tabIndex={copy === 1 || i >= items.length ? -1 : 0}>
                     <Image
                       src={`/depoimentos/conversa-${chat.n}-1080.webp`}
                       alt={chat.alt}

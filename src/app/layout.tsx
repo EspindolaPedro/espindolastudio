@@ -33,8 +33,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Agência de Tráfego Pago e Criação de Sites em Campo Grande MS | Espindola Studio",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/favicon.svg?v=2",
+    shortcut: "/favicon.svg?v=2",
+    apple: "/apple-icon.png",
   },
   description:
     "Agência de tráfego pago e criação de sites em Campo Grande, MS. Anúncios no Meta Ads e no Google Ads, sites, landing pages e lojas virtuais feitos para trazer clientes.",
