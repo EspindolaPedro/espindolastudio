@@ -68,7 +68,6 @@ const pt = {
   chats: {
     kicker: "Depoimentos",
     title: "O que os clientes _respondem._",
-    text: "Prints de conversas reais no WhatsApp, com nomes e dados borrados. Toque para ampliar.",
   },
   services: {
     kicker: "O que eu construo",
@@ -313,7 +312,6 @@ const en: typeof pt = {
   chats: {
     kicker: "Testimonials",
     title: "What clients _reply._",
-    text: "Real WhatsApp conversations (in Portuguese), with names and details blurred. Tap to enlarge.",
   },
   services: {
     kicker: "What I build",

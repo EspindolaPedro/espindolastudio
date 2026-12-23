@@ -37,7 +37,7 @@ export type ChatKey = keyof typeof CHATS;
 export function Testimonials({
   kicker = "Depoimentos",
   title = "O que os clientes _respondem._",
-  text = "Prints de conversas reais no WhatsApp, com nomes e dados borrados. Toque para ampliar.",
+  text,
   keys = Object.keys(CHATS) as ChatKey[],
 }: {
   kicker?: string;
@@ -62,7 +62,7 @@ export function Testimonials({
       <div className="shell head head--center">
         <p className="kicker">{kicker}</p>
         <Title text={title} className="title--md" />
-        <p className="lead">{text}</p>
+        {text ? <p className="lead">{text}</p> : null}
       </div>
 
       <div className={`chats__window${marquee ? " chats__window--marquee" : ""}`} data-watch="">
