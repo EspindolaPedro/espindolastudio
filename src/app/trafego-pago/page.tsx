@@ -1,54 +1,58 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
-import { motion, easeOut } from "framer-motion";
-import { RevealButton, ArrowUpRightIcon } from "../_components/RevealButton";
-import { AnimatedTitle } from "../_components/AnimatedTitle";
-import { FounderBio } from "../_components/FounderBio";
+import {
+  ArrowRight,
+  ChartLine,
+  Check,
+  FileText,
+  Globe,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import { Faq } from "../_components/Faq";
+import { FinalCta } from "../_components/FinalCta";
+import { FounderBio } from "../_components/FounderBio";
+import { Results } from "../_components/Results";
+import { SiteFooter } from "../_components/SiteFooter";
+import { SiteHeader } from "../_components/SiteHeader";
+import { Btn, delay, Title } from "../_components/ui";
+import { GoogleIcon, MetaIcon } from "../_components/ui/brands";
+import { whatsapp } from "../_lib/links";
 import { trafegoFaq } from "./content";
 import "./trafego.css";
 
 const DAILY_BUDGET = "R$ 20 a 30";
 
-const reveal = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.55, ease: easeOut },
-};
-
 const benefits = [
   {
     title: "Clientes lucrativos",
     text: "Campanhas pensadas para atrair quem compra, não só curtidas e cliques que não viram venda.",
-    icon: <TargetIcon />,
+    icon: Target,
   },
   {
     title: "Análise diária",
     text: "Acompanho suas campanhas todos os dias e ajusto verba, público e criativos com base em dados.",
-    icon: <ChartIcon />,
+    icon: ChartLine,
   },
   {
     title: "Relatórios claros",
     text: "Você sabe exatamente quanto investiu, quantos contatos chegaram e quanto custou cada um.",
-    icon: <ReportIcon />,
+    icon: FileText,
   },
   {
     title: "Público certo",
     text: "Segmentação por região, interesses e comportamento para falar com quem tem perfil de cliente.",
-    icon: <UsersIcon />,
+    icon: Users,
   },
   {
     title: "Criativos que convertem",
     text: "Orientação de anúncios, copy e ofertas para chamar atenção e gerar ação.",
-    icon: <SparkIcon />,
+    icon: Sparkles,
   },
   {
     title: "Meta & Google Ads",
     text: "Instagram, Facebook e Google trabalhando juntos para sua marca aparecer onde o cliente está.",
-    icon: <GlobeIcon />,
+    icon: Globe,
   },
 ];
 
@@ -92,403 +96,271 @@ const awarenessFit = [
   "Você topa investir de forma constante, não só uma semana",
 ];
 
-type Result = {
-  platform: string;
-  segment?: string;
-  highlight: string;
-  highlightLabel: string;
-  metrics: [string, string][];
-  quote?: string;
-  proofLabel: string;
-  image: { src: string; width: number; height: number; alt: string };
-};
-
-const results: Result[] = [
+/* Os dois pares abaixo são os mesmos números dos prints na seção de resultados. */
+const CHARTS = [
   {
-    platform: "Google Ads",
-    segment: "E-commerce de camisas personalizadas",
-    highlight: "5x",
-    highlightLabel: "o valor investido voltou em vendas",
-    metrics: [
-      ["Investido", "€ 3,04 mil"],
-      ["Em vendas", "€ 15,1 mil"],
-      ["Conversões", "88"],
-      ["Custo por conversão", "€ 34,52"],
-    ],
-    proofLabel: "Print do Google Ads",
-    image: {
-      src: "/resultados/google-ads-resumo.jpg",
-      width: 1080,
-      height: 160,
-      alt: "Resumo do Google Ads: custo por conversão de 34,52 euros, custo de 3,04 mil euros, 88 conversões e 15,1 mil em valor de conversão",
-    },
+    source: "Meta Ads · E-commerce de temperos",
+    Icon: MetaIcon,
+    spent: "R$ 2.674",
+    sales: "R$ 8.530",
+    ratio: 2674 / 8530,
+    back: { value: 3.19, decimals: 2 },
   },
   {
-    platform: "Meta Ads",
-    segment: "E-commerce de temperos",
-    highlight: "3,19x",
-    highlightLabel: "cada R$ 1 investido virou R$ 3,19 em vendas",
-    metrics: [
-      ["Investido", "R$ 2.674"],
-      ["Em vendas", "R$ 8.530"],
-      ["Compras", "42"],
-      ["Custo por compra", "R$ 63,67"],
-    ],
-    proofLabel: "Print do Gerenciador de Anúncios",
-    image: {
-      src: "/resultados/meta-ads-compras.png",
-      width: 1120,
-      height: 188,
-      alt: "Gerenciador do Meta: R$ 2.674,25 investidos, 42 compras, R$ 63,67 por compra, retorno de 3,19 e R$ 8.530,49 em vendas",
-    },
-  },
-  {
-    platform: "Meta Ads",
-    segment: "Infoproduto",
-    highlight: "38 vendas",
-    highlightLabel: "de um infoproduto de ticket baixo, a R$ 12,71 cada",
-    metrics: [
-      ["Em vendas", "R$ 865"],
-      ["Ticket médio", "R$ 22,77"],
-      ["Custo por compra", "R$ 12,71"],
-      ["Retorno", "1,79x"],
-    ],
-    proofLabel: "Print do Gerenciador de Anúncios",
-    image: {
-      src: "/resultados/meta-ads-ticket-baixo.png",
-      width: 707,
-      height: 167,
-      alt: "Gerenciador do Meta: 38 compras, retorno de 1,79, R$ 12,71 por compra e R$ 865,13 em vendas",
-    },
-  },
-  {
-    platform: "Academia",
-    highlight: "187 alunos",
-    highlightLabel: "matriculados na academia de um cliente, que já mira os 200",
-    metrics: [],
-    quote: "“Estamos com 187 alunos. Temos que bater a meta dos 200 esse mês.”",
-    proofLabel: "Mensagem do cliente no WhatsApp",
-    image: {
-      src: "/resultados/academia-whatsapp.png",
-      width: 439,
-      height: 98,
-      alt: "Mensagem do cliente no WhatsApp: estamos com 187 alunos, temos que bater a meta dos 200 esse mês",
-    },
+    source: "Google Ads · Camisas personalizadas",
+    Icon: GoogleIcon,
+    spent: "€ 3,04 mil",
+    sales: "€ 15,1 mil",
+    ratio: 3.04 / 15.1,
+    back: { value: 5, decimals: 0 },
   },
 ];
 
 export default function TrafegoPagoPage() {
   return (
     <main className="page-shell tp">
-      <header className="site-header">
-        <div className="shell site-header__inner">
-          <Link href="/" className="brand-mark" aria-label="Espindola Studio, página inicial">
-            <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
-          </Link>
-          <nav className="nav-links" aria-label="Navegação da página">
-            <Link href="#beneficios">Benefícios</Link>
-            <Link href="#como-funciona">Como funciona</Link>
-            <Link href="#resultados">Resultados</Link>
-            <Link href="#investimento">Investimento</Link>
-          </nav>
-          <Link href="/formulario" className="button button--small tp-header-cta">
-            Quero vender mais
-          </Link>
-        </div>
-      </header>
+      <SiteHeader
+        links={[
+          { label: "Benefícios", href: "#beneficios" },
+          { label: "Como funciona", href: "#como-funciona" },
+          { label: "Resultados", href: "#resultados" },
+          { label: "Investimento", href: "#investimento" },
+        ]}
+        more={[
+          { label: "Loja virtual", href: "/loja-virtual" },
+          { label: "Sites e sistemas", href: "/" },
+          { label: "Blog", href: "/blog" },
+        ]}
+        cta={{ label: "Quero vender mais", href: "/formulario" }}
+      />
 
       {/* HERO */}
-      <section className="hero tp-hero">
-        <div className="hero__glow" aria-hidden="true" />
-        <div className="shell">
-          <motion.div
-            className="hero__content"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: easeOut }}
-          >
-            <span className="section-kicker section-kicker--small">Tráfego pago · Meta &amp; Google</span>
-            <AnimatedTitle as="h1" title="Venda o dobro em 30 dias usando apenas" accent="anúncios online." />
-            <p className="hero__lead">
-              Estratégia, campanhas e análise diária para sua empresa atrair clientes lucrativos todos os dias,
-              sem depender de indicação ou sorte.
+      <section className="tp-hero" id="conteudo">
+        <div className="shell tp-hero__grid">
+          <div>
+            <p className="kicker">Tráfego pago · Meta &amp; Google</p>
+            <h1 className="tp-hero__title">
+              Venda o dobro em 30 dias usando apenas <em>anúncios online.</em>
+            </h1>
+            <p className="lead">
+              Estratégia, campanhas e análise diária para sua empresa atrair clientes lucrativos todos os dias, sem
+              depender de indicação ou sorte.
             </p>
-            <div className="hero__actions">
-              <RevealButton
-                href="/formulario"
-                label="Entrar em contato"
-                icon={<ArrowUpRightIcon />}
-                className="wa-btn--accent"
-              />
-              <Link href="#beneficios" className="button button--ghost">
+            <div className="tp-hero__actions">
+              <Btn href="/formulario" ring>
+                Entrar em contato
+              </Btn>
+              <Btn href="#beneficios" variant="ghost">
                 Como funciona
-              </Link>
+              </Btn>
             </div>
-          </motion.div>
+          </div>
+
+          {/* painel com dados reais de duas campanhas */}
+          <div className="board" data-watch="">
+            <div className="board__top">
+              <span>
+                <TrendingUp size={18} aria-hidden="true" /> Investido x vendido
+              </span>
+              <small>clientes reais</small>
+            </div>
+            {CHARTS.map(({ source, Icon, spent, sales, ratio, back }) => (
+              <div key={source} className="board__case">
+                <p className="board__source">
+                  <Icon size={16} /> {source}
+                </p>
+                <div className="board__bar">
+                  <span style={{ width: `${ratio * 100}%` }} />
+                  <p>
+                    Investido <b>{spent}</b>
+                  </p>
+                </div>
+                <div className="board__bar board__bar--sales">
+                  <span />
+                  <p>
+                    Em vendas <b>{sales}</b>
+                  </p>
+                </div>
+                <p className="board__back">
+                  <strong data-count={back.value} data-decimals={back.decimals} data-suffix="x">
+                    {back.value.toLocaleString("pt-BR")}x
+                  </strong>
+                  o valor investido
+                </p>
+              </div>
+            ))}
+            <a href="#resultados" className="link">
+              Ver os prints <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 
       {/* BENEFÍCIOS */}
       <section id="beneficios" className="section">
         <div className="shell">
-          <motion.div className="tp-heading" {...reveal}>
-            <span className="section-kicker">Benefícios</span>
-            <AnimatedTitle title="Anúncios que geram" accent="alcance, seguidores e vendas." />
-            <p>
+          <div className="head">
+            <p className="kicker">Benefícios</p>
+            <Title text="*Anúncios que geram* _alcance, seguidores e vendas._" />
+            <p className="lead">
               Mais gente te conhecendo, mais engajamento no perfil e, principalmente, mais clientes. Cada real investido
               trabalha para o crescimento da sua empresa.
             </p>
-          </motion.div>
-
-          <div className="tp-benefits">
-            {benefits.map((item, index) => (
-              <motion.article
-                key={item.title}
-                className="tp-card"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.06, ease: easeOut }}
-              >
-                <div className="tp-card__icon">{item.icon}</div>
+          </div>
+          <ul className="tp-benefits">
+            {benefits.map((item, i) => (
+              <li key={item.title} data-reveal="" style={delay(i % 3)}>
+                <span aria-hidden="true">
+                  <item.icon size={24} strokeWidth={1.75} />
+                </span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-              </motion.article>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* COMO FUNCIONA */}
-      <section id="como-funciona" className="section tp-how">
+      <section id="como-funciona" className="section paper">
         <div className="shell">
-          <motion.div className="tp-heading" {...reveal}>
-            <span className="section-kicker">Como funciona</span>
-            <AnimatedTitle title="Como funciona o" accent="tráfego pago?" />
-            <p>
-              Tráfego pago é pagar para o Instagram, Facebook e Google mostrarem a sua empresa para as pessoas certas.
-              Em vez de esperar o cliente te achar, você vai até ele.
+          <div className="head head--center">
+            <p className="kicker">Como funciona</p>
+            <Title text="*Como funciona o* _tráfego pago?_" />
+            <p className="lead">
+              Tráfego pago é pagar para o Instagram, Facebook e Google mostrarem a sua empresa para as pessoas certas. Em
+              vez de esperar o cliente te achar, você vai até ele.
             </p>
-          </motion.div>
-
-          <div className="tp-steps">
-            {steps.map((item, index) => (
-              <motion.article
-                key={item.title}
-                className="tp-step"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.1, ease: easeOut }}
-              >
-                <span className="tp-step__number">0{index + 1}</span>
+          </div>
+          <ol className="funnel">
+            {steps.map((item, i) => (
+              <li key={item.title} data-reveal="zoom" style={delay(i)}>
+                <span>0{i + 1}</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-              </motion.article>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* RECONHECIMENTO DE MARCA */}
-      <section id="marca" className="section tp-brand">
-        <div className="shell tp-brand__grid">
-          <motion.div className="tp-brand__copy" {...reveal}>
-            <span className="section-kicker">Reconhecimento de marca</span>
-            <AnimatedTitle title="Tornar a sua marca" accent="conhecida." />
-            <p>
-              Dificilmente as pessoas compram no primeiro contato. Antes de chamar no WhatsApp, o cliente precisa lembrar que você existe
-              e confiar no seu nome.
+      <section id="marca" className="section">
+        <div className="shell brand">
+          <div>
+            <p className="kicker">Reconhecimento de marca</p>
+            <Title text="*Tornar a sua marca* _conhecida._" />
+            <p className="lead brand__lead">
+              Dificilmente as pessoas compram no primeiro contato. Antes de chamar no WhatsApp, o cliente precisa lembrar
+              que você existe e confiar no seu nome.
             </p>
-            <p>
+            <p className="lead brand__lead">
               Por isso, parte da estratégia é fazer sua empresa aparecer com frequência para as pessoas da sua região.
               Assim, quando surgir a necessidade, a primeira marca que vem à cabeça é a sua, e não a do concorrente.
             </p>
+            <h3 className="brand__fit">Faz sentido para você se:</h3>
+            <ul className="brand__list">
+              {awarenessFit.map((item) => (
+                <li key={item}>
+                  <Check size={18} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="tp-brand__fit">
-              <h3>Faz sentido para você se:</h3>
-              <ul className="tp-cta__list tp-brand__list">
-                {awarenessFit.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </motion.div>
-
-          <motion.div className="tp-brand__visual" {...reveal} aria-label="Como o cliente passa a enxergar sua marca">
-            <span className="tp-brand__visual-label">Na cabeça do seu cliente</span>
-            <ol className="tp-brand__stages">
-              {awarenessStages.map((stage, index) => (
-                <li key={stage.moment} className="tp-brand__stage">
-                  <div className="tp-brand__stage-top">
-                    <span className="tp-brand__moment">{stage.moment}</span>
-                    <span className="tp-brand__step">0{index + 1}</span>
-                  </div>
-                  <p className="tp-brand__thought">{stage.thought}</p>
-                  <div className="tp-brand__meter" aria-hidden="true">
-                    <motion.span
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${stage.level}%` }}
-                      viewport={{ once: true, amount: 0.6 }}
-                      transition={{ duration: 0.9, delay: 0.2 + index * 0.25, ease: easeOut }}
-                    />
+          <div className="stages">
+            <p className="stages__label">Na cabeça do seu cliente</p>
+            <ol>
+              {awarenessStages.map((stage, i) => (
+                <li key={stage.moment} data-reveal="" style={delay(i)}>
+                  <small>{stage.moment}</small>
+                  <p>{stage.thought}</p>
+                  <div aria-hidden="true">
+                    <span data-reveal="meter" style={{ width: `${stage.level}%` }} />
                   </div>
                 </li>
               ))}
             </ol>
-            <p className="tp-brand__note">
+            <p className="stages__note">
               Quanto mais vezes a pessoa vê sua marca, mais ela confia. Quem já confia pergunta menos e fecha mais rápido.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* RESULTADOS */}
-      <section id="resultados" className="section tp-proofs">
+      <section id="resultados" className="section--tight">
         <div className="shell">
-          <motion.div className="tp-heading" {...reveal}>
-            <span className="section-kicker">Resultados</span>
-            <AnimatedTitle title="Resultados que nossos" accent="clientes tiveram." />
-            <p>Alguns resultados de nossos clientes.</p>
-          </motion.div>
-
-          <div className="tp-proofs__grid">
-            {results.map((item, index) => (
-              <motion.article
-                key={item.image.src}
-                className="tp-proof"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: (index % 2) * 0.08, ease: easeOut }}
-              >
-                <div className="tp-proof__top">
-                  <span className="tp-proof__platform">{item.platform}</span>
-                  <span className="tp-proof__verified">Resultado real</span>
-                </div>
-                {item.segment && <span className="tp-proof__segment">{item.segment}</span>}
-                <p className="tp-proof__highlight">
-                  <strong>{item.highlight}</strong>
-                  <span>{item.highlightLabel}</span>
-                </p>
-
-                {item.metrics.length > 0 && (
-                  <dl className="tp-proof__metrics">
-                    {item.metrics.map(([label, value]) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-
-                {item.quote && <blockquote className="tp-proof__quote">{item.quote}</blockquote>}
-
-                <figure className="tp-proof__shot">
-                  <figcaption>{item.proofLabel}</figcaption>
-                  <div className="tp-proof__shot-frame">
-                    <Image
-                      src={item.image.src}
-                      width={item.image.width}
-                      height={item.image.height}
-                      alt={item.image.alt}
-                      sizes="(max-width: 820px) 92vw, 560px"
-                    />
-                  </div>
-                </figure>
-              </motion.article>
-            ))}
+          <div className="head">
+            <p className="kicker">Resultados</p>
+            <Title text="*Resultados que nossos* _clientes tiveram._" />
+            <p className="lead">Alguns resultados de nossos clientes, com o print de onde cada número saiu.</p>
           </div>
-
-          <p className="tp-proofs__disclaimer">
-            Resultados de clientes reais. Os números variam de acordo com o negócio, a oferta e o investimento.
-          </p>
+          <Results />
         </div>
       </section>
 
       {/* INVESTIMENTO */}
-      <section id="investimento" className="tp-invest-section">
+      <section id="investimento" className="section paper">
         <div className="shell">
-          <div className="light-panel tp-invest">
-            <motion.div className="tp-heading tp-heading--dark" {...reveal}>
-              <span className="section-kicker section-kicker--dark">Investimento</span>
-              <AnimatedTitle title="Para anunciar, existem" accent="dois tipos de investimento." />
-              <p>Transparência desde o início: você sabe exatamente para onde vai cada real.</p>
-            </motion.div>
-
-            <div className="tp-invest__grid">
-              <motion.article className="tp-invest-card" {...reveal}>
-                <span className="tp-invest-card__tag">01 · Verba</span>
-                <h3>Verba de anúncios</h3>
+          <div className="head head--center">
+            <p className="kicker">Investimento</p>
+            <Title text="*Para anunciar, existem* _dois tipos de investimento._" />
+            <p className="lead">Transparência desde o início: você sabe exatamente para onde vai cada real.</p>
+          </div>
+          <div className="invest">
+            <article data-reveal="">
+              <p className="invest__tag">01 · Verba</p>
+              <h3>Verba de anúncios</h3>
+              <p>
+                É o valor pago diretamente ao Meta (Instagram/Facebook) ou Google para exibir seus anúncios. Esse dinheiro
+                vai para a plataforma, não para mim.
+              </p>
+              <div className="invest__price">
+                <small>entre</small>
                 <p>
-                  É o valor pago diretamente ao Meta (Instagram/Facebook) ou Google para exibir seus anúncios. Esse
-                  dinheiro vai para a plataforma, não para mim.
+                  <strong>{DAILY_BUDGET}</strong>/dia
                 </p>
-                <div className="tp-invest-card__price">
-                  <span className="tp-invest-card__label">entre</span>
-                  <span className="tp-invest-card__value">
-                    <strong>{DAILY_BUDGET}</strong>
-                    <small>/dia</small>
-                  </span>
-                </div>
-              </motion.article>
-
-              <motion.article className="tp-invest-card tp-invest-card--featured" {...reveal}>
-                <span className="tp-invest-card__tag">02 · Mão de obra</span>
-                <h3>Gestão das campanhas</h3>
+              </div>
+            </article>
+            <article data-reveal="" style={delay(1)} className="is-featured">
+              <p className="invest__tag">02 · Mão de obra</p>
+              <h3>Gestão das campanhas</h3>
+              <p>
+                Estratégia, criação e configuração das campanhas, análise diária, otimizações e relatórios. É o trabalho
+                que transforma verba em vendas.
+              </p>
+              <div className="invest__price">
+                <small>planos a partir de</small>
                 <p>
-                  Estratégia, criação e configuração das campanhas, análise diária, otimizações e relatórios. É o
-                  trabalho que transforma verba em vendas.
+                  <strong>R$ 597</strong>/mês
                 </p>
-                <div className="tp-invest-card__price">
-                  <span className="tp-invest-card__label">planos a partir de</span>
-                  <span className="tp-invest-card__value">
-                    <strong>R$ 597</strong>
-                    <small>/mês</small>
-                  </span>
-                </div>
-              </motion.article>
-            </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* CTA PARA O FORMULÁRIO */}
-      <section id="formulario" className="section tp-cta-section">
-        <div className="shell">
-          <motion.div className="tp-cta" {...reveal}>
-            <span className="section-kicker">Próximo passo</span>
-            <AnimatedTitle title="Chegou a hora de alavancar o faturamento da sua empresa com" accent="anúncios online!" />
-            <p>
-              Responda algumas perguntas rápidas. Com elas eu entendo o momento do seu negócio e te mostro o caminho
-              mais rápido para vender mais.
-            </p>
-            <RevealButton
-              href="/formulario"
-              label="Entrar em contato"
-              icon={<ArrowUpRightIcon />}
-              className="wa-btn--accent tp-cta__button"
-            />
-            <ul className="tp-cta__list">
-              <li>Leva menos de 2 minutos</li>
-              <li>Para empresas que faturam acima de R$ 10 mil/mês</li>
-              <li>Retorno pelo WhatsApp</li>
-            </ul>
-          </motion.div>
-        </div>
-      </section>
+      <FinalCta
+        id="formulario"
+        kicker="Próximo passo"
+        title="*Chegou a hora de alavancar o faturamento da sua empresa com* _anúncios online!_"
+        text="Responda algumas perguntas rápidas. Com elas eu entendo o momento do seu negócio e te mostro o caminho mais rápido para vender mais."
+        notes={["Leva menos de 2 minutos", "Para empresas que faturam acima de R$ 10 mil/mês", "Retorno pelo WhatsApp"]}
+        action={
+          <Btn href="/formulario" ring>
+            Entrar em contato
+          </Btn>
+        }
+      />
 
+      <Faq title="*Dúvidas sobre* _tráfego pago._" items={trafegoFaq} />
 
-      {/* PERGUNTAS FREQUENTES */}
-      <Faq title="Dúvidas sobre" accent="tráfego pago." items={trafegoFaq} />
-
-      {/* QUEM ESTÁ POR TRÁS */}
       <FounderBio
         id="sobre"
         kicker="Quem está por trás"
-        title="Prazer, eu sou o"
-        accent="Pedro Espindola."
+        title="*Prazer, eu sou o* _Pedro Espindola._"
         role="Gestor de tráfego e desenvolvedor"
         paragraphs={[
           "Trabalho como desenvolvedor e gestor de tráfego desde 2024 e sou formado em Análise e Desenvolvimento de Sistemas. Antes de abrir a Espindola Studio, prestei serviço para agências nacionais, cuidando das campanhas de clientes de vários segmentos.",
@@ -504,105 +376,7 @@ export default function TrafegoPagoPage() {
         cta={{ href: "/formulario", label: "Entrar em contato" }}
       />
 
-      <footer className="tp-footer">
-        <div className="shell">
-          <div className="tp-footer__top">
-            <div className="tp-footer__brand">
-              <Link href="/" className="brand-mark" aria-label="Espindola Studio, página inicial">
-                <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
-              </Link>
-              <p>Tráfego pago, sites e automações para empresas que querem vender mais.</p>
-            </div>
-
-            <nav className="tp-footer__links" aria-label="Links do rodapé">
-              <span className="tp-footer__links-title">Links</span>
-              <Link href="/formulario">Quero vender mais</Link>
-              <Link href="/">Sites e sistemas</Link>
-              <a
-                href="https://wa.me/5567991593756?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20de%20tr%C3%A1fego%20pago."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
-              <a href="https://www.instagram.com/eupedroespindola/" target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
-            </nav>
-          </div>
-
-          <div className="tp-footer__bottom">
-            <span>© {new Date().getFullYear()} Espindola Studio · Campo Grande, MS</span>
-            <Link href="/politica-de-privacidade">Política de privacidade</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter whatsappUrl={whatsapp("Olá, vim pela página de tráfego pago.")} />
     </main>
   );
 }
-
-const iconProps = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.8,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
-};
-
-function TargetIcon() {
-  return (
-    <svg {...iconProps}>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="5" />
-      <circle cx="12" cy="12" r="1.5" />
-    </svg>
-  );
-}
-
-function ChartIcon() {
-  return (
-    <svg {...iconProps}>
-      <path d="M3 3v18h18" />
-      <path d="m7 15 4-4 3 3 5-6" />
-    </svg>
-  );
-}
-
-function ReportIcon() {
-  return (
-    <svg {...iconProps}>
-      <rect x="5" y="3" width="14" height="18" rx="2" />
-      <path d="M9 8h6M9 12h6M9 16h3" />
-    </svg>
-  );
-}
-
-function UsersIcon() {
-  return (
-    <svg {...iconProps}>
-      <circle cx="9" cy="8" r="3.5" />
-      <path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" />
-      <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.2 2.4 3.6 5.2" />
-    </svg>
-  );
-}
-
-function SparkIcon() {
-  return (
-    <svg {...iconProps}>
-      <path d="m12 2 2.3 6.2L20.5 10l-6.2 2.3L12 18.5l-2.3-6.2L3.5 10l6.2-1.8L12 2Z" />
-    </svg>
-  );
-}
-
-function GlobeIcon() {
-  return (
-    <svg {...iconProps}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
-    </svg>
-  );
-}
-
