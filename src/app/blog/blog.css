@@ -792,3 +792,11 @@
   --accent-ink: #c9a3f2;
   --surface: #141319;
 }
+
+/* Lista longa: o navegador só calcula o cartão que está perto da tela (resposta do clique até o blog).
+   Os cartões continuam no HTML; a folga do recorte preserva contorno de foco e sombra. */
+.blog-list .blog-card:nth-child(n + 3) {
+  content-visibility: auto;
+  overflow-clip-margin: 24px;
+  contain-intrinsic-size: auto 400px;
+}

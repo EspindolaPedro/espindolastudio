@@ -40,18 +40,20 @@ export function PostCover({ post, large = false }: { post: Post; large?: boolean
   );
 }
 
-function PostCard({ post, featured = false }: { post: Post; featured?: boolean }) {
+// eager: só os primeiros cartões pré-carregam a página de destino (são quase cem na lista)
+function PostCard({ post, featured = false, eager = true }: { post: Post; featured?: boolean; eager?: boolean }) {
+  const prefetch = eager ? undefined : false;
   const category = getCategory(post.category);
   return (
     <article className={`blog-card${featured ? " blog-card--featured" : ""}`}>
       <div className="blog-card__top">
-        <Link href={categoryPath(category)} className="blog-card__category">
+        <Link href={categoryPath(category)} prefetch={prefetch} className="blog-card__category">
           {post.category}
         </Link>
         <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
       </div>
       <h2>
-        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+        <Link href={`/blog/${post.slug}`} prefetch={prefetch}>{post.title}</Link>
       </h2>
       <PostCover post={post} large={featured} />
       {featured && <p>{post.description}</p>}
@@ -95,8 +97,8 @@ export function BlogListing({
         {featured && <PostCard post={featured} featured />}
         {rest.length > 0 && (
           <div className="blog-list">
-            {rest.map((post) => (
-              <PostCard key={post.slug} post={post} />
+            {rest.map((post, i) => (
+              <PostCard key={post.slug} post={post} eager={i < 4} />
             ))}
           </div>
         )}

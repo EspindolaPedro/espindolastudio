@@ -904,3 +904,23 @@ html[data-fx="baixo"] .lv-checkout * {
   font-size: 0.82rem;
   line-height: 1.6;
 }
+
+/* Celular: seções abaixo da dobra só são calculadas quando chegam perto (resposta do clique até a loja).
+   As alturas são as do conteúdo (sem o padding) medidas em 375 px, para a barra de rolagem não saltar. */
+@media (max-width: 600px) {
+  .lv > section:is(#propria, #mercado, #como-fazemos, #investimento, #resultados, #depoimentos, #vender-mais, #formulario, #perguntas, #sobre) {
+    content-visibility: auto;
+    overflow-clip-margin: 80px;
+  }
+
+  #propria { contain-intrinsic-size: auto 1167px; }
+  #mercado { contain-intrinsic-size: auto 1207px; }
+  #como-fazemos { contain-intrinsic-size: auto 1545px; }
+  #investimento { contain-intrinsic-size: auto 2947px; }
+  #resultados { contain-intrinsic-size: auto 1085px; }
+  #depoimentos { contain-intrinsic-size: auto 536px; }
+  #vender-mais { contain-intrinsic-size: auto 1465px; }
+  #formulario { contain-intrinsic-size: auto 634px; }
+  #perguntas { contain-intrinsic-size: auto 878px; }
+  #sobre { contain-intrinsic-size: auto 1247px; }
+}
