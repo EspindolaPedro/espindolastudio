@@ -83,6 +83,14 @@ import { post as carrinhoAbandonado } from "../_posts/carrinho-abandonado-loja-v
 import { post as promptEmpresa } from "../_posts/como-escrever-prompt-para-empresa";
 import { post as donoDoCodigo } from "../_posts/de-quem-e-o-codigo-do-sistema-sob-medida";
 import { post as certificadoDigital } from "../_posts/certificado-digital-a1-ou-a3-empresa";
+import { post as senaconAnuncios } from "../_posts/senacon-retirada-de-anuncios-marketplaces";
+import { post as orcamentoGoogleAds } from "../_posts/google-ads-gastou-mais-que-o-orcamento-diario";
+import { post as anuncioResponsivo } from "../_posts/anuncio-responsivo-de-pesquisa-google-ads";
+import { post as siteNaoAparece } from "../_posts/meu-site-nao-aparece-no-google";
+import { post as meiLoja } from "../_posts/mei-pode-ter-loja-virtual";
+import { post as merchantSuspenso } from "../_posts/conta-suspensa-merchant-center";
+import { post as geminiNotebook } from "../_posts/gemini-notebook-para-empresas";
+import { post as backupEmpresas } from "../_posts/backup-para-empresas";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -101,7 +109,9 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   appOuPwa, chatgptMarketing, testeAbMeta, correspondenciaGoogleAds, politicaPrivacidade, imagensProduto500,
   workspaceGemini, apiWhatsappPreco, limitePixNoite, programacaoAnuncios, parametrosUtm, mobileFirst, garantiaLegal,
   precoPixCartao, transcricaoAudio, vazamentoAnpd, claudeOpus56, pagamentoGoogleAds,
-  mudarDominio, registroMarca, carrinhoAbandonado, promptEmpresa, donoDoCodigo, certificadoDigital];
+  mudarDominio, registroMarca, carrinhoAbandonado, promptEmpresa, donoDoCodigo, certificadoDigital,
+  senaconAnuncios, orcamentoGoogleAds, anuncioResponsivo, siteNaoAparece, meiLoja,
+  merchantSuspenso, geminiNotebook, backupEmpresas];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
