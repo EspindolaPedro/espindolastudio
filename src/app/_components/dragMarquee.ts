@@ -35,9 +35,10 @@ export function dragMarquees() {
   const down = (e: PointerEvent) => {
     const box = find(e);
     if (!box || e.button !== 0) return;
-    const move = hold(box);
-    if (!move) return;
+    cancelAnimationFrame(inertia);
+    let move: ((dx: number) => void) | null = null;
     const start = e.clientX;
+    const startY = e.clientY;
     let x = start;
     let time = e.timeStamp;
     let speed = 0;
@@ -46,7 +47,10 @@ export function dragMarquees() {
     const drag = (ev: PointerEvent) => {
       if (ev.pointerId !== e.pointerId) return;
       if (!dragged) {
-        if (Math.abs(ev.clientX - start) < 6) return;
+        const across = Math.abs(ev.clientX - start);
+        if (across < 6 || across < Math.abs(ev.clientY - startY)) return;
+        move = hold(box);
+        if (!move) return;
         dragged = true;
         box.dataset.drag = "on";
         box.setPointerCapture(e.pointerId);
@@ -55,7 +59,7 @@ export function dragMarquees() {
       speed = dx / Math.max(ev.timeStamp - time, 1);
       x = ev.clientX;
       time = ev.timeStamp;
-      move(dx);
+      move!(dx);
     };
 
     const up = (ev: PointerEvent) => {
@@ -76,13 +80,13 @@ export function dragMarquees() {
           let v = Math.max(-3, Math.min(3, speed));
           const glide = () => {
             v *= 0.94;
-            move(v * 16);
+            move!(v * 16);
             if (Math.abs(v) > 0.02) inertia = requestAnimationFrame(glide);
           };
           inertia = requestAnimationFrame(glide);
         }
+        resume(box);
       }
-      resume(box);
     };
 
     addEventListener("pointermove", drag, { passive: true });

@@ -304,7 +304,7 @@ html[data-fx="baixo"] .final::before {
   position: relative;
   padding: clamp(44px, 7vw, 96px) clamp(20px, 5vw, 60px);
   border-radius: clamp(28px, 4vw, 50px);
-  background: radial-gradient(90% 80% at 50% 110%, rgba(255, 255, 255, 0.08), transparent 70%), #212125;
+  background: radial-gradient(90% 80% at 50% 110%, rgba(255, 255, 255, 0.05), transparent 70%), #101015;
   text-align: center;
 }
 

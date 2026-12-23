@@ -28,6 +28,8 @@ export function PinRow({
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (document.documentElement.dataset.fx === "baixo") return;
+    // no toque a fileira presa à rolagem treme (barra de endereço, inércia): arrasta com o dedo
+    if (matchMedia("(pointer: coarse)").matches) return;
     // quem já está olhando a seção (ou passou dela) não vê a página pular
     if (outer.current!.getBoundingClientRect().top < innerHeight * 0.6) return;
     // em telas muito baixas o cartão não caberia na área fixada

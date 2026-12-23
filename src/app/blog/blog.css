@@ -271,7 +271,7 @@
 }
 
 .post-cover--gradient {
-  background: linear-gradient(135deg, #3a3a42 0%, #1c1c20 100%);
+  background: linear-gradient(135deg, #1d1b26 0%, #0c0b10 100%);
   color: #fff;
 }
 
@@ -765,9 +765,9 @@
 
 .blog .site-header,
 .blog .footer {
-  --background: #18181a;
-  --surface: #1f1f23;
-  --surface-soft: #27272c;
+  --background: #08080a;
+  --surface: #141319;
+  --surface-soft: #191821;
   --border: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.17);
   --text: #f4f2ee;
@@ -782,7 +782,7 @@
 }
 
 .blog .footer {
-  background: #18181a;
+  background: #08080a;
 }
 
 .blog .post-cover {
@@ -790,5 +790,5 @@
   --text: #f4f2ee;
   --muted: #a8a49d;
   --accent-ink: #c9a3f2;
-  --surface: #1f1f23;
+  --surface: #141319;
 }

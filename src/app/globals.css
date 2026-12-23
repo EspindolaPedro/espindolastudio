@@ -8,12 +8,12 @@
 
 :root {
   --grain: url("/grain.png");
-  --background: #18181a;
-  --surface: #1f1f23;
-  --surface-soft: #27272c;
-  --surface-line: #36363c;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.17);
+  --background: #08080a;
+  --surface: #141319;
+  --surface-soft: #191821;
+  --surface-line: #24222c;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
   --text: #f4f2ee;
   --text-soft: #d6d3cd;
   --muted: #a8a49d;
@@ -59,7 +59,7 @@ html.lenis {
 
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100svh;
   overflow-x: clip;
   background: var(--background);
   color: var(--text);
@@ -1000,14 +1000,6 @@ html[data-fx="baixo"] .ring::before {
   word-spacing: 0.06em;
 }
 
-/* Celular: o navegador só calcula o que está abaixo da dobra quando vai aparecer */
-@media (max-width: 900px) {
-  main > section:nth-of-type(n + 3):not(:has(.pinrow)) {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 1100px;
-  }
-}
-
 /* Celular: cabeçalho sólido no lugar do desfoque, que pesa em aparelho fraco */
 @media (max-width: 900px) {
   .site-header__inner {
@@ -1130,6 +1122,6 @@ html[data-fx="baixo"] .ring::before {
   --muted: #a8a49d;
   --paper-mute: #c9c5be;
   --accent-ink: #c9a3f2;
-  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-strong: rgba(255, 255, 255, 0.12);
   color: var(--text);
 }

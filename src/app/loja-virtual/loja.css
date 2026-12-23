@@ -460,7 +460,7 @@ html[data-fx="baixo"] .lv-checkout * {
 .lv-versus__own {
   padding: clamp(28px, 4vw, 48px);
   border-radius: var(--radius-lg);
-  background: radial-gradient(60% 40% at 100% 0, rgba(128, 18, 218, 0.3), transparent 70%), #222226;
+  background: radial-gradient(60% 40% at 100% 0, rgba(128, 18, 218, 0.3), transparent 70%), #141319;
   box-shadow: 0 50px 80px -44px var(--accent);
 }
 
@@ -605,7 +605,7 @@ html[data-fx="baixo"] .lv-checkout * {
   margin-top: 48px;
   padding: clamp(24px, 4vw, 52px);
   border-radius: var(--radius-lg);
-  background: #222226;
+  background: #141319;
 }
 
 @media (min-width: 880px) {
@@ -710,7 +710,7 @@ html[data-fx="baixo"] .lv-checkout * {
 
 .lv-platforms article.is-featured {
   padding-block: 44px;
-  background: radial-gradient(60% 40% at 100% 0, rgba(128, 18, 218, 0.3), transparent 70%), #222226;
+  background: radial-gradient(60% 40% at 100% 0, rgba(128, 18, 218, 0.3), transparent 70%), #141319;
   color: #fff;
 }
 

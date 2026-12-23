@@ -33,15 +33,15 @@ float curtain(vec2 uv,float y,float s,float speed){
 void main(){
   vec2 uv=gl_FragCoord.xy/r;
   vec2 q=vec2(uv.x*r.x/r.y,uv.y);
-  vec3 base=vec3(.094,.094,.102);
+  vec3 base=vec3(.031,.031,.039);
   vec3 col=base;
-  col+=b*fbm(q*1.5+vec2(t*.022,-t*.016))*(1.-abs(uv.y-.45))*.07;
-  col+=a*curtain(q,.30,.07,.04)*.085;
-  col+=b*curtain(q+vec2(3.1,0.),.66,-.11,.03)*.09;
+  col+=b*fbm(q*1.5+vec2(t*.022,-t*.016))*(1.-abs(uv.y-.45))*.035;
+  col+=a*curtain(q,.30,.07,.04)*.05;
+  col+=b*curtain(q+vec2(3.1,0.),.66,-.11,.03)*.05;
   vec2 g=(uv-vec2(.86,.34))*vec2(r.x/r.y,1.);
   col+=c*exp(-dot(g,g)*14.)*.06;
   vec2 d=(uv-m)*vec2(r.x/r.y,1.);
-  col+=a*exp(-dot(d,d)*8.)*.07;
+  col+=a*exp(-dot(d,d)*8.)*.045;
   col*=1.-.4*pow(length((uv-.5)*vec2(1.15,1.)),2.2);
   col=mix(base,col,smoothstep(0.,.2,uv.y));
   col+=(h(gl_FragCoord.xy+fract(t))-.5)*.035;

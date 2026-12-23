@@ -88,7 +88,8 @@ export function Effects() {
 
     // barra de progresso, linhas do processo e frases palavra por palavra
     const bar = document.querySelector<HTMLElement>(".progress");
-    const lines = reduced ? [] : [...document.querySelectorAll<HTMLElement>("[data-progress]")];
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const lines = reduced || touch ? [] : [...document.querySelectorAll<HTMLElement>("[data-progress]")];
     let frame = 0;
     // só mede as linhas que estão por perto
     const near = new Set<Element>();
@@ -122,7 +123,7 @@ export function Effects() {
           el.dataset.progress === "stage"
             ? scrollY / (vh * 0.5)
             : el.dataset.progress === "rise"
-              ? (vh - r.top) / (r.height * 2.2)
+              ? (vh - r.top) / (r.height * 0.9)
               : p;
         const value = Math.max(0, Math.min(1, q)).toFixed(3);
         if (el.style.getPropertyValue("--p") !== value) el.style.setProperty("--p", value);

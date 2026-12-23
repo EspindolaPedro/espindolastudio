@@ -8,12 +8,12 @@
   pointer-events: none;
   background:
     linear-gradient(to top, var(--background) 0, transparent 18%),
-    radial-gradient(130% 75% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.45) 100%),
-    linear-gradient(163deg, transparent 36%, rgba(var(--light), 0.055) 46%, transparent 54%),
-    linear-gradient(197deg, transparent 46%, rgba(var(--light), 0.045) 57%, transparent 66%),
+    radial-gradient(130% 75% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.7) 100%),
+    linear-gradient(163deg, transparent 36%, rgba(var(--light), 0.028) 46%, transparent 54%),
+    linear-gradient(197deg, transparent 46%, rgba(var(--light), 0.022) 57%, transparent 66%),
     radial-gradient(14% 7% at 90% 62%, rgba(128, 18, 218, 0.14), transparent 70%),
-    radial-gradient(70% 26% at 50% 70%, rgba(var(--light), 0.08), transparent 70%),
-    radial-gradient(50% 20% at 22% 0%, rgba(var(--light), 0.09), transparent 70%);
+    radial-gradient(70% 26% at 50% 70%, rgba(var(--light), 0.035), transparent 70%),
+    radial-gradient(50% 20% at 22% 0%, rgba(var(--light), 0.045), transparent 70%);
 }
 
 .backdrop--rose {
@@ -28,8 +28,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.075;
+  background: url("/grain-dark.png");
 }
 
 .backdrop canvas {

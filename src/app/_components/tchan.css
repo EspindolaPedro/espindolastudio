@@ -50,22 +50,18 @@
 }
 
 /* ---------- Grão de filme ---------- */
-body {
-  background-image: url("/grain-dark.png");
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 390;
+  inset: 0;
+  background: url("/grain-dark.png");
+  pointer-events: none;
 }
 
 @media (min-width: 900px) and (pointer: fine) {
-  body {
-    background-image: none;
-  }
-
   body::after {
-    content: "";
-    position: fixed;
-    z-index: 390;
     inset: -128px;
-    background: url("/grain-dark.png");
-    pointer-events: none;
     animation: grain 0.8s steps(1) infinite;
   }
 }
@@ -88,7 +84,7 @@ body {
 /* ---------- Profundidade nas seções escuras ---------- */
 main > .section:not(.paper),
 .showcase {
-  background-image: radial-gradient(110% 65% at 50% 45%, rgba(255, 255, 255, 0.04), transparent 70%);
+  background-image: radial-gradient(110% 65% at 50% 45%, rgba(150, 120, 255, 0.028), transparent 70%);
 }
 
 .kicker::before {
@@ -104,7 +100,7 @@ main > .section:not(.paper),
   bottom: -35%;
   left: 0;
   width: 34%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.035) 35%, rgba(255, 255, 255, 0.085) 50%, rgba(255, 255, 255, 0.035) 65%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.018) 35%, rgba(255, 255, 255, 0.045) 50%, rgba(255, 255, 255, 0.018) 65%, transparent);
   rotate: 24deg;
   transform: translate3d(40%, 0, 0);
   animation: beam 13s ease-in-out infinite alternate paused;
@@ -204,15 +200,18 @@ html[data-fx="baixo"] .backdrop::before {
 }
 
 /* ---------- Assinatura gigante no fim da página ---------- */
+/* último elemento da página: de borda a borda, cortado pela metade embaixo */
 .signature {
-  margin-bottom: 56px;
+  margin-top: 28px;
+  padding: 0 6px;
+  overflow: hidden;
 }
 
 .signature svg {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  overflow: hidden;
   font-family: var(--font-display);
   font-size: 128px;
   font-weight: 800;
@@ -267,5 +266,55 @@ html[data-fx="baixo"] .backdrop::before {
   body::after,
   .backdrop::before {
     animation: none;
+  }
+}
+
+/* seções escuras alternadas, um tom de tinta acima da base */
+.showcase,
+#processo.section,
+#como-funciona.section {
+  background-color: #0c0b10;
+}
+
+/* ---------- Toque: tudo parado, nada ligado à rolagem ---------- */
+@media (pointer: coarse) {
+  .backdrop::before {
+    animation: none;
+  }
+
+  html .hero__set {
+    transform: none;
+  }
+
+  .notebook .screen::after,
+  .phone .screen::after {
+    content: none;
+  }
+
+  html .gains li {
+    position: static;
+  }
+
+  /* enfeites em laço param; ficam os carrosséis, os vídeos e o pulso do WhatsApp */
+  html .chip,
+  html .lv-badge,
+  html .ring > i,
+  html .ring > i::before,
+  html .ring::before,
+  html .final::before,
+  html .final[data-seen]::before,
+  html .ring[data-seen]::before,
+  html .ring[data-seen] > i::before {
+    animation: none;
+  }
+
+  .progress,
+  .cursor {
+    display: none;
+  }
+
+  html .hero__set,
+  html .pinrow__track {
+    will-change: auto;
   }
 }

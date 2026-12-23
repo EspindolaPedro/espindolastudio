@@ -27,7 +27,7 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-export const viewport: Viewport = { themeColor: "#0b0b0d" };
+export const viewport: Viewport = { themeColor: "#08080a" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

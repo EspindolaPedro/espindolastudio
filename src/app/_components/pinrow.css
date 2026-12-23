@@ -54,7 +54,7 @@
 .work {
   display: flex;
   flex-direction: column;
-  width: min(880px, 80vw, max(300px, calc((100vh - 400px) * 1.62)));
+  width: min(880px, 80vw, max(300px, calc((100svh - 400px) * 1.62)));
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -65,7 +65,7 @@
   position: relative;
   flex: 1;
   padding: 5% 10% 5% 6%;
-  background: radial-gradient(120% 90% at 50% 0, color-mix(in srgb, var(--tone, #8012da) 30%, #14131a), #101015 72%);
+  background: radial-gradient(120% 90% at 50% 0, color-mix(in srgb, var(--tone, #8012da) 30%, #0e0d13), #0b0a0f 72%);
 }
 
 .work__stage .phone {
