@@ -24,10 +24,10 @@
 }
 
 .hero__title {
-  font-size: clamp(2.9rem, 12vw, 4.4rem);
+  font-size: clamp(2.9rem, 12.8vw, 4.4rem);
   font-weight: 800;
   line-height: 0.96;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.032em;
   color: #9c95ad;
   animation: hero-up 1s var(--ease) backwards;
 }
@@ -37,8 +37,10 @@
   color: #fff;
 }
 
+/* sempre na própria linha: a troca da fonte não muda a altura do título */
 .hero__title em {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   padding-right: 0.04em;
   font-size: 1.14em;
   line-height: 0.9;
@@ -409,7 +411,7 @@
   font-size: clamp(3rem, 10vw, 8.6rem);
   font-weight: 800;
   line-height: 0.95;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.032em;
 }
 
 .manifesto__phrase em {
@@ -484,7 +486,7 @@
   margin-top: clamp(80px, 10vw, 140px);
   text-align: center;
   font: 800 clamp(2.4rem, 7vw, 5.6rem) / 1 var(--font-display);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.032em;
 }
 
 .evolution em {

@@ -143,7 +143,7 @@ h3 em,
   font-size: clamp(2.3rem, 5.6vw, 4.6rem);
   font-weight: 800;
   line-height: 0.98;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.032em;
   color: #8d879d;
 }
 
@@ -916,5 +916,32 @@ html[data-fx="baixo"] .ring::before {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
+  }
+}
+
+/* Títulos grandes: respiro entre as palavras para não grudarem no peso 800 */
+.title,
+.hero__title,
+.lv-hero__title,
+.tp-hero__title,
+.manifesto__phrase,
+.evolution {
+  word-spacing: 0.06em;
+}
+
+/* Celular: o navegador só calcula o que está abaixo da dobra quando vai aparecer */
+@media (max-width: 900px) {
+  main > section:nth-of-type(n + 3):not(:has(.pinrow)) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1100px;
+  }
+}
+
+/* Celular: cabeçalho sólido no lugar do desfoque, que pesa em aparelho fraco */
+@media (max-width: 900px) {
+  .site-header__inner {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(19, 18, 24, 0.95);
   }
 }

@@ -18,13 +18,20 @@
 }
 
 .lv-hero__title {
-  max-width: 15ch;
+  /* em, não ch: a largura não pode mudar quando a fonte carrega */
+  max-width: 9em;
   margin: 0 auto;
-  font-size: clamp(2.8rem, 11vw, 4rem);
+  font-size: clamp(2.6rem, 11.6vw, 4rem);
   font-weight: 800;
   line-height: 0.97;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.032em;
   animation: lv-up 1s var(--ease) backwards;
+}
+
+@media (max-width: 399px) {
+  .lv-hero__title {
+    font-size: 11.2vw;
+  }
 }
 
 .lv-hero__title em {
@@ -123,7 +130,7 @@
 @media (min-width: 960px) {
   .lv-hero__title {
     font-size: clamp(3.6rem, min(6.4vw, 11vh), 6rem);
-    max-width: 17ch;
+    max-width: 10.4em;
   }
 }
 
@@ -491,7 +498,7 @@ html[data-fx="baixo"] .lv-checkout * {
 .lv-market__stats strong {
   display: block;
   font: 800 clamp(2.4rem, 5vw, 3.6rem) / 1 var(--font-display);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.032em;
 }
 
 .lv-market__stats span {
@@ -652,7 +659,7 @@ html[data-fx="baixo"] .lv-checkout * {
 
 .lv-dev__price strong {
   font: 800 clamp(2.4rem, 4.6vw, 3.4rem) / 1 var(--font-display);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.032em;
 }
 
 .lv-dev__price > span {
@@ -744,7 +751,7 @@ html[data-fx="baixo"] .lv-checkout * {
 .lv-platforms__price strong {
   margin-right: 4px;
   font: 800 2.6rem var(--font-display);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.032em;
 }
 
 .lv-platforms__price em {

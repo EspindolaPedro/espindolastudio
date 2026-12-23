@@ -44,14 +44,26 @@ export function Effects() {
           (el.dataset.suffix ?? "");
       };
       const frames: number[] = [];
+      // a primeira resposta do observer diz o que já está na tela, sem forçar cálculo de layout
+      const seenOnce = new WeakSet<Element>();
       const enter = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
-            if (!e.isIntersecting) continue;
             const el = e.target as HTMLElement;
+            const first = !seenOnce.has(el);
+            seenOnce.add(el);
+            if (!e.isIntersecting) {
+              if (first) {
+                if (el.dataset.count !== undefined) format(el, 0);
+                else el.dataset.state = "wait";
+              }
+              continue;
+            }
             enter.unobserve(el);
+            const waiting = el.dataset.state === "wait";
             el.removeAttribute("data-state");
-            if (el.dataset.count === undefined) continue;
+            // na primeira resposta já está visível: fica como veio do servidor
+            if (el.dataset.count === undefined || (first && !waiting)) continue;
             const target = Number(el.dataset.count);
             let start = 0;
             const step = (t: number) => {
@@ -65,13 +77,7 @@ export function Effects() {
         },
         { rootMargin: "0px 0px -6% 0px" },
       );
-      const fold = window.innerHeight * 0.94;
-      document.querySelectorAll<HTMLElement>("[data-reveal], [data-count]").forEach((el) => {
-        if (el.getBoundingClientRect().top < fold) return; // já está na tela: não esconde
-        if (el.dataset.count !== undefined) format(el, 0);
-        else el.dataset.state = "wait";
-        enter.observe(el);
-      });
+      document.querySelectorAll<HTMLElement>("[data-reveal], [data-count]").forEach((el) => enter.observe(el));
       cleanups.push(() => {
         enter.disconnect();
         frames.forEach(cancelAnimationFrame);
@@ -82,6 +88,20 @@ export function Effects() {
     const bar = document.querySelector<HTMLElement>(".progress");
     const lines = reduced ? [] : [...document.querySelectorAll<HTMLElement>("[data-progress]")];
     let frame = 0;
+    // só mede as linhas que estão por perto
+    const near = new Set<Element>();
+    const closeBy = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) near.add(e.target);
+          else near.delete(e.target);
+        }
+        schedule();
+      },
+      { rootMargin: "25% 0px" },
+    );
+    lines.forEach((el) => closeBy.observe(el));
+    cleanups.push(() => closeBy.disconnect());
     const paint = () => {
       frame = 0;
       const vh = window.innerHeight;
@@ -89,8 +109,9 @@ export function Effects() {
         const max = document.documentElement.scrollHeight - vh;
         bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
       }
-      const rects = lines.map((el) => el.getBoundingClientRect());
-      lines.forEach((el, i) => {
+      const shown = lines.filter((el) => near.has(el));
+      const rects = shown.map((el) => el.getBoundingClientRect());
+      shown.forEach((el, i) => {
         const r = rects[i];
         const words = el.dataset.progress === "words";
         const p = words ? (vh * 0.86 - r.top) / (r.height + vh * 0.2) : (vh * 0.66 - r.top) / r.height;

@@ -324,7 +324,7 @@
   font-size: clamp(2.05rem, 9vw, 2.7rem);
   font-weight: 500;
   line-height: 1.02;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.032em;
 }
 
 .bio-hero h1 em,
