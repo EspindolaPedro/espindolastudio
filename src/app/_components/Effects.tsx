@@ -54,35 +54,69 @@ export function Effects() {
             const first = !seenOnce.has(el);
             seenOnce.add(el);
             if (!e.isIntersecting) {
-              if (first) {
-                if (el.dataset.count !== undefined) format(el, 0);
-                else el.dataset.state = "wait";
-              }
+              if (first) el.dataset.state = "wait";
               continue;
             }
             enter.unobserve(el);
-            const waiting = el.dataset.state === "wait";
             el.removeAttribute("data-state");
-            // na primeira resposta já está visível: fica como veio do servidor
-            const now = first && el.dataset.countNow !== undefined;
-            if (el.dataset.count === undefined || (first && !waiting && !now)) continue;
+          }
+        },
+        { rootMargin: "0px 0px -6% 0px" },
+      );
+      document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => enter.observe(el));
+
+      // contadores: só com mouse; no toque o valor final do servidor fica como está
+      const zeroed = new WeakSet<Element>();
+      const counted = new WeakSet<Element>();
+      const count = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            const el = e.target as HTMLElement;
+            const first = !counted.has(el);
+            counted.add(el);
+            // já na tela ao carregar e sem [data-count-now]: não volta para zero
+            if (first && e.isIntersecting && el.dataset.countNow === undefined) {
+              count.unobserve(el);
+              continue;
+            }
+            if (first) {
+              zeroed.add(el);
+              format(el, 0);
+            }
+            if (e.intersectionRatio < 0.6 || !zeroed.has(el)) continue;
+            count.unobserve(el);
             const target = Number(el.dataset.count);
             let start = 0;
             const step = (t: number) => {
               start ||= t;
-              const p = Math.min((t - start) / 1500, 1);
+              const p = Math.min((t - start) / 1200, 1);
               format(el, target * (1 - (1 - p) ** 3));
               if (p < 1) frames.push(requestAnimationFrame(step));
             };
             frames.push(requestAnimationFrame(step));
           }
         },
-        { rootMargin: "0px 0px -6% 0px" },
+        { threshold: [0, 0.6] },
       );
-      document.querySelectorAll<HTMLElement>("[data-reveal], [data-count]").forEach((el) => enter.observe(el));
+      if (!matchMedia("(pointer: coarse)").matches) {
+        document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => count.observe(el));
+      }
       cleanups.push(() => {
         enter.disconnect();
+        count.disconnect();
         frames.forEach(cancelAnimationFrame);
+      });
+    }
+
+    // o botão do WhatsApp sai de cena para não cobrir o nome gigante do rodapé
+    const float = document.querySelector<HTMLElement>(".whatsapp-float");
+    const signature = document.querySelector(".signature");
+    if (float && signature) {
+      const end = new IntersectionObserver(([e]) => float.toggleAttribute("data-away", e.isIntersecting));
+      end.observe(signature);
+      cleanups.push(() => {
+        end.disconnect();
+        float.removeAttribute("data-away");
       });
     }
 

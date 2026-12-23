@@ -867,7 +867,12 @@ h3 em {
   color: #fff;
   font-weight: 700;
   box-shadow: 0 16px 30px -12px rgba(37, 211, 102, 0.7);
-  transition: transform 0.25s var(--ease), background-color 0.25s ease;
+  transition: transform 0.25s var(--ease), background-color 0.25s ease, opacity 0.3s ease, visibility 0.3s;
+}
+
+.whatsapp-float[data-away] {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .whatsapp-float:hover {

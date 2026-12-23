@@ -121,6 +121,30 @@
   }
 }
 
+/* celular: os prints viram uma faixa que arrasta, acima do painel e sem nada por cima */
+@media (max-width: 799px) {
+  .cmd__prints {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    perspective: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cmd__prints img:nth-child(n) {
+    display: block;
+    flex: 0 0 86%;
+    width: 86%;
+    margin: 0;
+    box-shadow: none;
+    scroll-snap-align: start;
+    transform: none;
+  }
+}
+
 .cmd__panel {
   position: relative;
   padding: clamp(16px, 3vw, 30px);
