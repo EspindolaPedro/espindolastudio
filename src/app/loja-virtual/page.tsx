@@ -1,31 +1,38 @@
-"use client";
-
 import Image from "next/image";
-import Link from "next/link";
-import { motion, easeOut } from "framer-motion";
-import { RevealButton, ArrowUpRightIcon } from "../_components/RevealButton";
-import { AnimatedTitle } from "../_components/AnimatedTitle";
-import { FounderBio } from "../_components/FounderBio";
+import {
+  ArrowRight,
+  BadgeCheck,
+  ChartColumn,
+  Check,
+  Clock,
+  CreditCard,
+  Gauge,
+  LayoutTemplate,
+  Package,
+  Rocket,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  Tags,
+  Truck,
+  X,
+} from "lucide-react";
 import { Faq } from "../_components/Faq";
+import { FinalCta } from "../_components/FinalCta";
+import { FounderBio } from "../_components/FounderBio";
+import { PinRow } from "../_components/PinRow";
+import { RESULTS, Results } from "../_components/Results";
+import { SiteFooter } from "../_components/SiteFooter";
+import { SiteHeader } from "../_components/SiteHeader";
+import { Steps } from "../_components/Steps";
+import { Testimonials } from "../_components/Testimonials";
+import { Btn, delay, Title } from "../_components/ui";
+import { PixIcon, ShopifyIcon, WooCommerceIcon } from "../_components/ui/brands";
+import { whatsapp } from "../_lib/links";
 import { lojaFaq, lojaProjects } from "./content";
-import "../trafego-pago/trafego.css";
 import "./loja.css";
 
 const FORM_PATH = "/formulario-ecommerce";
-
-const reveal = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.55, ease: easeOut },
-};
-
-const stagger = (index: number, step = 0.06) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.45, delay: index * step, ease: easeOut },
-});
 
 /* Dados de mercado: ABIACOM (antiga ABComm), divulgados em fev/2026 */
 const marketStats = [
@@ -44,32 +51,32 @@ const benefits = [
   {
     title: "Aberta 24 horas",
     text: "Sua loja vende de madrugada, no fim de semana e no feriado, sem precisar de alguém respondendo cada cliente.",
-    icon: <ClockIcon />,
+    icon: Clock,
   },
   {
     title: "Venda para o Brasil todo",
     text: "Frete calculado na hora e entrega para qualquer cidade. Seu mercado deixa de ser só o seu bairro.",
-    icon: <MapIcon />,
+    icon: Truck,
   },
   {
     title: "Pix, cartão e boleto",
     text: "Pagamento aprovado na hora, parcelamento no cartão e o dinheiro cai direto na sua conta.",
-    icon: <CardIcon />,
+    icon: CreditCard,
   },
   {
     title: "Mais confiança",
     text: "Uma loja profissional, com domínio próprio, passa credibilidade e faz o cliente comprar sem medo.",
-    icon: <ShieldIcon />,
+    icon: ShieldCheck,
   },
   {
     title: "Menos trabalho manual",
     text: "Estoque, pedidos, frete e notas organizados num painel só. Chega de anotar pedido no caderno ou no WhatsApp.",
-    icon: <BoxIcon />,
+    icon: Package,
   },
   {
     title: "Pronta para anúncios",
     text: "Pixel do Meta, Google Analytics e catálogo de produtos instalados para cada real em anúncio ser medido.",
-    icon: <ChartIcon />,
+    icon: ChartColumn,
   },
 ];
 
@@ -160,47 +167,6 @@ const platforms = [
 ];
 
 
-const results = [
-  {
-    platform: "Google Ads",
-    segment: "E-commerce de camisas personalizadas",
-    highlight: "5x",
-    highlightLabel: "o valor investido voltou em vendas",
-    metrics: [
-      ["Investido", "€ 3,04 mil"],
-      ["Em vendas", "€ 15,1 mil"],
-      ["Conversões", "88"],
-      ["Custo por conversão", "€ 34,52"],
-    ],
-    proofLabel: "Print do Google Ads",
-    image: {
-      src: "/resultados/google-ads-resumo.jpg",
-      width: 1080,
-      height: 160,
-      alt: "Resumo do Google Ads: custo por conversão de 34,52 euros, custo de 3,04 mil euros, 88 conversões e 15,1 mil em valor de conversão",
-    },
-  },
-  {
-    platform: "Meta Ads",
-    segment: "E-commerce de temperos",
-    highlight: "3,19x",
-    highlightLabel: "cada R$ 1 investido virou R$ 3,19 em vendas",
-    metrics: [
-      ["Investido", "R$ 2.674"],
-      ["Em vendas", "R$ 8.530"],
-      ["Compras", "42"],
-      ["Custo por compra", "R$ 63,67"],
-    ],
-    proofLabel: "Print do Gerenciador de Anúncios",
-    image: {
-      src: "/resultados/meta-ads-compras.png",
-      width: 1120,
-      height: 188,
-      alt: "Gerenciador do Meta: R$ 2.674,25 investidos, 42 compras, R$ 63,67 por compra, retorno de 3,19 e R$ 8.530,49 em vendas",
-    },
-  },
-];
-
 const growthPillars = [
   {
     title: "Loja rápida e fácil no celular",
@@ -225,402 +191,392 @@ const conversionScenarios = [
   { rate: "2%", orders: 20, revenue: "R$ 3.000", width: 100, featured: true },
 ];
 
+const STEP_ICONS = [Search, LayoutTemplate, Tags, ChartColumn, Rocket];
+const PLATFORM_ICONS: Record<string, typeof ShopifyIcon | undefined> = { WooCommerce: WooCommerceIcon, Shopify: ShopifyIcon };
+
 export default function LojaVirtualPage() {
   return (
-    <main className="page-shell tp lv">
-      <header className="site-header">
-        <div className="shell site-header__inner">
-          <Link href="/" className="brand-mark" aria-label="Espindola Studio, página inicial">
-            <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
-          </Link>
-          <nav className="nav-links" aria-label="Navegação da página">
-            <Link href="#beneficios">Benefícios</Link>
-            <Link href="#como-fazemos">Como fazemos</Link>
-            <Link href="#projetos">Projetos</Link>
-            <Link href="#investimento">Investimento</Link>
-          </nav>
-          <Link href={FORM_PATH} className="button button--small tp-header-cta">
-            Quero minha loja
-          </Link>
-        </div>
-      </header>
+    <main className="page-shell lv">
+      <SiteHeader
+        links={[
+          { label: "Benefícios", href: "#beneficios" },
+          { label: "Como fazemos", href: "#como-fazemos" },
+          { label: "Projetos", href: "#projetos" },
+          { label: "Investimento", href: "#investimento" },
+        ]}
+        more={[
+          { label: "Tráfego pago", href: "/trafego-pago" },
+          { label: "Sites e sistemas", href: "/" },
+          { label: "Blog", href: "/blog" },
+        ]}
+        cta={{ label: "Quero minha loja", href: FORM_PATH }}
+      />
 
       {/* HERO */}
-      <section className="hero tp-hero lv-hero">
-        <div className="hero__glow" aria-hidden="true" />
+      <section className="lv-hero" id="conteudo">
         <div className="shell">
-          <motion.div
-            className="hero__content"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: easeOut }}
-          >
-            <span className="section-kicker section-kicker--small">Loja virtual</span>
-            <AnimatedTitle as="h1" title="Sua loja vendendo 24 horas por dia para" accent="o Brasil inteiro." />
-            <p className="hero__lead">
+          <p className="kicker">Loja virtual</p>
+          <h1 className="lv-hero__title">
+            Sua loja vendendo <em>24 horas por dia</em> para o Brasil inteiro.
+          </h1>
+          <div className="lv-hero__row">
+            <p className="lead">
               Criamos a sua loja virtual completa, do design ao primeiro pedido, já pronta para receber anúncios e
               transformar visitas em vendas todos os dias.
             </p>
-            <div className="hero__actions">
-              <RevealButton href={FORM_PATH} label="Quero minha loja virtual" icon={<ArrowUpRightIcon />} className="wa-btn--accent" />
-              <Link href="#beneficios" className="button button--ghost">
+            <div className="lv-hero__actions">
+              <Btn href={FORM_PATH} ring>
+                Quero minha loja virtual
+              </Btn>
+              <Btn href="#beneficios" variant="ghost">
                 Ver como funciona
-              </Link>
+              </Btn>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="lv-hero__visual"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: easeOut }}
-          >
+          <div className="lv-hero__visual">
             <Image
               src="/projetos-realizados/uniformes-mundial-mockup.jpg"
               alt="Loja virtual da Fábrica de Uniformes Mundial, criada pela Espindola Studio, no notebook e no celular"
               width={1672}
               height={941}
-              sizes="(max-width: 820px) 92vw, 1040px"
+              sizes="(max-width: 1240px) 100vw, 1200px"
               priority
             />
-            <div className="lv-hero__badge lv-hero__badge--left">
-              <span className="lv-hero__badge-dot" aria-hidden="true" />
+            <div className="lv-badge lv-badge--left" aria-hidden="true">
               <span>
-                <strong>Novo pedido</strong>
-                <small>Pix aprovado · R$ 189,90</small>
+                <PixIcon size={20} />
               </span>
+              <p>
+                <strong>Novo pedido</strong>
+                <small>Pix aprovado · R$ 189,90 · exemplo</small>
+              </p>
             </div>
-            <div className="lv-hero__badge lv-hero__badge--right">
-              <strong>24h</strong>
-              <small>loja aberta</small>
+            <div className="lv-badge lv-badge--right" aria-hidden="true">
+              <span>
+                <Clock size={20} />
+              </span>
+              <p>
+                <strong>24h</strong>
+                <small>loja aberta</small>
+              </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* BENEFÍCIOS */}
+      {/* BENEFÍCIOS + CHECKOUT */}
       <section id="beneficios" className="section">
-        <div className="shell">
-          <motion.div className="tp-heading" {...reveal}>
-            <span className="section-kicker">Benefícios</span>
-            <AnimatedTitle title="Por que ter uma" accent="loja virtual própria?" />
-            <p>
-              O Instagram e o WhatsApp ajudam a vender, mas dependem de você estar online. A loja virtual trabalha
-              sozinha, mostra tudo o que você vende e fecha a venda sem esperar ninguém responder.
-            </p>
-          </motion.div>
-
-          <div className="tp-benefits">
-            {benefits.map((item, index) => (
-              <motion.article key={item.title} className="tp-card" {...stagger(index)}>
-                <div className="tp-card__icon">{item.icon}</div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* DADOS DO MERCADO */}
-      <section id="mercado" className="tp-invest-section">
-        <div className="shell">
-          <div className="light-panel lv-market">
-            <motion.div className="tp-heading tp-heading--dark" {...reveal}>
-              <span className="section-kicker section-kicker--dark">O mercado</span>
-              <AnimatedTitle title="O brasileiro já compra pela internet." accent="E compra cada vez mais." />
-              <p>Enquanto muita loja ainda vende só no balcão ou no direct, o comércio online não para de crescer.</p>
-            </motion.div>
-
-            <div className="lv-market__grid">
-              <div className="lv-market__stats">
-                {marketStats.map((item, index) => (
-                  <motion.div key={item.label} className="lv-market__stat" {...stagger(index, 0.1)}>
-                    <strong>{item.value}</strong>
-                    <span>{item.label}</span>
-                  </motion.div>
-                ))}
-              </div>
-
-              <motion.figure className="lv-chart" {...reveal}>
-                <figcaption>Faturamento do e-commerce no Brasil</figcaption>
-                <div className="lv-chart__bars">
-                  {marketBars.map((bar, index) => (
-                    <div key={bar.year} className={`lv-chart__col ${bar.projection ? "is-projection" : ""}`}>
-                      <span className="lv-chart__value">{bar.label}</span>
-                      <div className="lv-chart__track">
-                        <motion.span
-                          className="lv-chart__bar"
-                          initial={{ scaleY: 0 }}
-                          whileInView={{ scaleY: 1 }}
-                          viewport={{ once: true, amount: 0.6 }}
-                          transition={{ duration: 0.8, delay: 0.15 + index * 0.18, ease: easeOut }}
-                          style={{ height: `${(bar.value / 260) * 100}%` }}
-                        />
-                      </div>
-                      <span className="lv-chart__year">
-                        {bar.year}
-                        {bar.projection && <small>projeção</small>}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <p className="lv-chart__source">
-                  Fonte: ABIACOM (antiga ABComm), dados de 2024 e 2025 e projeção para 2026.
-                </p>
-              </motion.figure>
+        <div className="shell lv-benefits">
+          <div className="lv-benefits__main">
+            <div className="head">
+              <p className="kicker">Benefícios</p>
+              <Title text="*Por que ter uma* _loja virtual própria?_" />
+              <p className="lead">
+                O Instagram e o WhatsApp ajudam a vender, mas dependem de você estar online. A loja virtual trabalha
+                sozinha, mostra tudo o que você vende e fecha a venda sem esperar ninguém responder.
+              </p>
             </div>
+            <ul className="lv-list">
+              {benefits.map((item, i) => (
+                <li key={item.title} data-reveal="" style={delay(i % 2)}>
+                  <item.icon size={26} strokeWidth={1.75} aria-hidden="true" />
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          {/* simulação de checkout */}
+          <figure className="lv-checkout" data-watch="">
+            <div className="lv-checkout__phone" aria-hidden="true">
+              <p className="lv-checkout__bar">
+                <ShoppingBag size={18} /> Sua loja <b>2</b>
+              </p>
+              <div className="lv-checkout__item" style={delay(0)}>
+                <i />
+                <p>
+                  Produto A<small>1 unidade</small>
+                </p>
+                <strong>R$ 89,90</strong>
+              </div>
+              <div className="lv-checkout__item" style={delay(1)}>
+                <i />
+                <p>
+                  Produto B<small>1 unidade</small>
+                </p>
+                <strong>R$ 79,90</strong>
+              </div>
+              <p className="lv-checkout__line">
+                <span>
+                  <Truck size={16} /> Frete calculado na hora
+                </span>
+                <span>R$ 20,10</span>
+              </p>
+              <p className="lv-checkout__total">
+                <span>Total</span>
+                <strong>R$ 189,90</strong>
+              </p>
+              <p className="lv-checkout__pay">
+                <span className="is-on">
+                  <PixIcon size={16} /> Pix
+                </span>
+                <span>
+                  <CreditCard size={16} /> Cartão
+                </span>
+              </p>
+              <p className="lv-checkout__ok">
+                <BadgeCheck size={22} /> Pagamento aprovado
+              </p>
+            </div>
+            <figcaption>Simulação de um pedido, com valores de exemplo.</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* COMPARATIVO */}
-      <section id="comparativo" className="section">
+      {/* LOJA PRÓPRIA */}
+      <section id="propria" className="section--tight">
         <div className="shell">
-          <motion.div className="tp-heading" {...reveal}>
-            <span className="section-kicker">Loja própria</span>
-            <AnimatedTitle title="Vender só no Instagram ou no marketplace" accent="tem limite." />
-            <p>
+          <div className="head head--center">
+            <p className="kicker">Loja própria</p>
+            <Title text="*Vender só no Instagram ou no marketplace* _tem limite._" className="title--md" />
+            <p className="lead">
               Redes sociais e marketplaces são ótimos canais, mas a loja própria é o único lugar onde a marca, o cliente
               e o lucro são inteiramente seus.
             </p>
-          </motion.div>
-
+          </div>
           <div className="lv-versus">
-            {channelLimits.map((channel, index) => (
-              <motion.article key={channel.title} className="lv-versus__card" {...stagger(index, 0.08)}>
-                <span className="lv-versus__tag">{channel.title}</span>
-                <ul className="lv-versus__list">
-                  {channel.items.map((item) => (
-                    <li key={item}>
-                      <XIcon />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </motion.article>
-            ))}
-
-            <motion.article className="lv-versus__card lv-versus__card--own" {...stagger(2, 0.08)}>
-              <span className="lv-versus__tag">Com loja própria</span>
+            <div className="lv-versus__others">
+              {channelLimits.map((channel) => (
+                <div key={channel.title} data-reveal="">
+                  <h3>{channel.title}</h3>
+                  <ul>
+                    {channel.items.map((item) => (
+                      <li key={item}>
+                        <X size={18} aria-hidden="true" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="lv-versus__own" data-reveal="zoom">
               <h3>
-                Tudo trabalhando <em>a seu favor.</em>
+                Com loja própria, tudo trabalhando <em>a seu favor.</em>
               </h3>
-              <ul className="lv-versus__list">
+              <ul>
                 {ownStoreItems.map((item) => (
                   <li key={item}>
-                    <CheckIcon />
+                    <Check size={18} strokeWidth={2.5} aria-hidden="true" />
                     {item}
                   </li>
                 ))}
               </ul>
-            </motion.article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MERCADO */}
+      <section id="mercado" className="section paper">
+        <div className="shell">
+          <div className="head">
+            <p className="kicker">O mercado</p>
+            <Title text="*O brasileiro já compra pela internet.* _E compra cada vez mais._" />
+            <p className="lead">Enquanto muita loja ainda vende só no balcão ou no direct, o comércio online não para de crescer.</p>
+          </div>
+          <div className="lv-market">
+            <ul className="lv-market__stats">
+              {marketStats.map((item) => (
+                <li key={item.label} data-reveal="">
+                  <strong>{item.value}</strong>
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
+            <figure className="lv-chart">
+              <figcaption>Faturamento do e-commerce no Brasil</figcaption>
+              <div className="lv-chart__bars">
+                {marketBars.map((bar, i) => (
+                  <div key={bar.year} className={bar.projection ? "is-projection" : undefined}>
+                    <span className="lv-chart__value">{bar.label}</span>
+                    <div className="lv-chart__track">
+                      <span data-reveal="bar" style={{ ...delay(i * 2), height: `${(bar.value / 260) * 100}%` }} />
+                    </div>
+                    <span className="lv-chart__year">
+                      {bar.year}
+                      {bar.projection && <small>projeção</small>}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p>Fonte: ABIACOM (antiga ABComm), dados de 2024 e 2025 e projeção para 2026.</p>
+            </figure>
           </div>
         </div>
       </section>
 
       {/* COMO FAZEMOS */}
-      <section id="como-fazemos" className="section tp-how">
+      <section id="como-fazemos" className="section">
         <div className="shell">
-          <motion.div className="tp-heading" {...reveal}>
-            <span className="section-kicker">Como fazemos</span>
-            <AnimatedTitle title="Como nasce uma loja" accent="que vende." />
-            <p>Um processo claro, do primeiro papo até o primeiro pedido. Você acompanha cada etapa.</p>
-          </motion.div>
-
-          <ol className="lv-steps">
-            {buildSteps.map((item, index) => (
-              <motion.li key={item.title} className="tp-step" {...stagger(index, 0.08)}>
-                <span className="tp-step__number">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </motion.li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* INVESTIMENTO */}
-      <section id="investimento" className="tp-invest-section">
-        <div className="shell">
-          <div className="light-panel tp-invest">
-            <motion.div className="tp-heading tp-heading--dark" {...reveal}>
-              <span className="section-kicker section-kicker--dark">Investimento</span>
-              <AnimatedTitle title="Quanto custa ter" accent="uma loja virtual?" />
-              <p>
-                São dois investimentos: a mão de obra para criar a loja e o custo mensal da plataforma ou da hospedagem.
-                Transparência desde o início.
-              </p>
-            </motion.div>
-
-            {/* 01 · Mão de obra */}
-            <motion.article className="tp-invest-card tp-invest-card--featured lv-dev-card" {...reveal}>
-              <div className="lv-dev-card__copy">
-                <span className="tp-invest-card__tag">01 · Mão de obra</span>
-                <h3>Desenvolvimento da loja</h3>
-                <p>
-                  Design, configuração, cadastro de produtos, frete, pagamentos e rastreamento dos anúncios. O valor é
-                  personalizado de acordo com o que a sua loja precisa: quantidade de produtos, plataforma e
-                  integrações.
-                </p>
-                <ul className="lv-invest__notes">
-                  <li>Orçamento sob medida, sem pacote engessado</li>
-                  <li>Enviado pelo WhatsApp depois do formulário</li>
-                  <li>Você sabe o valor total antes de começar</li>
-                </ul>
-              </div>
-              <div className="lv-dev-card__price">
-                <span className="tp-invest-card__label">investimento</span>
-                <span className="tp-invest-card__value">
-                  <strong>Sob medida</strong>
-                </span>
-                <span className="lv-invest__alt">orçamento personalizado pelo WhatsApp</span>
-                <RevealButton
-                  href={FORM_PATH}
-                  label="Pedir orçamento"
-                  icon={<ArrowUpRightIcon />}
-                  className="wa-btn--accent lv-dev-card__button"
-                />
-              </div>
-            </motion.article>
-
-            {/* 02 · Plataforma ou hospedagem */}
-            <motion.div className="lv-invest__subhead" {...reveal}>
-              <span className="tp-invest-card__tag">02 · Plataforma ou hospedagem</span>
-              <p>Custo mensal para manter a loja no ar. Eu te ajudo a escolher o que faz mais sentido para o seu momento.</p>
-            </motion.div>
-
-            <div className="tp-invest__grid lv-invest__grid">
-              {platforms.map((item, index) => (
-                <motion.article
-                  key={item.name}
-                  className={`tp-invest-card ${item.featured ? "tp-invest-card--featured" : ""}`}
-                  {...stagger(index, 0.08)}
-                >
-                  <span className="tp-invest-card__tag">{item.tag}</span>
-                  <h3>{item.name}</h3>
-                  <p>{item.text}</p>
-                  <ul className="lv-invest__notes">
-                    {item.notes.map((note) => (
-                      <li key={note}>{note}</li>
-                    ))}
-                  </ul>
-                  <div className="tp-invest-card__price">
-                    <span className="tp-invest-card__label">{item.priceLabel}</span>
-                    <span className="tp-invest-card__value">
-                      <strong>{item.price}</strong>
-                      <small>{item.unit}</small>
-                    </span>
-                    {"alt" in item && item.alt && <span className="lv-invest__alt">{item.alt}</span>}
-                    <span className="lv-invest__best">{item.best}</span>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-
-            <p className="lv-invest__footnote">
-              Valores das plataformas consultados em dezembro de 2026 e que podem mudar.
-            </p>
+          <div className="head head--center">
+            <p className="kicker">Como fazemos</p>
+            <Title text="*Como nasce uma loja* _que vende._" />
+            <p className="lead">Um processo claro, do primeiro papo até o primeiro pedido. Você acompanha cada etapa.</p>
           </div>
+          <Steps phase="Etapa" items={buildSteps.map((item, i) => ({ ...item, icon: STEP_ICONS[i] }))} />
         </div>
       </section>
 
       {/* PROJETOS */}
-      <section id="projetos" className="section">
-        <div className="shell">
-          <motion.div className="tp-heading" {...reveal}>
-            <span className="section-kicker">Projetos</span>
-            <AnimatedTitle title="Lojas que já" accent="saíram do papel." />
-            <p>Alguns e-commerces que desenvolvemos, de segmentos diferentes, todos pensados para vender no computador e no celular.</p>
-          </motion.div>
-
-          <div className="lv-projects">
-            {lojaProjects.map((item, index) => (
-              <motion.figure key={item.title} className="lv-project" {...stagger(index, 0.08)}>
-                <div className="lv-project__shot">
-                  <Image
-                    src={item.image}
-                    alt={`Loja virtual ${item.title} no notebook e no celular`}
-                    width={1672}
-                    height={941}
-                    sizes="(max-width: 820px) 92vw, 540px"
-                  />
+      <section id="projetos" aria-labelledby="t-projetos">
+        <PinRow
+          head={
+            <>
+              <p className="kicker">Projetos</p>
+              <Title id="t-projetos" text="*Lojas que já* _saíram do papel._" />
+            </>
+          }
+        >
+          {lojaProjects.map((item) => (
+            <article key={item.title} className="work" data-card="">
+              <div className="work__stage work__stage--shot">
+                <Image
+                  src={item.image}
+                  alt={`Loja virtual ${item.title} no notebook e no celular`}
+                  width={1672}
+                  height={941}
+                  sizes="(max-width: 700px) 86vw, 880px"
+                />
+              </div>
+              <div className="work__info">
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.segment}</p>
                 </div>
-                <figcaption>
-                  <strong>{item.title}</strong>
-                  <span>{item.segment}</span>
-                </figcaption>
-              </motion.figure>
-            ))}
+              </div>
+            </article>
+          ))}
+          <article className="work work--next" data-card="">
+            <h3>
+              A próxima pode ser <em>a sua.</em>
+            </h3>
+            <p>E-commerces de segmentos diferentes, todos pensados para vender no computador e no celular.</p>
+            <Btn href={FORM_PATH}>Quero minha loja</Btn>
+          </article>
+        </PinRow>
+      </section>
+
+      {/* INVESTIMENTO */}
+      <section id="investimento" className="section paper">
+        <div className="shell">
+          <div className="head">
+            <p className="kicker">Investimento</p>
+            <Title text="*Quanto custa ter* _uma loja virtual?_" />
+            <p className="lead">
+              São dois investimentos: a mão de obra para criar a loja e o custo mensal da plataforma ou da hospedagem.
+              Transparência desde o início.
+            </p>
           </div>
+
+          <div className="lv-dev" data-reveal="">
+            <div>
+              <span className="lv-tag">01 · Mão de obra</span>
+              <h3>Desenvolvimento da loja</h3>
+              <p>
+                Design, configuração, cadastro de produtos, frete, pagamentos e rastreamento dos anúncios. O valor é
+                personalizado de acordo com o que a sua loja precisa: quantidade de produtos, plataforma e integrações.
+              </p>
+              <ul>
+                {[
+                  "Orçamento sob medida, sem pacote engessado",
+                  "Enviado pelo WhatsApp depois do formulário",
+                  "Você sabe o valor total antes de começar",
+                ].map((note) => (
+                  <li key={note}>
+                    <Check size={17} aria-hidden="true" />
+                    {note}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lv-dev__price">
+              <small>investimento</small>
+              <strong>Sob medida</strong>
+              <span>orçamento personalizado pelo WhatsApp</span>
+              <Btn href={FORM_PATH}>Pedir orçamento</Btn>
+            </div>
+          </div>
+
+          <div className="lv-platforms__head">
+            <span className="lv-tag">02 · Plataforma ou hospedagem</span>
+            <p>Custo mensal para manter a loja no ar. Eu te ajudo a escolher o que faz mais sentido para o seu momento.</p>
+          </div>
+          <div className="lv-platforms">
+            {platforms.map((item, i) => {
+              const Icon = PLATFORM_ICONS[item.name] ?? ShoppingBag;
+              return (
+                <article key={item.name} className={item.featured ? "is-featured" : undefined} data-reveal="" style={delay(i)}>
+                  <p className="lv-platforms__tag">{item.tag}</p>
+                  <h3>
+                    <Icon size={item.name === "WooCommerce" ? 40 : 26} /> {item.name}
+                  </h3>
+                  <p>{item.text}</p>
+                  <ul>
+                    {item.notes.map((note) => (
+                      <li key={note}>
+                        <Check size={16} aria-hidden="true" />
+                        {note}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="lv-platforms__price">
+                    <small>{item.priceLabel}</small>
+                    <p>
+                      <strong>{item.price}</strong>
+                      {item.unit}
+                    </p>
+                    {item.alt && <span>{item.alt}</span>}
+                    <em>{item.best}</em>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <p className="lv-footnote">Valores das plataformas consultados em dezembro de 2026 e que podem mudar.</p>
         </div>
       </section>
 
       {/* RESULTADOS */}
-      <section id="resultados" className="section tp-proofs">
+      <section id="resultados" className="section">
         <div className="shell">
-          <motion.div className="tp-heading" {...reveal}>
-            <span className="section-kicker">Resultados</span>
-            <AnimatedTitle title="Loja estruturada + tráfego pago" accent="= vendas." />
-            <p>Resultados reais de e-commerces de clientes com anúncios gerenciados por nós.</p>
-          </motion.div>
-
-          <div className="tp-proofs__grid">
-            {results.map((item, index) => (
-              <motion.article key={item.image.src} className="tp-proof" {...stagger(index, 0.08)}>
-                <div className="tp-proof__top">
-                  <span className="tp-proof__platform">{item.platform}</span>
-                  <span className="tp-proof__verified">Resultado real</span>
-                </div>
-                <span className="tp-proof__segment">{item.segment}</span>
-                <p className="tp-proof__highlight">
-                  <strong>{item.highlight}</strong>
-                  <span>{item.highlightLabel}</span>
-                </p>
-                <dl className="tp-proof__metrics">
-                  {item.metrics.map(([label, value]) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <figure className="tp-proof__shot">
-                  <figcaption>{item.proofLabel}</figcaption>
-                  <div className="tp-proof__shot-frame">
-                    <Image
-                      src={item.image.src}
-                      width={item.image.width}
-                      height={item.image.height}
-                      alt={item.image.alt}
-                      sizes="(max-width: 820px) 92vw, 560px"
-                    />
-                  </div>
-                </figure>
-              </motion.article>
-            ))}
+          <div className="head">
+            <p className="kicker">Resultados</p>
+            <Title text="*Loja estruturada + tráfego pago* _= vendas._" />
+            <p className="lead">Resultados reais de e-commerces de clientes com anúncios gerenciados por nós.</p>
           </div>
-
-          <p className="tp-proofs__disclaimer">
-            Resultados de clientes reais. Os números variam de acordo com o negócio, a oferta e o investimento.
-          </p>
+          <Results items={RESULTS.slice(0, 2)} />
         </div>
       </section>
 
+      <Testimonials title="*Conversas* _com clientes._" keys={["produtos", "noAr", "gostei"]} />
+
       {/* COMO VENDER MAIS */}
-      <section id="vender-mais" className="section tp-brand">
-        <div className="shell tp-brand__grid">
-          <motion.div className="tp-brand__copy" {...reveal}>
-            <span className="section-kicker">Vender mais</span>
-            <AnimatedTitle title="Loja bem estruturada vende mais" accent="com o mesmo anúncio." />
-            <p>
-              Não adianta levar gente para uma loja lenta, confusa ou que não passa confiança. Quando a estrutura é
-              boa, cada visita vale mais e o mesmo investimento em anúncios rende muito mais vendas.
+      <section id="vender-mais" className="section">
+        <div className="shell lv-grow">
+          <div>
+            <p className="kicker">Vender mais</p>
+            <Title text="*Loja bem estruturada vende mais* _com o mesmo anúncio._" className="title--md" />
+            <p className="lead lv-grow__lead">
+              Não adianta levar gente para uma loja lenta, confusa ou que não passa confiança. Quando a estrutura é boa,
+              cada visita vale mais e o mesmo investimento em anúncios rende muito mais vendas.
             </p>
             <ol className="lv-pillars">
-              {growthPillars.map((item, index) => (
-                <li key={item.title}>
-                  <span className="lv-pillars__number">0{index + 1}</span>
+              {growthPillars.map((item, i) => (
+                <li key={item.title} data-reveal="">
+                  <span>0{i + 1}</span>
                   <div>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
@@ -628,72 +584,56 @@ export default function LojaVirtualPage() {
                 </li>
               ))}
             </ol>
-          </motion.div>
-
-          <motion.div className="tp-brand__visual lv-sim" {...reveal}>
-            <span className="tp-brand__visual-label">A conta que muda tudo</span>
-            <p className="lv-sim__base">
+          </div>
+          <div className="lv-sim">
+            <p className="lv-sim__label">
+              <Gauge size={18} aria-hidden="true" /> A conta que muda tudo
+            </p>
+            <p>
               <strong>1.000 visitas</strong> vindas de anúncios · ticket médio de <strong>R$ 150</strong>
             </p>
-            <div className="lv-sim__rows">
-              {conversionScenarios.map((item, index) => (
-                <div key={item.rate} className={`lv-sim__row ${item.featured ? "is-featured" : ""}`}>
-                  <div className="lv-sim__top">
-                    <span>{item.featured ? "Loja bem estruturada" : "Loja comum"}</span>
-                    <span>converte {item.rate}</span>
-                  </div>
-                  <div className="tp-brand__meter" aria-hidden="true">
-                    <motion.span
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${item.width}%` }}
-                      viewport={{ once: true, amount: 0.6 }}
-                      transition={{ duration: 0.9, delay: 0.2 + index * 0.3, ease: easeOut }}
-                    />
-                  </div>
-                  <div className="lv-sim__result">
-                    <strong>{item.revenue}</strong>
-                    <span>{item.orders} pedidos</span>
-                  </div>
+            {conversionScenarios.map((item, i) => (
+              <div key={item.rate} className={`lv-sim__row${item.featured ? " is-featured" : ""}`}>
+                <p>
+                  <span>{item.featured ? "Loja bem estruturada" : "Loja comum"}</span>
+                  <span>converte {item.rate}</span>
+                </p>
+                <div className="lv-sim__meter" aria-hidden="true">
+                  <span data-reveal="meter" style={{ ...delay(i * 3), width: `${item.width}%` }} />
                 </div>
-              ))}
-            </div>
-            <p className="tp-brand__note">
+                <p className="lv-sim__result">
+                  <strong>{item.revenue}</strong>
+                  <span>{item.orders} pedidos</span>
+                </p>
+              </div>
+            ))}
+            <p className="lv-sim__note">
               Mesma verba, mesmo público, mesmos produtos. Só a estrutura da loja dobrou o faturamento. Exemplo
               ilustrativo.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* CTA PARA O FORMULÁRIO */}
-      <section id="formulario" className="section tp-cta-section">
-        <div className="shell">
-          <motion.div className="tp-cta" {...reveal}>
-            <span className="section-kicker">Próximo passo</span>
-            <AnimatedTitle title="Chegou a hora de tirar a sua" accent="loja virtual do papel." />
-            <p>
-              Para lojas físicas e virtuais que querem vender mais pela internet, começando agora. Responda algumas
-              perguntas rápidas e eu te mostro a plataforma e o caminho ideais para a sua loja.
-            </p>
-            <RevealButton href={FORM_PATH} label="Quero minha loja virtual" icon={<ArrowUpRightIcon />} className="wa-btn--accent tp-cta__button" />
-            <ul className="tp-cta__list">
-              <li>Leva menos de 1 minuto</li>
-              <li>Para quem já tem loja física ou virtual</li>
-              <li>Retorno pelo WhatsApp</li>
-            </ul>
-          </motion.div>
-        </div>
-      </section>
+      <FinalCta
+        id="formulario"
+        kicker="Próximo passo"
+        title="*Chegou a hora de tirar a sua* _loja virtual do papel._"
+        text="Para lojas físicas e virtuais que querem vender mais pela internet, começando agora. Responda algumas perguntas rápidas e eu te mostro a plataforma e o caminho ideais para a sua loja."
+        notes={["Leva menos de 1 minuto", "Para quem já tem loja física ou virtual", "Retorno pelo WhatsApp"]}
+        action={
+          <Btn href={FORM_PATH} icon={<ArrowRight size={20} />} ring>
+            Quero minha loja virtual
+          </Btn>
+        }
+      />
 
-      {/* PERGUNTAS FREQUENTES */}
-      <Faq title="Dúvidas sobre a" accent="sua loja virtual." items={lojaFaq} />
+      <Faq title="*Dúvidas sobre a* _sua loja virtual._" items={lojaFaq} />
 
-      {/* QUEM ESTÁ POR TRÁS */}
       <FounderBio
         id="sobre"
         kicker="Quem está por trás"
-        title="Prazer, eu sou o"
-        accent="Pedro Espindola."
+        title="*Prazer, eu sou o* _Pedro Espindola._"
         role="Desenvolvedor e gestor de tráfego"
         paragraphs={[
           "Trabalho com desenvolvimento e tráfego pago desde 2024 e sou formado em Análise e Desenvolvimento de Sistemas. Antes de abrir a Espindola Studio, prestei serviço para agências nacionais, atendendo projetos de clientes de vários segmentos.",
@@ -709,120 +649,7 @@ export default function LojaVirtualPage() {
         cta={{ href: FORM_PATH, label: "Quero minha loja virtual" }}
       />
 
-      <footer className="tp-footer">
-        <div className="shell">
-          <div className="tp-footer__top">
-            <div className="tp-footer__brand">
-              <Link href="/" className="brand-mark" aria-label="Espindola Studio, página inicial">
-                <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
-              </Link>
-              <p>Lojas virtuais, sites, sistemas e tráfego pago para empresas que querem vender mais.</p>
-            </div>
-
-            <nav className="tp-footer__links" aria-label="Links do rodapé">
-              <span className="tp-footer__links-title">Links</span>
-              <Link href={FORM_PATH}>Quero minha loja</Link>
-              <Link href="/trafego-pago">Tráfego pago</Link>
-              <Link href="/">Sites e sistemas</Link>
-              <a
-                href="https://wa.me/5567991593756?text=Ol%C3%A1%2C%20vim%20pela%20p%C3%A1gina%20de%20loja%20virtual."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
-              <a href="https://www.instagram.com/eupedroespindola/" target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
-            </nav>
-          </div>
-
-          <div className="tp-footer__bottom">
-            <span>© {new Date().getFullYear()} Espindola Studio · Campo Grande, MS</span>
-            <Link href="/politica-de-privacidade">Política de privacidade</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter whatsappUrl={whatsapp("Olá, vim pela página de loja virtual.")} />
     </main>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m5 12.5 4.2 4.2L19 7.4" />
-    </svg>
-  );
-}
-
-function XIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-      <path d="M7 7l10 10M17 7 7 17" />
-    </svg>
-  );
-}
-
-const iconProps = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.8,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  "aria-hidden": true,
-};
-
-function ClockIcon() {
-  return (
-    <svg {...iconProps}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
-    </svg>
-  );
-}
-
-function MapIcon() {
-  return (
-    <svg {...iconProps}>
-      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
-      <circle cx="12" cy="9.5" r="2.5" />
-    </svg>
-  );
-}
-
-function CardIcon() {
-  return (
-    <svg {...iconProps}>
-      <rect x="3" y="5" width="18" height="14" rx="2.5" />
-      <path d="M3 10h18M7 15h4" />
-    </svg>
-  );
-}
-
-function ShieldIcon() {
-  return (
-    <svg {...iconProps}>
-      <path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6l-7-3Z" />
-      <path d="m9 12 2 2 4-4" />
-    </svg>
-  );
-}
-
-function BoxIcon() {
-  return (
-    <svg {...iconProps}>
-      <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" />
-      <path d="m3 8 9 5 9-5M12 13v8" />
-    </svg>
-  );
-}
-
-function ChartIcon() {
-  return (
-    <svg {...iconProps}>
-      <path d="M3 3v18h18" />
-      <path d="m7 15 4-4 3 3 5-6" />
-    </svg>
   );
 }
