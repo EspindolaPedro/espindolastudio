@@ -2,8 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatedTitle } from "../_components/AnimatedTitle";
-import { WhatsAppButton } from "../_components/WhatsAppButton";
+import { Btn } from "../_components/ui";
 import { ThemeToggle } from "./ThemeToggle";
 import "./bio.css";
 
@@ -29,7 +28,7 @@ export default function BioPage() {
   return (
     <main id="bio" className="bio" suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      <div className="hero__glow bio__glow" aria-hidden="true" />
+      <div className="bio__glow" aria-hidden="true" />
 
       <div className="bio__shell">
         {/* Topo no mesmo estilo do header do site */}
@@ -54,7 +53,9 @@ export default function BioPage() {
             </span>
           </div>
 
-          <AnimatedTitle as="h1" title="Tecnologia e tráfego para empresas que querem" accent="vender mais." />
+          <h1 className="bio-in" style={step(2)}>
+            Tecnologia e tráfego para empresas que querem <em>vender mais.</em>
+          </h1>
 
           <p className="bio-hero__lead bio-in" style={step(3)}>
             Sites, sistemas, automações e anúncios que trazem clientes. Escolha por onde quer começar:
@@ -125,7 +126,9 @@ export default function BioPage() {
           </Link>
 
           <div className="bio-actions bio-in" style={step(7)}>
-            <WhatsAppButton href={WHATSAPP_URL} label="Chamar no WhatsApp" className="wa-btn--block bio-wa" />
+            <Btn href={WHATSAPP_URL} variant="whats" block>
+              Chamar no WhatsApp
+            </Btn>
             <a
               href="https://www.instagram.com/eupedroespindola/"
               target="_blank"

@@ -4,7 +4,6 @@ import { PostCtaBox } from "./_components/blocks";
 import { BlogFooter, BlogHeader } from "./_components/BlogChrome";
 import { BlogListing } from "./_components/BlogListing";
 import { BLOG_ID, BLOG_URL, getPosts, isoDateTime, postUrl } from "./_lib/posts";
-import "../trafego-pago/trafego.css";
 import "./blog.css";
 
 const TITLE = "Blog sobre tráfego pago, sites, lojas virtuais e IA | Espindola Studio";
@@ -67,7 +66,7 @@ export default function BlogPage() {
   };
 
   return (
-    <main className="page-shell tp blog">
+    <main className="page-shell blog" id="conteudo">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <BlogHeader />
 

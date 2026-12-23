@@ -51,7 +51,7 @@
 }
 
 .pp__toc a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .pp__section {
@@ -80,7 +80,7 @@
 }
 
 .pp__section li::marker {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .pp__section strong {
@@ -89,7 +89,7 @@
 }
 
 .pp__section a {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -109,5 +109,5 @@
 }
 
 .pp__footer a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }

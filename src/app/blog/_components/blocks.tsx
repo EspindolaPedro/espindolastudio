@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { Btn } from "../../_components/ui";
 import type { PostCta, PostSource } from "../_lib/types";
 
 /** Link para fonte externa (abre em nova aba). */
@@ -81,13 +82,13 @@ export function PostCtaBox({ kind }: { kind: PostCta }) {
   const cta = ctaConfig[kind];
   return (
     <section className="post-cta" aria-labelledby="post-cta-title">
-      <span className="section-kicker section-kicker--small">{cta.kicker}</span>
+      <p className="kicker">{cta.kicker}</p>
       <h2 id="post-cta-title">{cta.title}</h2>
       <p>{cta.text}</p>
       <div className="post-cta__actions">
-        <a href={cta.href} className="button button--accent" target="_blank" rel="noopener noreferrer">
+        <Btn href={cta.href} variant="whats">
           Entrar em contato pelo WhatsApp
-        </a>
+        </Btn>
       </div>
     </section>
   );

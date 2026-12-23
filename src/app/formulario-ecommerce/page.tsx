@@ -426,7 +426,7 @@ export default function FormularioEcommercePage() {
 
       <header className="rf__header">
         <Link href={LP_PATH} aria-label="Voltar para a página de loja virtual">
-          <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={110} height={27} />
+          <Image src="/svg/logo.svg" alt="Espindola Studio" width={110} height={40} unoptimized />
         </Link>
       </header>
 

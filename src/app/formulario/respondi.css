@@ -87,7 +87,7 @@
   align-items: center;
   gap: 4px;
   height: 2.1rem;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
@@ -118,12 +118,12 @@
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .rf__required {
   margin-left: 4px;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .rf__description {
@@ -146,7 +146,7 @@
   border-bottom: 2px solid rgba(128, 18, 218, 0.28);
   border-radius: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   font-weight: 400;
@@ -209,7 +209,7 @@
   width: 20px;
   height: 20px;
   margin-left: auto;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .rf__key {
@@ -222,7 +222,7 @@
   border: 1px solid rgba(128, 18, 218, 0.4);
   border-radius: 6px;
   background: var(--surface);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -240,8 +240,8 @@
   margin-top: 16px;
   padding: 8px 12px;
   border-radius: 8px;
-  background: #fdecec;
-  color: #b42318;
+  background: rgba(240, 68, 56, 0.16);
+  color: #ffb4ab;
   font-size: 0.92rem;
   font-weight: 500;
 }

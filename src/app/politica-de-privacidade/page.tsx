@@ -211,13 +211,13 @@ export default function PoliticaDePrivacidadePage() {
       <header className="pp__header">
         <div className="shell">
           <Link href="/" className="brand-mark" aria-label="Espindola Studio, página inicial">
-            <Image src="/svg/logo-dark.svg" alt="Espindola Studio" width={118} height={29} />
+            <Image src="/svg/logo.svg" alt="Espindola Studio" width={104} height={38} unoptimized />
           </Link>
         </div>
       </header>
 
       <article className="shell pp__article">
-        <span className="section-kicker">LGPD</span>
+        <p className="kicker">LGPD</p>
         <h1>
           Política de privacidade e <em>uso de dados</em>
         </h1>

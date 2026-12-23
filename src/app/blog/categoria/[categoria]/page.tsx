@@ -7,7 +7,6 @@ import { BlogListing } from "../../_components/BlogListing";
 import { categories, categoryPath, getCategoryBySlug } from "../../_lib/categories";
 import { BLOG_ID, BLOG_URL, getPosts, postUrl } from "../../_lib/posts";
 import type { PostCta } from "../../_lib/types";
-import "../../../trafego-pago/trafego.css";
 import "../../blog.css";
 
 type Props = { params: Promise<{ categoria: string }> };
@@ -94,7 +93,7 @@ export default async function CategoryPage({ params }: Props) {
   };
 
   return (
-    <main className="page-shell tp blog">
+    <main className="page-shell blog">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <BlogHeader cta={cta} />
 

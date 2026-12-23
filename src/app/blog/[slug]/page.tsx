@@ -7,7 +7,6 @@ import { AuthorBox, PostCtaBox, SourcesList } from "../_components/blocks";
 import { BlogFooter, BlogHeader } from "../_components/BlogChrome";
 import { categoryPath, getCategory } from "../_lib/categories";
 import { BLOG_ID, BLOG_URL, formatDate, getPost, getPosts, isoDateTime, postUrl } from "../_lib/posts";
-import "../../trafego-pago/trafego.css";
 import "../blog.css";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -114,7 +113,7 @@ export default async function PostPage({ params }: Params) {
   };
 
   return (
-    <main className="page-shell tp blog">
+    <main className="page-shell blog" id="conteudo">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <BlogHeader cta={post.cta} />
 
@@ -128,7 +127,7 @@ export default async function PostPage({ params }: Params) {
         </nav>
 
         <header className="post-header">
-          <span className="section-kicker section-kicker--small">{post.category}</span>
+          <p className="kicker">{post.category}</p>
           <h1>{post.title}</h1>
           <p className="post-header__lead">{post.description}</p>
           <div className="post-meta">
