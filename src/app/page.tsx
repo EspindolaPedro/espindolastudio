@@ -14,7 +14,9 @@ import {
   TrendingUp,
   Wrench,
 } from "lucide-react";
-import { Notebook, Phone, SITES, type SiteSlug } from "./_components/Devices";
+import { SITES, type SiteSlug } from "./_components/Devices";
+import { LoopVideo } from "./_components/LoopVideo";
+import { HeroBackdrop } from "./_components/HeroBackdrop";
 import { FinalCta } from "./_components/FinalCta";
 import { FounderBio } from "./_components/FounderBio";
 import { PinRow } from "./_components/PinRow";
@@ -91,36 +93,62 @@ export default function Home() {
         language={{ locale, onChange: changeLocale, label: copy.languageLabel }}
       />
 
-      {/* HERO */}
+      {/* HERO: título largo em cima, palco com os sites em vídeo embaixo */}
       <section className="hero" id="conteudo">
-        <div className="shell hero__grid">
-          <div className="hero__copy">
-            <p className="kicker">{copy.hero.kicker}</p>
-            <h1 className="hero__title">
-              <Emphasis text={copy.hero.title} />
-            </h1>
-            <p className="lead">{copy.hero.lead}</p>
-            <div className="hero__actions">
-              <Btn href={WHATSAPP_BUDGET} variant="whats" ring>
-                {copy.hero.cta}
-              </Btn>
-              <Btn href="#projetos" variant="ghost" icon={<ArrowDown size={20} />}>
-                {copy.hero.secondary}
-              </Btn>
-            </div>
+        <HeroBackdrop tone="warm" />
+        <div className="shell hero__copy">
+          <p className="kicker">{copy.hero.kicker}</p>
+          <h1 className="hero__title">
+            <Emphasis text={copy.hero.title} />
+          </h1>
+          <p className="lead">{copy.hero.lead}</p>
+          <div className="hero__actions">
+            <Btn href={WHATSAPP_BUDGET} variant="whats" ring>
+              {copy.hero.cta}
+            </Btn>
+            <Btn href="#projetos" variant="ghost" icon={<ArrowDown size={20} />}>
+              {copy.hero.secondary}
+            </Btn>
           </div>
+        </div>
 
-          <div className="hero__stage">
-            <Notebook slug="trancas" priority sizes="(max-width: 960px) 82vw, 640px" />
-            <Phone slug="academia" priority sizes="(max-width: 960px) 28vw, 180px" />
-            <a className="chip chip--a" href="#resultados">
-              <strong>3,19x</strong>
-              <span>{copy.hero.chipA}</span>
-            </a>
-            <a className="chip chip--b" href="#resultados">
-              <strong>187</strong>
-              <span>{copy.hero.chipB}</span>
-            </a>
+        <div className="shell">
+          <div className="hero__stage" data-progress="stage">
+            <div className="hero__set">
+              <div className="notebook">
+                <div className="notebook__lid">
+                  <div className="screen screen--desktop">
+                    <LoopVideo
+                      name="solar-desk"
+                      alt="Site Apollum Energia Solar"
+                      width={960}
+                      height={600}
+                      sizes="(max-width: 700px) 92vw, 920px"
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="notebook__base" aria-hidden="true" />
+              </div>
+              {[
+                ["academia-cel", "Site Power Fitness no celular", "left"],
+                ["trancas-cel", "Site Estúdio DNA Afro no celular", "right"],
+              ].map(([name, alt, side]) => (
+                <div key={name} className={`phone hero__phone hero__phone--${side}`}>
+                  <div className="screen screen--mobile">
+                    <LoopVideo name={name} alt={alt} width={390} height={844} sizes="(max-width: 700px) 24vw, 220px" />
+                  </div>
+                </div>
+              ))}
+              <a className="chip chip--a" href="#resultados">
+                <strong>3,19x</strong>
+                <span>{copy.hero.chipA}</span>
+              </a>
+              <a className="chip chip--b" href="#resultados">
+                <strong>187</strong>
+                <span>{copy.hero.chipB}</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -152,8 +180,31 @@ export default function Home() {
           {LIVE.map(({ slug, tone }, i) => (
             <article key={slug} className="work" data-card="" style={{ ["--tone" as string]: tone }}>
               <div className="work__stage">
-                <Notebook slug={slug} sizes="(max-width: 700px) 76vw, 740px" />
-                <Phone slug={slug} sizes="(max-width: 700px) 22vw, 160px" />
+                <div className="notebook">
+                  <div className="notebook__lid">
+                    <div className="screen screen--desktop">
+                      <LoopVideo
+                        name={`${slug}-desk`}
+                        alt={`Site ${SITES[slug].name} no computador`}
+                        width={960}
+                        height={600}
+                        sizes="(max-width: 700px) 76vw, 740px"
+                      />
+                    </div>
+                  </div>
+                  <div className="notebook__base" aria-hidden="true" />
+                </div>
+                <div className="phone">
+                  <div className="screen screen--mobile">
+                    <LoopVideo
+                      name={`${slug}-cel`}
+                      alt={`Site ${SITES[slug].name} no celular`}
+                      width={390}
+                      height={844}
+                      sizes="(max-width: 700px) 22vw, 160px"
+                    />
+                  </div>
+                </div>
               </div>
               <div className="work__info">
                 <div>
@@ -221,9 +272,8 @@ export default function Home() {
           <div className="head">
             <p className="kicker">{copy.results.kicker}</p>
             <Title text={copy.results.title} />
-            <p className="lead">{copy.results.text}</p>
           </div>
-          <Results items={results} disclaimer={copy.results.disclaimer} />
+          <Results items={results} />
           <div className="home__more-link">
             <Btn href="/trafego-pago" variant="ghost">
               {copy.results.cta}
@@ -242,10 +292,19 @@ export default function Home() {
             <Title text={copy.services.title} />
             <p className="lead">{copy.services.text}</p>
           </div>
-          <div className="stack">
+          <div className="bento">
             {copy.services.items.map((item, i) => (
-              <article key={item.image} className="stack__card" style={delay(i)}>
-                <div className="stack__text">
+              <article key={item.image} className="bento__card" data-tilt="" data-reveal="" style={delay(i % 2)}>
+                <div className="bento__media" data-reveal="mask">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    width={1536}
+                    height={1024}
+                    sizes="(max-width: 900px) 90vw, 680px"
+                  />
+                </div>
+                <div className="bento__text">
                   <span>0{i + 1}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
@@ -254,15 +313,6 @@ export default function Home() {
                       {copy.services.more}
                     </Btn>
                   )}
-                </div>
-                <div className="stack__media">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    width={1536}
-                    height={1024}
-                    sizes="(max-width: 860px) 90vw, 640px"
-                  />
                 </div>
               </article>
             ))}
@@ -309,7 +359,7 @@ export default function Home() {
       </section>
 
       {/* ARQUITETURA */}
-      <section id="arquitetura" className="section arch">
+      <section id="arquitetura" className="section arch paper">
         <div className="shell">
           <div className="head head--center">
             <p className="kicker">{copy.architecture.kicker}</p>
@@ -328,14 +378,14 @@ export default function Home() {
       </section>
 
       {/* O QUE O CLIENTE OBTÉM */}
-      <section id="processo" className="section paper">
-        <div className="shell gains">
-          <div className="head gains__head">
+      <section id="processo" className="section">
+        <div className="shell">
+          <div className="head head--center">
             <p className="kicker">{copy.gains.kicker}</p>
             <Title text={copy.gains.title} />
             <p className="lead">{copy.gains.text}</p>
           </div>
-          <ol className="gains__list">
+          <ol className="gains">
             {copy.gains.items.map((item, i) => (
               <li key={i} data-reveal="">
                 <span>0{i + 1}</span>

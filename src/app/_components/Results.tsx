@@ -84,10 +84,8 @@ const ICONS = { "Google Ads": GoogleIcon, "Meta Ads": MetaIcon, WhatsApp: WhatsA
 /** Lista editorial: número grande que conta, dados do anúncio e o print em um cartão com profundidade. */
 export function Results({
   items = RESULTS,
-  disclaimer = "Resultados de clientes reais. Os números variam de acordo com o negócio, a oferta e o investimento.",
 }: {
   items?: readonly (typeof RESULTS)[number][];
-  disclaimer?: string;
 }) {
   return (
     <>
@@ -96,7 +94,7 @@ export function Results({
           const Icon = ICONS[item.platform];
           const { value, decimals, suffix } = item.count;
           return (
-            <li key={item.image.src} className="result">
+            <li key={item.image.src} className="result" data-tilt="">
               <div data-reveal="">
                 <p className="result__source">
                   <Icon size={16} />
@@ -128,13 +126,11 @@ export function Results({
                     sizes="(max-width: 860px) 90vw, 600px"
                   />
                 </div>
-                <figcaption>{item.proofLabel}</figcaption>
               </figure>
             </li>
           );
         })}
       </ul>
-      <p className="results__note">{disclaimer}</p>
     </>
   );
 }

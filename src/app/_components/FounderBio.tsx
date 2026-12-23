@@ -18,7 +18,7 @@ type Props = {
 /** Seção "quem está por trás": foto, nome e um resumo da trajetória. */
 export function FounderBio({ id, kicker, title, role, paragraphs, highlights, imageAlt, cta }: Props) {
   return (
-    <section id={id} className="section">
+    <section id={id} className="section paper">
       <div className="shell founder">
         <figure className="founder__photo" data-reveal="zoom">
           <Image src="/pedro-espindola.jpg" alt={imageAlt} width={720} height={900} sizes="(max-width: 860px) 80vw, 420px" />

@@ -63,7 +63,8 @@ export function Effects() {
             const waiting = el.dataset.state === "wait";
             el.removeAttribute("data-state");
             // na primeira resposta já está visível: fica como veio do servidor
-            if (el.dataset.count === undefined || (first && !waiting)) continue;
+            const now = first && el.dataset.countNow !== undefined;
+            if (el.dataset.count === undefined || (first && !waiting && !now)) continue;
             const target = Number(el.dataset.count);
             let start = 0;
             const step = (t: number) => {
@@ -115,7 +116,9 @@ export function Effects() {
         const r = rects[i];
         const words = el.dataset.progress === "words";
         const p = words ? (vh * 0.86 - r.top) / (r.height + vh * 0.2) : (vh * 0.66 - r.top) / r.height;
-        const value = Math.max(0, Math.min(1, p)).toFixed(3);
+        // o palco começa inclinado e endireita nos primeiros pixels de rolagem
+        const q = el.dataset.progress === "stage" ? scrollY / (vh * 0.5) : p;
+        const value = Math.max(0, Math.min(1, q)).toFixed(3);
         if (el.style.getPropertyValue("--p") !== value) el.style.setProperty("--p", value);
       });
       document.querySelector(".site-header")?.toggleAttribute("data-solid", scrollY > 24);
@@ -151,5 +154,61 @@ export function Effects() {
     };
   }, []);
 
-  return <div className="progress" aria-hidden="true" />;
+  // computador: botão que puxa para o mouse, cartão que inclina com um brilho e um anel no cursor
+  useEffect(() => {
+    if (!matchMedia("(pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ring = document.querySelector<HTMLElement>(".cursor")!;
+    let magnet: HTMLElement | null = null;
+    let card: HTMLElement | null = null;
+    let event: PointerEvent | null = null;
+    let frame = 0;
+    const reset = (el: HTMLElement | null) => {
+      el?.style.removeProperty("translate");
+      el?.style.removeProperty("--rx");
+      el?.style.removeProperty("--ry");
+    };
+    const paint = () => {
+      frame = 0;
+      const e = event!;
+      const target = e.target as HTMLElement;
+      const nextMagnet = target.closest<HTMLElement>(".btn");
+      const nextCard = target.closest<HTMLElement>("[data-tilt]");
+      if (nextMagnet !== magnet) reset(magnet);
+      if (nextCard !== card) reset(card);
+      magnet = nextMagnet;
+      card = nextCard;
+      ring.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+      ring.toggleAttribute("data-over", !!target.closest("a, button, summary"));
+      ring.dataset.on = "";
+      if (magnet) {
+        const b = magnet.getBoundingClientRect();
+        magnet.style.translate = `${(e.clientX - b.left - b.width / 2) * 0.12}px ${(e.clientY - b.top - b.height / 2) * 0.2}px`;
+      }
+      if (card) {
+        const b = card.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width;
+        const y = (e.clientY - b.top) / b.height;
+        card.style.setProperty("--mx", `${x * 100}%`);
+        card.style.setProperty("--my", `${y * 100}%`);
+        card.style.setProperty("--ry", `${(x - 0.5) * 4}deg`);
+        card.style.setProperty("--rx", `${(0.5 - y) * 4}deg`);
+      }
+    };
+    const move = (e: PointerEvent) => {
+      event = e;
+      frame ||= requestAnimationFrame(paint);
+    };
+    addEventListener("pointermove", move, { passive: true });
+    return () => {
+      removeEventListener("pointermove", move);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <>
+      <div className="progress" aria-hidden="true" />
+      <div className="cursor" aria-hidden="true" />
+    </>
+  );
 }

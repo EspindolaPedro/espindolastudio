@@ -52,7 +52,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 640px;
-  background: radial-gradient(60% 60% at 50% 0, rgba(128, 18, 218, 0.3), transparent 70%);
+  background: radial-gradient(60% 60% at 50% 0, rgba(128, 18, 218, 0.14), transparent 70%);
   pointer-events: none;
 }
 
@@ -571,8 +571,8 @@
 
 /* Verde neon: WhatsApp */
 .bio .bio-wa {
-  background: linear-gradient(135deg, #2bff88, #14d861);
-  color: #04210f;
+  background: #15803d;
+  color: #fff;
   box-shadow:
     0 0 0 1px rgba(150, 255, 195, 0.7) inset,
     0 0 14px rgba(43, 255, 136, 0.7),
@@ -583,7 +583,7 @@
 
 .bio .bio-wa:hover,
 .bio .bio-wa:focus-visible {
-  background: linear-gradient(135deg, #3dff94, #19e46a);
+  background: #166f37;
 }
 
 .bio .bio-wa .wa-btn__icon {

@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { Faq } from "../_components/Faq";
+import { HeroBackdrop } from "../_components/HeroBackdrop";
 import { FinalCta } from "../_components/FinalCta";
 import { FounderBio } from "../_components/FounderBio";
 import { PinRow } from "../_components/PinRow";
@@ -214,6 +215,7 @@ export default function LojaVirtualPage() {
 
       {/* HERO */}
       <section className="lv-hero" id="conteudo">
+        <HeroBackdrop tone="rose" />
         <div className="shell">
           <p className="kicker">Loja virtual</p>
           <h1 className="lv-hero__title">
@@ -249,7 +251,7 @@ export default function LojaVirtualPage() {
               </span>
               <p>
                 <strong>Novo pedido</strong>
-                <small>Pix aprovado · R$ 189,90 · exemplo</small>
+                <small>Pix aprovado · R$ 189,90</small>
               </p>
             </div>
             <div className="lv-badge lv-badge--right" aria-hidden="true">
@@ -266,7 +268,7 @@ export default function LojaVirtualPage() {
       </section>
 
       {/* BENEFÍCIOS + CHECKOUT */}
-      <section id="beneficios" className="section">
+      <section id="beneficios" className="section paper">
         <div className="shell lv-benefits">
           <div className="lv-benefits__main">
             <div className="head">
@@ -330,7 +332,6 @@ export default function LojaVirtualPage() {
                 <BadgeCheck size={22} /> Pagamento aprovado
               </p>
             </div>
-            <figcaption>Simulação de um pedido, com valores de exemplo.</figcaption>
           </figure>
         </div>
       </section>
@@ -362,7 +363,7 @@ export default function LojaVirtualPage() {
                 </div>
               ))}
             </div>
-            <div className="lv-versus__own" data-reveal="zoom">
+            <div className="lv-versus__own" data-tilt="" data-reveal="zoom">
               <h3>
                 Com loja própria, tudo trabalhando <em>a seu favor.</em>
               </h3>
@@ -545,7 +546,7 @@ export default function LojaVirtualPage() {
               );
             })}
           </div>
-          <p className="lv-footnote">Valores das plataformas consultados em dezembro de 2026 e que podem mudar.</p>
+          <p className="lv-footnote">Valores das plataformas em dezembro de 2026.</p>
         </div>
       </section>
 
@@ -555,7 +556,6 @@ export default function LojaVirtualPage() {
           <div className="head">
             <p className="kicker">Resultados</p>
             <Title text="*Loja estruturada + tráfego pago* _= vendas._" />
-            <p className="lead">Resultados reais de e-commerces de clientes com anúncios gerenciados por nós.</p>
           </div>
           <Results items={RESULTS.slice(0, 2)} />
         </div>
@@ -608,8 +608,7 @@ export default function LojaVirtualPage() {
               </div>
             ))}
             <p className="lv-sim__note">
-              Mesma verba, mesmo público, mesmos produtos. Só a estrutura da loja dobrou o faturamento. Exemplo
-              ilustrativo.
+              Com a mesma verba e o mesmo público, dobrar a conversão dobra o faturamento.
             </p>
           </div>
         </div>
@@ -643,7 +642,6 @@ export default function LojaVirtualPage() {
           "Lojas em WooCommerce, Shopify e Nuvemshop",
           "Formado em Análise e Desenvolvimento de Sistemas",
           "Gestor de tráfego para e-commerce",
-          "Campo Grande, MS",
         ]}
         imageAlt="Pedro Espindola, desenvolvedor de lojas virtuais e fundador da Espindola Studio"
         cta={{ href: FORM_PATH, label: "Quero minha loja virtual" }}

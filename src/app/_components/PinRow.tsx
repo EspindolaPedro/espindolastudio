@@ -48,7 +48,9 @@ export function PinRow({
     const paint = () => {
       frame = 0;
       const x = Math.round(Math.max(0, Math.min(distance, scrollY - top)) * 2) / 2;
-      if (x !== last) row.style.transform = `translate3d(${-(last = x)}px,0,0)`;
+      if (x === last) return;
+      row.style.transform = `translate3d(${-(last = x)}px,0,0)`;
+      if (innerWidth > 900) row.style.setProperty("--pan", (distance ? x / distance : 0).toFixed(3));
     };
     const schedule = () => {
       frame ||= requestAnimationFrame(paint);

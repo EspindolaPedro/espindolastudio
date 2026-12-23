@@ -12,8 +12,8 @@
   height: var(--rf-vh, 100dvh);
   overflow: hidden;
   background:
-    radial-gradient(900px 500px at 85% -10%, rgba(128, 18, 218, 0.1), transparent 70%),
-    radial-gradient(700px 400px at -10% 110%, rgba(128, 18, 218, 0.07), transparent 70%),
+    radial-gradient(900px 500px at 85% -10%, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(700px 400px at -10% 110%, rgba(128, 18, 218, 0.06), transparent 70%),
     var(--background);
 }
 

@@ -15,9 +15,9 @@ const pt = {
   headerCta: "Solicitar projeto",
   languageLabel: "Selecionar idioma",
   hero: {
-    kicker: "Tecnologia e tráfego pago · Campo Grande, MS",
+    kicker: "Tecnologia e tráfego pago",
     title: "*Sites e anúncios* para sua empresa _vender mais._",
-    lead: "Te ajudo na sua operação com desenvolvimento de sites, automação, sistemas e tráfego pago para negócios que precisam de uma base mais eficiente e profissional.",
+    lead: "Sites, sistemas, automação e tráfego pago para o seu negócio vender com mais eficiência.",
     cta: "Solicitar um projeto",
     secondary: "Ver projetos",
     chipA: "retorno em anúncios de um cliente",
@@ -35,13 +35,13 @@ const pt = {
     "Integrações e APIs",
   ],
   projects: {
-    kicker: "Projetos reais",
+    kicker: "Projetos",
     title: "Você não precisa *imaginar* _o resultado._",
     hintPin: "Continue rolando",
     hintSwipe: "Arraste para o lado",
     open: "Abrir o site",
     live: [
-      "Trancista. Clima de cinema, fotos reais e agendamento no WhatsApp.",
+      "Trancista. Clima de cinema e agendamento no WhatsApp.",
       "Academia. Tipografia pesada e horários que o aluno entende na hora.",
       "Energia solar. Simulador de economia e fotos das obras.",
     ],
@@ -59,10 +59,7 @@ const pt = {
   results: {
     kicker: "Resultados",
     title: "Anúncios com *resultado* _medido._",
-    text: "Números de campanhas de clientes, com o print de onde cada um saiu.",
     cta: "Conhecer a gestão de tráfego",
-    disclaimer:
-      "Resultados de clientes reais. Os números variam de acordo com o negócio, a oferta e o investimento.",
     items: null as Translation[] | null,
   },
   chats: {
@@ -185,7 +182,6 @@ const pt = {
       "Desenvolvedor desde 2024",
       "Formado em Análise e Desenvolvimento de Sistemas",
       "Sistemas, sites e automações",
-      "Campo Grande, MS",
     ],
     imageAlt: "Pedro Espindola, desenvolvedor e fundador da Espindola Studio",
   },
@@ -194,7 +190,7 @@ const pt = {
     title: "Se a operação precisa de mais clareza, _o próximo passo é conversar._",
     text: "O ponto de partida é entender o contexto, os gargalos e o que precisa ser conectado para o negócio operar melhor.",
     button: "Chamar no WhatsApp",
-    notes: ["Sites, automações, IA e tráfego pago", "Campo Grande, MS"],
+    notes: ["Sites, automações, IA e tráfego pago"],
   },
   footer: {
     text: "Estrutura digital para negócios que precisam vender com mais clareza, conectar processos e operar com menos fricção.",
@@ -220,9 +216,9 @@ const en: typeof pt = {
   headerCta: "Request project",
   languageLabel: "Select language",
   hero: {
-    kicker: "Technology and paid traffic · Campo Grande, Brazil",
+    kicker: "Technology and paid traffic",
     title: "*Websites and ads* that help your company _sell more._",
-    lead: "I help your operation with website development, automation, systems and paid traffic for businesses that need a more efficient and professional foundation.",
+    lead: "Websites, systems, automation and paid ads so your business sells more efficiently.",
     cta: "Request a project",
     secondary: "See projects",
     chipA: "return on a client's ad spend",
@@ -240,15 +236,15 @@ const en: typeof pt = {
     "Integrations and APIs",
   ],
   projects: {
-    kicker: "Real projects",
+    kicker: "Projects",
     title: "You do not have to *imagine* _the outcome._",
     hintPin: "Keep scrolling",
     hintSwipe: "Swipe sideways",
     open: "Open website",
     live: [
-      "Hair braiding studio. Cinematic mood, real photos and WhatsApp booking.",
+      "Hair braiding studio. Cinematic mood and WhatsApp booking.",
       "Gym. Heavy typography and class times that are clear at a glance.",
-      "Solar energy. Savings simulator and photos of real installations.",
+      "Solar energy. Savings simulator and photos of installations.",
     ],
     storeAlt: "Online store",
     stores: [
@@ -264,9 +260,7 @@ const en: typeof pt = {
   results: {
     kicker: "Results",
     title: "Ads with *measured* _results._",
-    text: "Numbers from client campaigns, each with the screenshot it came from (in Portuguese).",
     cta: "See paid traffic management (PT)",
-    disclaimer: "Real client results. Numbers vary with the business, the offer and the budget.",
     items: [
       {
         segment: "Custom shirts e-commerce",
@@ -429,7 +423,6 @@ const en: typeof pt = {
       "Developer since 2024",
       "Degree in Systems Analysis and Development",
       "Systems, websites and automations",
-      "Campo Grande, Brazil",
     ],
     imageAlt: "Pedro Espindola, developer and founder of Espindola Studio",
   },
@@ -438,7 +431,7 @@ const en: typeof pt = {
     title: "If the operation needs more clarity, _the next step is to talk._",
     text: "The starting point is understanding the context, bottlenecks and what needs to be connected so the business can operate better.",
     button: "Chat on WhatsApp",
-    notes: ["Websites, automations, AI and paid traffic", "Campo Grande, Brazil"],
+    notes: ["Websites, automations, AI and paid traffic"],
   },
   footer: {
     text: "Digital structure for businesses that need to sell with more clarity, connect processes and operate with less friction.",

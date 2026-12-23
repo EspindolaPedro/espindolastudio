@@ -13,7 +13,7 @@ type Props = {
 /** Perguntas frequentes em acordeão nativo (details/summary): funciona sem JavaScript e o Google lê todo o texto. */
 export function Faq({ id = "perguntas", kicker = "Perguntas frequentes", title, items }: Props) {
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-t`}>
+    <section id={id} className="section paper" aria-labelledby={`${id}-t`}>
       <div className="shell faq">
         <div className="head faq__head">
           <p className="kicker">{kicker}</p>

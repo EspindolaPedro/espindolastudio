@@ -58,7 +58,7 @@ export function Testimonials({
   const step = (d: number) => setOpen((i) => ((i ?? 0) + d + items.length) % items.length);
 
   return (
-    <section id="depoimentos" className="section chats">
+    <section id="depoimentos" className="section chats paper">
       <div className="shell head head--center">
         <p className="kicker">{kicker}</p>
         <Title text={title} className="title--md" />

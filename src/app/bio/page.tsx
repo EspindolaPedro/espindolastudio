@@ -49,7 +49,7 @@ export default function BioPage() {
             </span>
             <span className="bio-author__text">
               <strong>Pedro Espindola</strong>
-              <span>Campo Grande, MS</span>
+              <span>Tecnologia e tráfego pago</span>
             </span>
           </div>
 

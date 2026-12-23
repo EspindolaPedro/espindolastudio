@@ -111,3 +111,23 @@
 .pp__footer a:hover {
   color: var(--accent-ink);
 }
+
+.pp {
+  --background: #eeebe5;
+  --surface: #f7f5f0;
+  --surface-soft: #e6e2da;
+  --border: rgba(24, 24, 27, 0.11);
+  --border-strong: rgba(24, 24, 27, 0.18);
+  --text: #18181b;
+  --text-soft: #3b3935;
+  --muted: #5f5b54;
+  --accent-ink: #6a0fb5;
+  --accent-soft: rgba(128, 18, 218, 0.1);
+  min-height: 100svh;
+  background: var(--background) var(--grain);
+  color: var(--text);
+}
+
+.pp .pp__header {
+  background: #18181a;
+}

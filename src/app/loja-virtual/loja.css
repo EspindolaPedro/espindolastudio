@@ -7,16 +7,6 @@
   text-align: center;
 }
 
-.lv-hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background:
-    radial-gradient(70% 42% at 50% 82%, rgba(128, 18, 218, 0.55), transparent 70%),
-    radial-gradient(40% 24% at 85% 4%, rgba(163, 92, 240, 0.22), transparent 70%);
-}
-
 .lv-hero__title {
   /* em, não ch: a largura não pode mudar quando a fonte carrega */
   max-width: 9em;
@@ -129,8 +119,10 @@
 
 @media (min-width: 960px) {
   .lv-hero__title {
-    font-size: clamp(3.6rem, min(6.4vw, 11vh), 6rem);
-    max-width: 10.4em;
+    font-size: clamp(3.2rem, min(4.7vw, 9.4vh), 4.8rem);
+    max-width: 17em;
+    line-height: 1.04;
+    text-wrap: balance;
   }
 }
 
@@ -434,6 +426,25 @@ html[data-fx="baixo"] .lv-checkout * {
   margin-top: 3px;
 }
 
+/* problemas em vermelho, vantagens em verde */
+.lv-versus__others li svg,
+.lv-versus__own li svg {
+  box-sizing: content-box;
+  margin-top: 0;
+  padding: 4px;
+  border-radius: 50%;
+}
+
+.lv-versus__others li svg {
+  color: #ff5a5f;
+  background: rgba(255, 90, 95, 0.16);
+}
+
+.lv-versus__own li svg {
+  color: #062b17;
+  background: #5ee79a;
+}
+
 .lv-versus__others {
   display: grid;
   gap: 32px;
@@ -449,7 +460,7 @@ html[data-fx="baixo"] .lv-checkout * {
 .lv-versus__own {
   padding: clamp(28px, 4vw, 48px);
   border-radius: var(--radius-lg);
-  background: linear-gradient(155deg, #8012da, #3b0968 75%);
+  background: radial-gradient(60% 40% at 100% 0, rgba(128, 18, 218, 0.3), transparent 70%), #222226;
   box-shadow: 0 50px 80px -44px var(--accent);
 }
 
@@ -594,8 +605,7 @@ html[data-fx="baixo"] .lv-checkout * {
   margin-top: 48px;
   padding: clamp(24px, 4vw, 52px);
   border-radius: var(--radius-lg);
-  background: #15121c;
-  color: var(--text);
+  background: #222226;
 }
 
 @media (min-width: 880px) {
@@ -700,7 +710,7 @@ html[data-fx="baixo"] .lv-checkout * {
 
 .lv-platforms article.is-featured {
   padding-block: 44px;
-  background: linear-gradient(165deg, #6c10bb, #32095a);
+  background: radial-gradient(60% 40% at 100% 0, rgba(128, 18, 218, 0.3), transparent 70%), #222226;
   color: #fff;
 }
 

@@ -7,24 +7,26 @@
    ========================================================================== */
 
 :root {
-  --background: #0b0b0d;
-  --surface: #131218;
-  --surface-soft: #1b1922;
-  --surface-line: #292632;
-  --border: rgba(214, 200, 255, 0.09);
-  --border-strong: rgba(214, 200, 255, 0.18);
-  --text: #f4f2f8;
-  --text-soft: #d3cede;
-  --muted: #a19bb0;
+  --grain: url("/grain.png");
+  --background: #18181a;
+  --surface: #1f1f23;
+  --surface-soft: #27272c;
+  --surface-line: #36363c;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --text: #f4f2ee;
+  --text-soft: #d6d3cd;
+  --muted: #a8a49d;
+  --title-soft: #918d86;
   --accent: #8012da;
   --accent-hover: #9a2cf2;
   --accent-light: #a35cf0;
   --accent-ink: #c9a3f2;
   --accent-soft: rgba(128, 18, 218, 0.18);
-  --dark: #f4f2f8;
-  --paper: #efecf5;
-  --paper-ink: #141119;
-  --paper-mute: #57516a;
+  --dark: #f4f2ee;
+  --paper: #eeebe5;
+  --paper-ink: #18181b;
+  --paper-mute: #5c5851;
   --radius-lg: 32px;
   --radius-md: 22px;
   --radius-sm: 14px;
@@ -144,7 +146,7 @@ h3 em,
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.032em;
-  color: #8d879d;
+  color: var(--title-soft);
 }
 
 .title b {
@@ -189,10 +191,11 @@ h3 em,
 }
 
 .head {
-  max-width: 800px;
+  max-width: 1040px;
 }
 
 .head .lead {
+  max-width: 60ch;
   margin-top: 20px;
 }
 
@@ -215,28 +218,48 @@ h3 em,
 }
 
 /* seção clara pontual, para dar ritmo */
+/* seções claras: pedra quente com granulação; tudo dentro herda os tons claros */
 .paper {
+  --background: #eeebe5;
+  --surface: #f7f5f0;
+  --surface-soft: #fbfaf7;
+  --surface-line: #dbd6cc;
+  --border: rgba(24, 24, 27, 0.11);
+  --border-strong: rgba(24, 24, 27, 0.18);
+  --text: #18181b;
+  --text-soft: #3b3935;
+  --muted: #5f5b54;
+  --title-soft: #7c776e;
+  --accent-ink: #6a0fb5;
+  --accent-soft: rgba(128, 18, 218, 0.1);
+  --shadow-card: 0 30px 60px -44px rgba(40, 34, 24, 0.5);
+  --shadow-float: 0 24px 50px -28px rgba(40, 34, 24, 0.55);
+  z-index: 1;
   margin: 0 8px;
   border-radius: clamp(28px, 4vw, 52px);
-  background: var(--paper);
-  color: var(--paper-ink);
+  background-color: var(--paper);
+  background-image: var(--grain);
+  color: var(--text);
+  box-shadow: 0 -30px 60px -40px rgba(0, 0, 0, 0.6);
 }
 
-.paper .title {
-  color: #8a849a;
+.paper + .paper {
+  margin-top: -56px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: none;
 }
 
-.paper .title b {
-  color: var(--paper-ink);
+.title em,
+.kicker + h1 em,
+h1 em,
+h2 em,
+h3 em {
+  color: var(--text);
 }
 
-.paper .title em,
-.paper .kicker {
-  color: var(--accent);
-}
-
-.paper .lead {
-  color: var(--paper-mute);
+.kicker {
+  color: var(--muted);
 }
 
 /* ---------- Botões ---------- */
@@ -322,16 +345,17 @@ h3 em,
 }
 
 .btn--whats {
-  --btn-bg: #25d366;
-  --btn-fg: #04230f;
-  --orb-bg: #04230f;
-  --orb-fg: #25d366;
+  /* verde escuro o bastante para o branco passar no contraste AA */
+  --btn-bg: #15803d;
+  --btn-fg: #fff;
+  --orb-bg: rgba(255, 255, 255, 0.2);
+  --orb-fg: #fff;
   --btn-shadow: rgba(37, 211, 102, 0.6);
 }
 
 @media (hover: hover) {
   .btn--whats:hover {
-    --btn-bg: #1ebe5a;
+    --btn-bg: #166f37;
   }
 }
 
@@ -800,7 +824,7 @@ h3 em,
   height: 0.62em;
   overflow: hidden;
   color: transparent;
-  background: linear-gradient(180deg, rgba(163, 92, 240, 0.34), transparent 82%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), transparent 82%);
   -webkit-background-clip: text;
   background-clip: text;
   font: 800 clamp(64px, 17.4vw, 250px) / 0.9 var(--font-display);
@@ -839,8 +863,8 @@ h3 em,
   min-width: 56px;
   height: 56px;
   border-radius: 999px;
-  background: #25d366;
-  color: #04230f;
+  background: #15803d;
+  color: #fff;
   font-weight: 700;
   box-shadow: 0 16px 30px -12px rgba(37, 211, 102, 0.7);
   transition: transform 0.25s var(--ease), background-color 0.25s ease;
@@ -848,7 +872,54 @@ h3 em,
 
 .whatsapp-float:hover {
   transform: translateY(-3px);
-  background: #1ebe5a;
+  background: #166f37;
+}
+
+/* onda que sai do botão a cada 2,5 s */
+.whatsapp-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid #25d366;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: wa-pulse 2.5s ease-out infinite;
+}
+
+@keyframes wa-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes wa-pulse-wide {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14, 1.45);
+  }
+}
+
+@media (min-width: 900px) {
+  .whatsapp-float::before {
+    animation-name: wa-pulse-wide;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float::before {
+    display: none;
+  }
 }
 
 .whatsapp-float span {
@@ -944,4 +1015,121 @@ html[data-fx="baixo"] .ring::before {
     backdrop-filter: none;
     background: rgba(19, 18, 24, 0.95);
   }
+}
+
+/* ---------- Efeitos ---------- */
+
+/* título do hero sobe de dentro de uma máscara */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .hero__title,
+  .lv-hero__title,
+  .tp-hero__title {
+    animation: title-wipe 1.15s var(--ease) 0.05s backwards;
+  }
+}
+
+@keyframes title-wipe {
+  from {
+    clip-path: inset(0 -5% 100% -5%);
+    transform: translateY(44px);
+  }
+  to {
+    clip-path: inset(-10% -5% -20% -5%);
+  }
+}
+
+/* cartões com brilho e inclinação seguindo o mouse */
+@media (hover: hover) and (pointer: fine) {
+  [data-tilt] {
+    position: relative;
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease-out, opacity 0.8s var(--ease), translate 0.9s var(--ease), scale 0.9s var(--ease);
+  }
+
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.13), rgba(128, 18, 218, 0.07) 40%, transparent 65%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  [data-tilt]:hover::after {
+    opacity: 1;
+  }
+
+  .btn {
+    transition: translate 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.25s ease;
+  }
+}
+
+.cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 400;
+    display: block;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.12s linear, opacity 0.3s ease;
+  }
+
+  .cursor[data-on] {
+    opacity: 1;
+  }
+
+  .cursor::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    mix-blend-mode: difference;
+    transition: scale 0.25s var(--ease);
+  }
+
+  .cursor[data-over]::before {
+    scale: 1.6;
+  }
+}
+
+/* imagem que se abre de baixo para cima */
+[data-reveal="mask"] img {
+  transition: clip-path 1.1s var(--ease), scale 1.4s var(--ease);
+  clip-path: inset(0 0 0 0);
+}
+
+[data-reveal="mask"][data-state="wait"] {
+  opacity: 1;
+  translate: none;
+  scale: 1;
+}
+
+[data-reveal="mask"][data-state="wait"] img {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.18;
+}
+
+/* cartão grafite dentro de seção clara: volta para os tons claros de texto */
+.paper :is(.lv-dev, .lv-platforms article.is-featured, .invest article.is-featured, .bento__card:nth-child(even), .tp-benefits li:first-child) {
+  --text: #f4f2ee;
+  --text-soft: #d6d3cd;
+  --muted: #a8a49d;
+  --paper-mute: #c9c5be;
+  --accent-ink: #c9a3f2;
+  --border-strong: rgba(255, 255, 255, 0.17);
+  color: var(--text);
 }

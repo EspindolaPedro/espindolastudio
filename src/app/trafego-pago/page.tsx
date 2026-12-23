@@ -1,5 +1,5 @@
+import Image from "next/image";
 import {
-  ArrowRight,
   ChartLine,
   Check,
   FileText,
@@ -10,6 +10,7 @@ import {
   Users,
 } from "lucide-react";
 import { Faq } from "../_components/Faq";
+import { HeroBackdrop } from "../_components/HeroBackdrop";
 import { FinalCta } from "../_components/FinalCta";
 import { FounderBio } from "../_components/FounderBio";
 import { Results } from "../_components/Results";
@@ -96,25 +97,65 @@ const awarenessFit = [
   "Você topa investir de forma constante, não só uma semana",
 ];
 
-/* Os dois pares abaixo são os mesmos números dos prints na seção de resultados. */
-const CHARTS = [
+const CAMPAIGNS = [
   {
-    source: "Meta Ads · E-commerce de temperos",
+    platform: "Meta Ads",
+    segment: "E-commerce de temperos",
     Icon: MetaIcon,
-    spent: "R$ 2.674",
-    sales: "R$ 8.530",
-    ratio: 2674 / 8530,
+    spent: { value: 2674, prefix: "R$ ", suffix: "", decimals: 0 },
+    sales: { value: 8530, prefix: "R$ ", suffix: "", decimals: 0 },
     back: { value: 3.19, decimals: 2 },
   },
   {
-    source: "Google Ads · Camisas personalizadas",
+    platform: "Google Ads",
+    segment: "Camisas personalizadas",
     Icon: GoogleIcon,
-    spent: "€ 3,04 mil",
-    sales: "€ 15,1 mil",
-    ratio: 3.04 / 15.1,
+    spent: { value: 3.04, prefix: "€ ", suffix: " mil", decimals: 2 },
+    sales: { value: 15.1, prefix: "€ ", suffix: " mil", decimals: 1 },
     back: { value: 5, decimals: 0 },
   },
 ];
+
+const PRINTS = [
+  { src: "/resultados/meta-ads-compras.png", width: 1120, height: 188, alt: "Painel do Meta Ads com investimento, compras e vendas" },
+  { src: "/resultados/google-ads-resumo.jpg", width: 1080, height: 160, alt: "Resumo do Google Ads com custo, conversões e valor de conversão" },
+  { src: "/resultados/meta-ads-ticket-baixo.png", width: 707, height: 167, alt: "Gerenciador de Anúncios com vendas de um infoproduto" },
+];
+
+type Amount = (typeof CAMPAIGNS)[number]["spent"];
+
+/** Número que sobe na entrada da página; sem JavaScript já vem pronto. */
+function Money({ value, prefix, suffix, decimals }: Amount) {
+  const text = value.toLocaleString("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  return (
+    <b data-count={value} data-count-now="" data-decimals={decimals} data-prefix={prefix} data-suffix={suffix}>
+      {prefix}
+      {text}
+      {suffix}
+    </b>
+  );
+}
+
+/** Do investido ao vendido: a altura de cada ponta é proporcional ao valor. */
+function Slope({ id, ratio }: { id: string; ratio: number }) {
+  const from = 180 - 156 * ratio;
+  const line = `M8 ${from} L392 24`;
+  return (
+    <svg className="cmd__chart" viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.14" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {[24, 76, 128, 180].map((y) => (
+        <line key={y} x1="0" x2="400" y1={y} y2={y} className="cmd__rule" />
+      ))}
+      <path className="cmd__area" d={`${line} L392 180 L8 180 Z`} fill={`url(#${id}-fill)`} />
+      <path className="cmd__line" d={line} pathLength={1} />
+    </svg>
+  );
+}
 
 export default function TrafegoPagoPage() {
   return (
@@ -134,70 +175,86 @@ export default function TrafegoPagoPage() {
         cta={{ label: "Quero vender mais", href: "/formulario" }}
       />
 
-      {/* HERO */}
+      {/* HERO: título largo em cima, painel das campanhas embaixo */}
       <section className="tp-hero" id="conteudo">
-        <div className="shell tp-hero__grid">
-          <div>
-            <p className="kicker">Tráfego pago · Meta &amp; Google</p>
-            <h1 className="tp-hero__title">
-              Venda o dobro em 30 dias usando apenas <em>anúncios online.</em>
-            </h1>
-            <p className="lead">
-              Estratégia, campanhas e análise diária para sua empresa atrair clientes lucrativos todos os dias, sem
-              depender de indicação ou sorte.
-            </p>
-            <div className="tp-hero__actions">
-              <Btn href="/formulario" ring>
-                Entrar em contato
-              </Btn>
-              <Btn href="#beneficios" variant="ghost">
-                Como funciona
-              </Btn>
-            </div>
+        <HeroBackdrop tone="cool" />
+        <div className="shell tp-hero__copy">
+          <p className="kicker">Tráfego pago · Meta &amp; Google</p>
+          <h1 className="tp-hero__title">
+            <span>Venda o dobro</span> <span>em 30 dias</span> <span>usando apenas</span> <em>anúncios online.</em>
+          </h1>
+          <p className="lead">
+            Estratégia, campanhas e análise diária para sua empresa atrair clientes lucrativos todos os dias, sem
+            depender de indicação ou sorte.
+          </p>
+          <div className="tp-hero__actions">
+            <Btn href="/formulario" ring>
+              Entrar em contato
+            </Btn>
+            <Btn href="#beneficios" variant="ghost">
+              Como funciona
+            </Btn>
           </div>
+        </div>
 
-          {/* painel com dados reais de duas campanhas */}
-          <div className="board" data-watch="">
-            <div className="board__top">
-              <span>
-                <TrendingUp size={18} aria-hidden="true" /> Investido x vendido
-              </span>
-              <small>clientes reais</small>
+        <div className="shell">
+          <div className="cmd">
+            <div className="cmd__prints">
+              {PRINTS.map((print) => (
+                <Image key={print.src} {...print} alt={print.alt} sizes="(max-width: 800px) 90vw, 420px" />
+              ))}
             </div>
-            {CHARTS.map(({ source, Icon, spent, sales, ratio, back }) => (
-              <div key={source} className="board__case">
-                <p className="board__source">
-                  <Icon size={16} /> {source}
-                </p>
-                <div className="board__bar">
-                  <span style={{ width: `${ratio * 100}%` }} />
-                  <p>
-                    Investido <b>{spent}</b>
-                  </p>
-                </div>
-                <div className="board__bar board__bar--sales">
-                  <span />
-                  <p>
-                    Em vendas <b>{sales}</b>
-                  </p>
-                </div>
-                <p className="board__back">
-                  <strong data-count={back.value} data-decimals={back.decimals} data-suffix="x">
-                    {back.value.toLocaleString("pt-BR")}x
-                  </strong>
-                  o valor investido
-                </p>
+            <div className="cmd__panel">
+              <div className="cmd__bar">
+                <span>
+                  <TrendingUp size={18} aria-hidden="true" /> Painel de campanhas
+                </span>
+                <span className="cmd__seals">
+                  <i>
+                    <MetaIcon size={15} /> Meta Ads
+                  </i>
+                  <i>
+                    <GoogleIcon size={15} /> Google Ads
+                  </i>
+                </span>
               </div>
-            ))}
-            <a href="#resultados" className="link">
-              Ver os prints <ArrowRight size={16} aria-hidden="true" />
-            </a>
+              <div className="cmd__grid">
+                {CAMPAIGNS.map(({ platform, segment, Icon, spent, sales, back }, i) => (
+                  <article key={segment}>
+                    <p className="cmd__source">
+                      <Icon size={16} /> {platform} · {segment}
+                    </p>
+                    <p className="cmd__back">
+                      <strong data-count={back.value} data-count-now="" data-decimals={back.decimals} data-suffix="x">
+                        {back.value.toLocaleString("pt-BR")}x
+                      </strong>
+                      o valor investido
+                    </p>
+                    <Slope id={`slope-${i}`} ratio={spent.value / sales.value} />
+                    <dl>
+                      <div>
+                        <dt>Investido</dt>
+                        <dd>
+                          <Money {...spent} />
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Em vendas</dt>
+                        <dd>
+                          <Money {...sales} />
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* BENEFÍCIOS */}
-      <section id="beneficios" className="section">
+      <section id="beneficios" className="section paper">
         <div className="shell">
           <div className="head">
             <p className="kicker">Benefícios</p>
@@ -209,7 +266,7 @@ export default function TrafegoPagoPage() {
           </div>
           <ul className="tp-benefits">
             {benefits.map((item, i) => (
-              <li key={item.title} data-reveal="" style={delay(i % 3)}>
+              <li key={item.title} data-tilt="" data-reveal="" style={delay(i % 3)}>
                 <span aria-hidden="true">
                   <item.icon size={24} strokeWidth={1.75} />
                 </span>
@@ -222,7 +279,7 @@ export default function TrafegoPagoPage() {
       </section>
 
       {/* COMO FUNCIONA */}
-      <section id="como-funciona" className="section paper">
+      <section id="como-funciona" className="section">
         <div className="shell">
           <div className="head head--center">
             <p className="kicker">Como funciona</p>
@@ -245,7 +302,7 @@ export default function TrafegoPagoPage() {
       </section>
 
       {/* RECONHECIMENTO DE MARCA */}
-      <section id="marca" className="section">
+      <section id="marca" className="section paper">
         <div className="shell brand">
           <div>
             <p className="kicker">Reconhecimento de marca</p>
@@ -295,7 +352,6 @@ export default function TrafegoPagoPage() {
           <div className="head">
             <p className="kicker">Resultados</p>
             <Title text="*Resultados que nossos* _clientes tiveram._" />
-            <p className="lead">Alguns resultados de nossos clientes, com o print de onde cada número saiu.</p>
           </div>
           <Results />
         </div>
@@ -310,7 +366,7 @@ export default function TrafegoPagoPage() {
             <p className="lead">Transparência desde o início: você sabe exatamente para onde vai cada real.</p>
           </div>
           <div className="invest">
-            <article data-reveal="">
+            <article data-tilt="" data-reveal="">
               <p className="invest__tag">01 · Verba</p>
               <h3>Verba de anúncios</h3>
               <p>
@@ -370,7 +426,6 @@ export default function TrafegoPagoPage() {
           "Gestor de tráfego desde 2024",
           "Formado em Análise e Desenvolvimento de Sistemas",
           "Negócios locais e e-commerce",
-          "Campo Grande, MS",
         ]}
         imageAlt="Pedro Espindola, gestor de tráfego e fundador da Espindola Studio"
         cta={{ href: "/formulario", label: "Entrar em contato" }}
