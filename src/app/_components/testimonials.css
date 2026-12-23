@@ -1,0 +1,154 @@
+.chats {
+  overflow: clip;
+}
+
+.chats__window {
+  margin-top: 48px;
+  overflow: hidden;
+}
+
+.chats__window--marquee {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.chats__track {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  justify-content: center;
+}
+
+.chats__window--marquee .chats__track {
+  animation: marquee-chats 70s linear infinite paused;
+}
+
+.chats__window--marquee[data-seen] .chats__track {
+  animation-play-state: running;
+}
+
+.chats__window--marquee:hover .chats__track,
+.chats__window--marquee:focus-within .chats__track,
+.chats__window--marquee:active .chats__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-chats {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.chats ul {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 0;
+  padding: 24px 13px 40px;
+  list-style: none;
+}
+
+.chats li {
+  flex: none;
+  width: min(330px, 76vw);
+  rotate: -1.6deg;
+}
+
+.chats li:nth-child(even) {
+  rotate: 1.8deg;
+  translate: 0 18px;
+}
+
+.chats li button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 30px;
+  background: linear-gradient(170deg, #25222f, #15141b);
+  box-shadow: inset 0 0 0 1px var(--border-strong), 0 40px 50px -30px #000, 0 30px 60px -40px var(--accent);
+  cursor: zoom-in;
+  transition: transform 0.4s var(--ease);
+}
+
+.chats li button:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.chats li img {
+  width: 100%;
+  height: auto;
+  border-radius: 23px;
+}
+
+.chats li button > span {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(11, 11, 13, 0.82);
+  color: #fff;
+}
+
+.chats__zoom {
+  width: min(540px, calc(100vw - 24px));
+  max-height: 94svh;
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 24px;
+  background: #111016;
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.chats__zoom::backdrop {
+  background: rgba(5, 4, 8, 0.9);
+}
+
+.chats__zoom img {
+  width: 100%;
+  height: auto;
+}
+
+.chats__controls {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: #111016;
+}
+
+.chats__controls button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chats__window {
+    overflow-x: auto;
+  }
+
+  .chats__window--marquee .chats__track {
+    animation: none;
+  }
+
+  .chats__clone {
+    display: none !important;
+  }
+}

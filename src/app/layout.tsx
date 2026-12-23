@@ -1,7 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import { Effects } from "./_components/Effects";
+import { WhatsAppIcon } from "./_components/ui/brands";
+import { WHATSAPP_BUDGET as whatsappBudgetUrl } from "./_lib/links";
 import { CLARITY_ID } from "./_lib/clarity";
 import { ORG_ID, SITE_NAME, SITE_PHONE, SITE_URL, WEBSITE_ID } from "./_lib/site";
 
@@ -22,8 +26,7 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-const whatsappBudgetUrl =
-  "https://wa.me/+5567991593756?text=Ol%C3%A1%2C%20venho%20do%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
+export const viewport: Viewport = { themeColor: "#0b0b0d" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -196,7 +199,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable}`}>
       <head>
         <Script id="google-tag-manager" strategy="beforeInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -234,14 +237,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           rel="noopener noreferrer"
           aria-label="Conversar pelo WhatsApp"
         >
-          <span className="whatsapp-float__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M20.5 11.8a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.3-4.6A8.5 8.5 0 1 1 20.5 11.8Z" />
-              <path d="M8.9 7.6c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.2 2.4.9 2.9.7 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4l-1.8-.9c-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-.8-2.1Z" />
-            </svg>
-          </span>
-          <span className="whatsapp-float__text">WhatsApp</span>
+          <WhatsAppIcon size={28} />
+          <span aria-hidden="true">WhatsApp</span>
         </a>
+        <Effects />
       </body>
     </html>
   );

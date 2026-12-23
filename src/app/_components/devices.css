@@ -1,0 +1,68 @@
+.notebook__lid {
+  padding: 2.2% 2.2% 3%;
+  border-radius: 16px 16px 4px 4px;
+  background: #1b1a21;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 50px 80px -40px #000;
+}
+
+.notebook__base {
+  height: 12px;
+  margin: 0 -5%;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(#4b4857, #1c1b22);
+}
+
+.phone {
+  padding: 5px;
+  border-radius: 13% / 6%;
+  background: #1b1a21;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 40px 60px -24px #000;
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  background: #111;
+}
+
+.screen--desktop {
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+}
+
+.screen--mobile {
+  aspect-ratio: 390 / 844;
+  border-radius: 11% / 5%;
+}
+
+.screen img {
+  width: 100%;
+  height: auto;
+}
+
+.screen .screen__full {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+}
+
+.screen .screen__full[data-ready] {
+  opacity: 1;
+  animation: screen-scroll var(--t) ease-in-out infinite alternate paused;
+}
+
+.screen[data-seen] .screen__full[data-ready] {
+  animation-play-state: running;
+}
+
+@keyframes screen-scroll {
+  0%,
+  4% {
+    transform: translate3d(0, 0, 0);
+  }
+  96%,
+  100% {
+    transform: translate3d(0, calc(-100% + 100cqh), 0);
+  }
+}
