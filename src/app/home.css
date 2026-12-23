@@ -352,6 +352,10 @@
   margin-top: 22px;
 }
 
+.stack__card:not(:nth-child(2)):not(:nth-child(4)) .stack__text > span {
+  color: var(--accent);
+}
+
 .stack__card:nth-child(4) .stack__text > span {
   color: #fff;
 }

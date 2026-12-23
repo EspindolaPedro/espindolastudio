@@ -22,8 +22,8 @@ type ScreenProps = {
 };
 
 /**
- * Tela do aparelho. A página inteira só é baixada quando a tela está à vista e o
- * navegador está ocioso; com movimento reduzido ou aparelho fraco fica só a dobra.
+ * Tela do aparelho. A página inteira só é baixada quando a tela está à vista e a
+ * pessoa já mexeu na página; com movimento reduzido ou aparelho fraco fica só a dobra.
  */
 function Screen({ slug, device, sizes, priority, scroll = true }: ScreenProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -35,22 +35,30 @@ function Screen({ slug, device, sizes, priority, scroll = true }: ScreenProps) {
     const el = ref.current;
     if (!el || !scroll) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // no celular, a captura grande de computador pesa demais: só a tela do celular rola
+    if (desktop && matchMedia("(max-width: 700px)").matches) return;
     let idle: ReturnType<typeof setTimeout> | undefined;
+    let visible = false;
+    const events = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+    const stop = () => events.forEach((name) => removeEventListener(name, go));
+    // só baixa depois do primeiro sinal de gente usando a página
+    function go() {
+      stop();
+      if (visible) idle ??= setTimeout(() => setFull(true), 200);
+    }
     const io = new IntersectionObserver(([e]) => {
       el.toggleAttribute("data-seen", e.isIntersecting);
-      if (!e.isIntersecting || el.offsetWidth === 0 || document.documentElement.dataset.fx === "baixo") return;
-      const go = () => {
-        idle = setTimeout(() => setFull(true), priority ? 1800 : 100);
-      };
-      if (document.readyState === "complete") go();
-      else addEventListener("load", go, { once: true });
+      visible = e.isIntersecting && el.offsetWidth > 0 && document.documentElement.dataset.fx !== "baixo";
+      if (visible) events.forEach((name) => addEventListener(name, go, { passive: true }));
+      else stop();
     });
     io.observe(el);
     return () => {
       io.disconnect();
+      stop();
       clearTimeout(idle);
     };
-  }, [priority, scroll]);
+  }, [desktop, scroll]);
 
   return (
     <div ref={ref} className={`screen screen--${device}`} style={{ "--t": `${site.seconds}s` } as CSSProperties}>
