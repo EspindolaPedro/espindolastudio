@@ -91,6 +91,14 @@ import { post as meiLoja } from "../_posts/mei-pode-ter-loja-virtual";
 import { post as merchantSuspenso } from "../_posts/conta-suspensa-merchant-center";
 import { post as geminiNotebook } from "../_posts/gemini-notebook-para-empresas";
 import { post as backupEmpresas } from "../_posts/backup-para-empresas";
+import { post as claudeDesktop } from "../_posts/claude-desktop-umber-finch-verificacao-oculta";
+import { post as planejadorPalavras } from "../_posts/planejador-de-palavras-chave-google-ads";
+import { post as formularioLead } from "../_posts/formulario-de-lead-google-ads";
+import { post as tituloDescricao } from "../_posts/titulo-e-descricao-do-site-no-google";
+import { post as horarioFeriado } from "../_posts/horario-de-feriado-no-google-perfil-da-empresa";
+import { post as atrasoEntrega } from "../_posts/atraso-na-entrega-loja-virtual";
+import { post as aparecerChatgpt } from "../_posts/como-aparecer-no-chatgpt";
+import { post as boletoPix } from "../_posts/boleto-com-qr-code-pix-cobranca-hibrida";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -111,7 +119,9 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   precoPixCartao, transcricaoAudio, vazamentoAnpd, claudeOpus56, pagamentoGoogleAds,
   mudarDominio, registroMarca, carrinhoAbandonado, promptEmpresa, donoDoCodigo, certificadoDigital,
   senaconAnuncios, orcamentoGoogleAds, anuncioResponsivo, siteNaoAparece, meiLoja,
-  merchantSuspenso, geminiNotebook, backupEmpresas];
+  merchantSuspenso, geminiNotebook, backupEmpresas,
+  claudeDesktop, planejadorPalavras, formularioLead, tituloDescricao, horarioFeriado,
+  atrasoEntrega, aparecerChatgpt, boletoPix];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
