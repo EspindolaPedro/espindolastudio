@@ -99,6 +99,14 @@ import { post as horarioFeriado } from "../_posts/horario-de-feriado-no-google-p
 import { post as atrasoEntrega } from "../_posts/atraso-na-entrega-loja-virtual";
 import { post as aparecerChatgpt } from "../_posts/como-aparecer-no-chatgpt";
 import { post as boletoPix } from "../_posts/boleto-com-qr-code-pix-cobranca-hibrida";
+import { post as gmailPop } from "../_posts/gmail-encerra-busca-de-emails-pop-janeiro-2027";
+import { post as cliquesInvalidos } from "../_posts/cliques-invalidos-google-ads";
+import { post as faseAprendizado } from "../_posts/fase-de-aprendizado-meta-ads";
+import { post as siteCaiu } from "../_posts/site-caiu-no-google-atualizacao-dezembro-2026";
+import { post as titularidadeDominio } from "../_posts/transferir-titularidade-dominio-com-br";
+import { post as chargeback } from "../_posts/chargeback-loja-virtual";
+import { post as fotoIa } from "../_posts/foto-de-produto-com-ia";
+import { post as cnpjAlfa } from "../_posts/cnpj-alfanumerico-sistema-da-empresa";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -121,7 +129,9 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   senaconAnuncios, orcamentoGoogleAds, anuncioResponsivo, siteNaoAparece, meiLoja,
   merchantSuspenso, geminiNotebook, backupEmpresas,
   claudeDesktop, planejadorPalavras, formularioLead, tituloDescricao, horarioFeriado,
-  atrasoEntrega, aparecerChatgpt, boletoPix];
+  atrasoEntrega, aparecerChatgpt, boletoPix,
+  gmailPop, cliquesInvalidos, faseAprendizado, siteCaiu, titularidadeDominio,
+  chargeback, fotoIa, cnpjAlfa];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
