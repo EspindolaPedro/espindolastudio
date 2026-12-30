@@ -107,6 +107,14 @@ import { post as titularidadeDominio } from "../_posts/transferir-titularidade-d
 import { post as chargeback } from "../_posts/chargeback-loja-virtual";
 import { post as fotoIa } from "../_posts/foto-de-produto-com-ia";
 import { post as cnpjAlfa } from "../_posts/cnpj-alfanumerico-sistema-da-empresa";
+import { post as invasaoGemini } from "../_posts/google-invasao-codigo-gemini";
+import { post as anuncioNaoAparece } from "../_posts/anuncio-nao-aparece-no-google-ads";
+import { post as pontuacaoOtimizacao } from "../_posts/pontuacao-de-otimizacao-google-ads";
+import { post as conteudoIa } from "../_posts/conteudo-de-ia-no-site-google-penaliza";
+import { post as codigoBarras } from "../_posts/codigo-de-barras-gtin-loja-virtual";
+import { post as iaPlanilhas } from "../_posts/ia-no-google-planilhas";
+import { post as acessoExFuncionario } from "../_posts/acesso-de-ex-funcionario-sistemas-da-empresa";
+import { post as excluirDados } from "../_posts/cliente-pediu-para-excluir-dados-lgpd";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -131,7 +139,9 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   claudeDesktop, planejadorPalavras, formularioLead, tituloDescricao, horarioFeriado,
   atrasoEntrega, aparecerChatgpt, boletoPix,
   gmailPop, cliquesInvalidos, faseAprendizado, siteCaiu, titularidadeDominio,
-  chargeback, fotoIa, cnpjAlfa];
+  chargeback, fotoIa, cnpjAlfa,
+  invasaoGemini, anuncioNaoAparece, pontuacaoOtimizacao, conteudoIa,
+  codigoBarras, iaPlanilhas, acessoExFuncionario, excluirDados];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
