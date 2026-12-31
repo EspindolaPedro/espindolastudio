@@ -115,6 +115,14 @@ import { post as codigoBarras } from "../_posts/codigo-de-barras-gtin-loja-virtu
 import { post as iaPlanilhas } from "../_posts/ia-no-google-planilhas";
 import { post as acessoExFuncionario } from "../_posts/acesso-de-ex-funcionario-sistemas-da-empresa";
 import { post as excluirDados } from "../_posts/cliente-pediu-para-excluir-dados-lgpd";
+import { post as pausaCertificacao } from "../_posts/google-ads-pausa-conta-sem-certificacao";
+import { post as anunciarChatgpt } from "../_posts/como-anunciar-no-chatgpt";
+import { post as impulsionarPost } from "../_posts/impulsionar-post-ou-gerenciador-de-anuncios";
+import { post as custoManterSite } from "../_posts/quanto-custa-manter-um-site";
+import { post as dominioVencido } from "../_posts/dominio-vencido-registro-br";
+import { post as mercadoLivre } from "../_posts/mercado-livre-ou-loja-virtual-propria";
+import { post as ataReuniao } from "../_posts/ata-de-reuniao-com-ia-google-meet";
+import { post as pontoApp } from "../_posts/ponto-eletronico-por-aplicativo";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -141,7 +149,9 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   gmailPop, cliquesInvalidos, faseAprendizado, siteCaiu, titularidadeDominio,
   chargeback, fotoIa, cnpjAlfa,
   invasaoGemini, anuncioNaoAparece, pontuacaoOtimizacao, conteudoIa,
-  codigoBarras, iaPlanilhas, acessoExFuncionario, excluirDados];
+  codigoBarras, iaPlanilhas, acessoExFuncionario, excluirDados,
+  pausaCertificacao, anunciarChatgpt, impulsionarPost, custoManterSite,
+  dominioVencido, mercadoLivre, ataReuniao, pontoApp];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
