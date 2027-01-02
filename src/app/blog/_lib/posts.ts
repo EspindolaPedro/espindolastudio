@@ -123,6 +123,14 @@ import { post as dominioVencido } from "../_posts/dominio-vencido-registro-br";
 import { post as mercadoLivre } from "../_posts/mercado-livre-ou-loja-virtual-propria";
 import { post as ataReuniao } from "../_posts/ata-de-reuniao-com-ia-google-meet";
 import { post as pontoApp } from "../_posts/ponto-eletronico-por-aplicativo";
+import { post as cbsNota } from "../_posts/cbs-ibs-nota-fiscal-janeiro-2027-cobranca-marco";
+import { post as roasCalculo } from "../_posts/o-que-e-roas-como-calcular";
+import { post as clinicaCfm } from "../_posts/anuncio-para-clinica-medica-regras-cfm";
+import { post as gestorCampoGrande } from "../_posts/gestor-de-trafego-em-campo-grande-ms";
+import { post as landingOuSite } from "../_posts/landing-page-ou-site";
+import { post as precoErrado } from "../_posts/preco-errado-na-loja-virtual";
+import { post as habilidadesGemini } from "../_posts/habilidades-do-gemini-para-empresas";
+import { post as duasEtapas } from "../_posts/verificacao-em-duas-etapas-para-empresas";
 
 /**
  * Lista de posts publicados. Para publicar um post novo:
@@ -151,7 +159,9 @@ const allPosts: Post[] = [quantoInvestir, googleOuMeta, custoLoja, iaWhatsapp, s
   invasaoGemini, anuncioNaoAparece, pontuacaoOtimizacao, conteudoIa,
   codigoBarras, iaPlanilhas, acessoExFuncionario, excluirDados,
   pausaCertificacao, anunciarChatgpt, impulsionarPost, custoManterSite,
-  dominioVencido, mercadoLivre, ataReuniao, pontoApp];
+  dominioVencido, mercadoLivre, ataReuniao, pontoApp,
+  cbsNota, roasCalculo, clinicaCfm, gestorCampoGrande,
+  landingOuSite, precoErrado, habilidadesGemini, duasEtapas];
 
 export const BLOG_URL = `${SITE_URL}/blog`;
 export const BLOG_ID = `${BLOG_URL}#blog`;
